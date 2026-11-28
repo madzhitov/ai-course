@@ -103,6 +103,17 @@ body.v6-static .st-hero .st-eyebrow { font:600 12px/1.5 var(--font-mono) !import
 body.v6-static .st-card > p, body.v6-static .st-card > ul > li, body.v6-static .st-card > ol > li, body.v6-static .st-read-body :is(p, li) { font-size:var(--fs-body); line-height:1.65; }
 body.v6-static #lesson-content .st-card h2 { font-size:28px !important; line-height:1.15 !important; margin:48px 0 16px !important; }
 body.v6-static #lesson-content .st-card h3 { font-size:20px !important; line-height:1.25 !important; }
+/* Вкладки тем «Почитать» (/pochitat/ и /pochitat/<тема>/): вид как у вкладок Справочника (.v6-ktab), но это ссылки */
+body.v6-static #lesson-content .st-topics { margin:0 0 32px; }
+body.v6-static #lesson-content .st-topics a.v6-ktab { text-decoration:none; white-space:nowrap; color:var(--text-2); }
+body.v6-static #lesson-content .st-topics a.v6-ktab[aria-current="page"] { color:var(--ink); border-bottom-color:var(--accent); }
+body.v6-static #lesson-content .st-topics a.v6-ktab:hover { color:var(--ink); }
+@media (max-width: 720px) { /* на телефоне все темы видны сразу: плашки с переносом вместо полосы вкладок */
+  body.v6-static #lesson-content .st-topics { border-bottom:0; gap:8px; margin-bottom:24px; }
+  body.v6-static #lesson-content .st-topics a.v6-ktab { min-height:44px; padding:0 16px; margin:0; border:0; border-radius:var(--r-pill); background:var(--ground); font-size:16px; }
+  body.v6-static #lesson-content .st-topics a.v6-ktab[aria-current="page"] { background:var(--ink); color:var(--surface); }
+  body.v6-static #lesson-content .st-topics a.v6-ktab[aria-current="page"] .v6-meta { color:inherit; }
+}
 body.v6-static #lesson-content a.st-primary, body.v6-static #lesson-content .pp-open a { text-decoration:none !important; color:#fff !important; }
 body.v6-static .st-card :is(p, li, blockquote, h2, h3) { max-width:760px; }
 body.v6-static .st-card .setup-guide { font-size:var(--fs-body); }

@@ -4528,7 +4528,7 @@ function lessonNotice(id, root) {
   const types = LESSON_NOTICES[id];
   if (!types) return '';
   return '<aside class="lesson-notice" role="note"><b>Если вы в России</b>' + types.map(function (t) { return '<p>' + NOTICE_TEXT[t] + '</p>'; }).join('') +
-    '<p><a href="' + (root || '/') + 'pochitat/ai-setup.html#russia">Как собрать рабочий набор на доступных сервисах</a></p></aside>';
+    '<p><a href="' + (root || '/') + 'pochitat/kak-ya-rabotayu/ai-setup.html#russia">Как собрать рабочий набор на доступных сервисах</a></p></aside>';
 }
 // FACTS:end
 
@@ -37537,6 +37537,17 @@ function fmtDate(isoDate) {
 
 const CHANGELOG = [
   {
+    date: "2026-11-28",
+    title: "«Почитать» по темам",
+    tag: "update",
+    link: "/pochitat/",
+    items: [
+      "Темы вкладками сразу под заголовком: Как я работаю с ИИ, Гайды, Обзоры, Что изменилось",
+      "У каждой темы своя страница, тексты лежат внутри темы; из текста в крошках можно вернуться в его тему",
+      "«Что изменилось» переехал в «Почитать», старые адреса ведут на новые"
+    ]
+  },
+  {
     date: "2026-11-27",
     title: "Семь заданий вышли из черновиков",
     tag: "update",
@@ -37894,7 +37905,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "Плашки «Если вы в России» в уроках",
     tag: "update",
-    link: "/pochitat/ai-setup.html#russia",
+    link: "/pochitat/kak-ya-rabotayu/ai-setup.html#russia",
     items: [
       "В 26 уроках, построенных на Claude, ключе OpenAI, GitHub или Cursor, под заголовком появилась заметка: что из этого недоступно из России и чем заменить."
     ]
@@ -37903,7 +37914,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "Что изменилось за месяц: ноябрь",
     tag: "new",
-    link: "/izmeneniya/2026-11.html",
+    link: "/pochitat/izmeneniya/2026-11.html",
     items: [
       "Новая ежемесячная рубрика: только подтверждённые изменения у маркетплейсов, нейросетей и в правилах, с тем, что сделать."
     ]
@@ -37912,7 +37923,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "ИИ и закон для малого бизнеса",
     tag: "new",
-    link: "/pochitat/ai-law.html",
+    link: "/pochitat/gaidy/ai-law.html",
     items: [
       "Данные покупателей, закон об ИИ, реклама, коммерческая тайна и права на результат. Пересказ норм со ссылками на тексты законов и чек-лист перед отправкой данных в ИИ."
     ]
@@ -37921,7 +37932,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "Что уже умеет кабинет WB, Ozon и Маркета",
     tag: "new",
-    link: "/pochitat/kabinet-ai.html",
+    link: "/pochitat/obzory/kabinet-ai.html",
     items: [
       "Встроенный ИИ маркетплейсов по 22 задачам продавца: когда его хватит и когда нужен свой промпт. В заданиях продавца — заметки про встроенные функции и обновлённые ставки Ozon."
     ]
@@ -37930,7 +37941,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "Если вы в России: сетап на российских и китайских сервисах",
     tag: "new",
-    link: "/pochitat/ai-setup.html#russia",
+    link: "/pochitat/kak-ya-rabotayu/ai-setup.html#russia",
     items: [
       "В памятке про ИИ-сетап новый раздел: чат, агент для кода, API, локальная модель и хранилище кода на сервисах, которые работают в России официально. Китайские модели — через шлюзы с оплатой в рублях."
     ]
@@ -37950,7 +37961,7 @@ const CHANGELOG = [
     date: "2026-11-21",
     title: "Памятка про ИИ-сетапы",
     tag: "new",
-    link: "/pochitat/ai-setup.html",
+    link: "/pochitat/kak-ya-rabotayu/ai-setup.html",
     items: [
       "Разобрали, из чего складывается рабочий ИИ-сетап: модели, агенты, IDE и ADE, подписки, API и запасные варианты. Есть личный сетап автора, PDF на три страницы и шаблон, который можно заполнить под себя."
     ]
