@@ -11,7 +11,7 @@
    "order": 1,
    "checked": "2026-11-13",
    "date": "2026-11-21",
-   "url": "/pochitat/ai-setup.html",
+   "url": "/pochitat/kak-ya-rabotayu/ai-setup.html",
    "cover": "v6/art/trail-claude.webp"
   },
   {
@@ -24,7 +24,7 @@
    "order": 2,
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/agent-roles.html",
+   "url": "/pochitat/kak-ya-rabotayu/agent-roles.html",
    "cover": "v6/art/role-owner.webp"
   },
   {
@@ -37,7 +37,7 @@
    "order": 3,
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/subagents.html",
+   "url": "/pochitat/kak-ya-rabotayu/subagents.html",
    "cover": "v6/art/role-project.webp"
   },
   {
@@ -50,7 +50,7 @@
    "order": 4,
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/memory.html",
+   "url": "/pochitat/kak-ya-rabotayu/memory.html",
    "cover": "v6/art/notebook.webp"
   },
   {
@@ -63,7 +63,7 @@
    "order": 5,
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/batch-images.html",
+   "url": "/pochitat/kak-ya-rabotayu/batch-images.html",
    "cover": "v6/art/home-deck.webp"
   },
   {
@@ -76,7 +76,7 @@
    "order": 6,
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/safety.html",
+   "url": "/pochitat/kak-ya-rabotayu/safety.html",
    "cover": "v6/art/role-specialist.webp"
   },
   {
@@ -87,7 +87,7 @@
    "kind": "guide",
    "checked": "2026-11-21",
    "date": "2026-11-21",
-   "url": "/pochitat/ai-law.html",
+   "url": "/pochitat/gaidy/ai-law.html",
    "cover": "v6/art/knowledge.webp"
   },
   {
@@ -98,7 +98,7 @@
    "kind": "review",
    "checked": "2026-11-21",
    "date": "2026-11-21",
-   "url": "/pochitat/kabinet-ai.html",
+   "url": "/pochitat/obzory/kabinet-ai.html",
    "cover": "v6/art/seller-path.webp"
   },
   {
@@ -109,7 +109,7 @@
    "kind": "digest",
    "checked": "2026-11-21",
    "date": "2026-11-21",
-   "url": "/izmeneniya/",
+   "url": "/pochitat/izmeneniya/",
    "cover": "v6/art/task.webp"
   },
   {
@@ -120,7 +120,7 @@
    "kind": "guide",
    "checked": "2026-11-27",
    "date": "2026-11-27",
-   "url": "/pochitat/creative-stack-2026.html",
+   "url": "/pochitat/gaidy/creative-stack-2026.html",
    "cover": "v6/art/trail-projects.webp"
   }
  ]
