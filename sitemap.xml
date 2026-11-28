@@ -866,6 +866,16 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/evals.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/ai.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/dl.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.5</priority>
@@ -906,6 +916,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/embedding-model.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/knowledge-cutoff.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.5</priority>
@@ -913,6 +928,11 @@
   <url>
     <loc>https://ai.madzhitov.ru/slovar/moe.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/multimodal.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -931,8 +951,33 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/freq-penalty.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/max-tokens.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/seed.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/stop.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/temperature.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/top-p.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -943,6 +988,21 @@
   <url>
     <loc>https://ai.madzhitov.ru/slovar/few-shot.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/map-reduce.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/prompt.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/prompt-chaining.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -966,8 +1026,33 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/tot.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/user-prompt.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/zero-shot.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/bias.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/hallucination.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/lost-in-the-middle.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -976,8 +1061,43 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/conversation-history.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/sliding-window.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/summary-memory.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/vector-memory.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/ann.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/bm25.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/chunk.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/cosine.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -991,8 +1111,23 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/knn.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/rag.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/reranking.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/vector-db.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1016,8 +1151,38 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/mmlu.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/pareto.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/ttft.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/defense-in-depth.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/hitl.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/jailbreak.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/moderation.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1026,8 +1191,38 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/red-team.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/152fz.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/dpa.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/ai-act.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/gdpr.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/high-risk-ai.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/pii.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1036,13 +1231,43 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/api-key.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/endpoint.html</loc>
     <lastmod>2026-10-05</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://ai.madzhitov.ru/slovar/exp-backoff.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/finish-reason.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ai.madzhitov.ru/slovar/rate-limit.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/sdk.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/streaming.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/chroma.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1053,6 +1278,21 @@
   <url>
     <loc>https://ai.madzhitov.ru/slovar/ollama.html</loc>
     <lastmod>2026-10-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/qdrant.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/streamlit.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/slovar/tiktoken.html</loc>
+    <lastmod>2026-11-28</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
