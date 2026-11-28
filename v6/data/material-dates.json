@@ -1142,10 +1142,10 @@
    "modified": "2026-10-05"
   },
   "/slovar/evals.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/ai.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/dl.html": {
    "modified": "2026-10-05"
@@ -1172,7 +1172,7 @@
    "modified": "2026-10-05"
   },
   "/slovar/embedding-model.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/knowledge-cutoff.html": {
    "modified": "2026-10-05"
@@ -1181,7 +1181,7 @@
    "modified": "2026-10-05"
   },
   "/slovar/multimodal.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/reasoning-model.html": {
    "modified": "2026-10-07"
@@ -1193,22 +1193,22 @@
    "modified": "2026-10-05"
   },
   "/slovar/freq-penalty.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/max-tokens.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/seed.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/stop.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/temperature.html": {
    "modified": "2026-10-05"
   },
   "/slovar/top-p.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/cot.html": {
    "modified": "2026-10-05"
@@ -1217,13 +1217,13 @@
    "modified": "2026-10-05"
   },
   "/slovar/map-reduce.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/prompt.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/prompt-chaining.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/react.html": {
    "modified": "2026-10-05"
@@ -1238,49 +1238,49 @@
    "modified": "2026-10-05"
   },
   "/slovar/tot.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/user-prompt.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/zero-shot.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/bias.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/hallucination.html": {
    "modified": "2026-10-05"
   },
   "/slovar/lost-in-the-middle.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/stateless.html": {
    "modified": "2026-10-05"
   },
   "/slovar/conversation-history.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/sliding-window.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/summary-memory.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/vector-memory.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/ann.html": {
    "modified": "2026-10-05"
   },
   "/slovar/bm25.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/chunk.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/cosine.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/embedding.html": {
    "modified": "2026-10-05"
@@ -1289,16 +1289,16 @@
    "modified": "2026-10-05"
   },
   "/slovar/knn.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/rag.html": {
    "modified": "2026-10-05"
   },
   "/slovar/reranking.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/vector-db.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/mcp.html": {
    "modified": "2026-10-05"
@@ -1313,76 +1313,76 @@
    "modified": "2026-10-05"
   },
   "/slovar/mmlu.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/pareto.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/ttft.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/defense-in-depth.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/hitl.html": {
    "modified": "2026-10-05"
   },
   "/slovar/jailbreak.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/moderation.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/prompt-injection.html": {
    "modified": "2026-10-05"
   },
   "/slovar/red-team.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/152fz.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/dpa.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/ai-act.html": {
    "modified": "2026-10-05"
   },
   "/slovar/gdpr.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/high-risk-ai.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/pii.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/api.html": {
    "modified": "2026-10-05"
   },
   "/slovar/api-key.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/endpoint.html": {
    "modified": "2026-10-05"
   },
   "/slovar/exp-backoff.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/finish-reason.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/rate-limit.html": {
    "modified": "2026-10-05"
   },
   "/slovar/sdk.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/streaming.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/chroma.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/langchain.html": {
    "modified": "2026-10-05"
@@ -1391,13 +1391,13 @@
    "modified": "2026-10-05"
   },
   "/slovar/qdrant.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/streamlit.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/slovar/tiktoken.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-28"
   },
   "/tools/neyroseti-bez-vpn/": {
    "modified": "2026-11-27",
