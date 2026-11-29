@@ -214,7 +214,12 @@
   "u-pro-split-parallel": "delegate",
   "u-pro-reviewer-role": "delegate",
   "u-pro-backup-rollback": "delegate",
-  "u-seller-site-leaks": "delegate"
+  "u-seller-site-leaks": "delegate",
+  "u-ai-app": "delegate",
+  "u-ai-script": "delegate",
+  "u-ai-bot": "delegate",
+  "u-ai-site": "show",
+  "u-ai-handoff": "decide"
  },
  "soon": [],
  "presets": [
