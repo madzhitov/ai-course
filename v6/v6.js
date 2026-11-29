@@ -1802,7 +1802,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     return '';
   }
   function bsStage(s, here) {
-    return `<details class="v6-bs-st${here ? ' is-here' : ''}" id="bs-${e(s.id)}"${here ? ' open' : ''}><summary><span class="v6-bs-n">${s.n}</span><span class="v6-bs-h"><b>${e(s.name)}</b><small>${e(s.en)} · ${e(s.revenue)}</small></span><span class="v6-bs-tr">${e(s.title)}</span>${here ? '<span class="v6t is-sm">вы здесь</span>' : ''}</summary>
+    return `<details class="v6-bs-st${here ? ' is-here' : ''}" id="bs-${e(s.id)}"${here ? ' open' : ''}><summary><span class="v6-bs-n">${s.n}</span><span class="v6-bs-h"><b>${e(s.name)}</b><small>${e(s.en)} · ${e(s.revenue)}</small></span><span class="v6-bs-tr">${e(s.title)}</span>${here ? '<span class="v6t is-sm">вы здесь</span>' : ''}<span class="v6-more-cue" aria-hidden="true">Что делать</span></summary>
       <div class="v6-bs-body"><p class="v6-bs-about">${e(s.about)}</p>
         <div class="v6-bs-trap"><span class="v6-meta">Ловушка стадии</span><b>${e(s.trap.name)}</b><p>${e(s.trap.text)}</p></div>
         <h3 class="v6-h3">Что делать в первую очередь</h3>

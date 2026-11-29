@@ -359,21 +359,6 @@
   "/lessons/v6.html": {
    "modified": "2026-11-29"
   },
-  "/lessons/v11.html": {
-   "modified": "2026-10-07"
-  },
-  "/lessons/v12.html": {
-   "modified": "2026-10-07"
-  },
-  "/lessons/v13.html": {
-   "modified": "2026-10-07"
-  },
-  "/lessons/v14.html": {
-   "modified": "2026-10-07"
-  },
-  "/lessons/v15.html": {
-   "modified": "2026-10-10"
-  },
   "/zadaniya/u-seller-reviews.html": {
    "modified": "2026-11-24"
   },
@@ -1445,6 +1430,26 @@
   "/pochitat/gaidy/creative-stack-2026.html": {
    "modified": "2026-11-27",
    "checked": "2026-11-27"
+  },
+  "/pochitat/gaidy/how-the-web-works.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "/pochitat/gaidy/data-api-login.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "/pochitat/gaidy/git-packages-keys-spec.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "/pochitat/gaidy/code-to-product.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "/pochitat/gaidy/prototype-to-product.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
   }
  }
 }

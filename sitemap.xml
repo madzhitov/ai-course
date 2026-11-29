@@ -606,31 +606,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ai.madzhitov.ru/lessons/v11.html</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ai.madzhitov.ru/lessons/v12.html</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ai.madzhitov.ru/lessons/v13.html</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ai.madzhitov.ru/lessons/v14.html</loc>
-    <lastmod>2026-10-07</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://ai.madzhitov.ru/lessons/v15.html</loc>
-    <lastmod>2026-10-10</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://ai.madzhitov.ru/tools/neyroseti-bez-vpn/</loc>
     <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
@@ -1353,6 +1328,31 @@
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/gaidy/creative-stack-2026.html</loc>
     <lastmod>2026-11-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/pochitat/gaidy/how-the-web-works.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/pochitat/gaidy/data-api-login.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/pochitat/gaidy/git-packages-keys-spec.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/pochitat/gaidy/code-to-product.html</loc>
+    <lastmod>2026-11-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/pochitat/gaidy/prototype-to-product.html</loc>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
