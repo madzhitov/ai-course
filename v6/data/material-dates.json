@@ -1289,7 +1289,7 @@
    "modified": "2026-11-28"
   },
   "/slovar/mcp.html": {
-   "modified": "2026-10-05"
+   "modified": "2026-11-29"
   },
   "/slovar/tool-use.html": {
    "modified": "2026-10-05"
@@ -1387,6 +1387,15 @@
   "/slovar/tiktoken.html": {
    "modified": "2026-11-28"
   },
+  "/slovar/cli.html": {
+   "modified": "2026-11-29"
+  },
+  "/slovar/coding-agent.html": {
+   "modified": "2026-11-29"
+  },
+  "/slovar/mcp-server.html": {
+   "modified": "2026-11-29"
+  },
   "/tools/neyroseti-bez-vpn/": {
    "modified": "2026-11-27",
    "checked": "2026-11-27"
@@ -1448,6 +1457,10 @@
    "checked": "2026-11-29"
   },
   "/pochitat/gaidy/prototype-to-product.html": {
+   "modified": "2026-11-29",
+   "checked": "2026-11-29"
+  },
+  "/pochitat/gaidy/mcp-cli.html": {
    "modified": "2026-11-29",
    "checked": "2026-11-29"
   }
