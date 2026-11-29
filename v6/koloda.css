@@ -350,3 +350,10 @@ body.v6 .kd-newstop a.kd-nt-pulse{display:none}
 body.v6 .lesson-content .v6-page section#kd-deck{border-radius:0 0 18px 18px !important}
 body.v6 .lesson-content .v6-page .kd-aboutzone .kd-work h2{font-size:clamp(24px,2.2vw,28px) !important;font-weight:700 !important}
 .kd-aboutzone .kd-work ul,.v6-page ul.kd-wl{margin:0 !important}
+
+/* Каталог «Решений» сеткой карт колоды (29.11): высота по содержимому, без пустой середины */
+.kd-cat-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.kd-cat-grid .kd-card{aspect-ratio:auto;height:330px}
+.kd-cat-grid .kd-front .kd-r{-webkit-line-clamp:5}
+@media (max-width:760px){.kd-cat-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kd-cat-grid .kd-card{height:300px}}
+@media (max-width:400px){.kd-cat-grid{grid-template-columns:minmax(0,1fr)}.kd-cat-grid .kd-card{height:230px}}

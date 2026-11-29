@@ -1501,3 +1501,15 @@ body.v6 .lesson-content .v6-page .v6-termrow h3 { font-size:20px !important; fon
 body.v6 .lesson-content .v6-sec-head .v6-link, body.v6 .lesson-content .v6-page a.v6-link { color:var(--accent) !important; font-weight:600; text-decoration:none !important; }
 body.v6 .lesson-content .v6-sec-head .v6-link:hover, body.v6 .lesson-content .v6-page a.v6-link:hover { color:var(--accent) !important; text-decoration:underline !important; text-underline-offset:4px; }
 .v6-trails { grid-template-columns:repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap:16px; }
+
+/* Раскрывающаяся строка (29.11, DESIGN.md): справа подпись и стрелка вниз, при открытии стрелка вверх; рамка при наведении */
+.v6-more-cue { display:inline-flex; align-items:center; gap:8px; color:var(--accent); font-size:15px; font-weight:600; white-space:nowrap; justify-self:end; }
+.v6-more-cue::after { content:""; width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); transition:transform .2s; }
+details[open] > summary .v6-more-cue::after { transform:translateY(2px) rotate(-135deg); }
+details[open] > summary .v6-more-cue { font-size:0; gap:0; }
+details[open] > summary .v6-more-cue::after { font-size:15px; }
+.v6-bs-st { border:1px solid transparent; }
+.v6-bs-st:hover { border-color:var(--accent); }
+.v6-bs-st > summary { grid-template-columns:auto minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
+@media (max-width:720px) { .v6-bs-st > summary { grid-template-columns:auto minmax(0, 1fr) auto auto; } .v6-more-cue { font-size:0; gap:0; } }
+@media (prefers-reduced-motion:reduce) { .v6-more-cue::after { transition:none; } }

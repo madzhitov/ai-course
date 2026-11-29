@@ -59,19 +59,21 @@
     return h + '</div>';
   }
   // плашки карты: в ряду колоды одна, самая нужная (черновик → аудитория → без VPN); на большой карте все
-  function chips(c, big) {
-    const audChip = aud === 'all' || (aud === 'work' && wrole === 'all') || c.grp === 'ai';
-    const list = [c.review && '<span class="kd-chip is-o">черновик</span>', audChip && `<span class="kd-chip is-o">${esc(ROLE[c.grp] || '')}</span>`, c.nv && '<span class="kd-chip">без VPN</span>'].filter(Boolean);
-    return (big ? list : list.slice(0, 1)).join('');
+  function chips(c, big, cat) {
+    const audChip = cat || aud === 'all' || (aud === 'work' && wrole === 'all') || c.grp === 'ai';
+    // в каталоге (29.11) на карте ещё и уровень, если задание не «с нуля»: по нему фильтруют
+    const lvChip = cat && c.lv && c.lv !== 'с нуля' && `<span class="kd-chip">${esc(c.lv)}</span>`;
+    const list = [c.review && '<span class="kd-chip is-o">черновик</span>', lvChip, audChip && `<span class="kd-chip is-o">${esc(ROLE[c.grp] || '')}</span>`, !cat && c.nv && '<span class="kd-chip">без VPN</span>'].filter(Boolean);
+    return (big ? list : list.slice(0, cat ? 2 : 1)).join('');
   }
-  function card(c, big) {
+  function card(c, big, cat) {
     if (c.gap) return `<div class="kd-card is-gap${big ? ' is-big' : ''}"><div class="kd-in"><div class="kd-face kd-front">
       <div class="kd-row">${svg(c.v)}<span class="kd-min">Скоро</span></div>
       <div class="kd-t">${esc(c.t)}</div><div class="kd-r">${esc(c.r)}</div>
       <div class="kd-foot"><span>${esc(c.w || '')}</span><span>${esc(ROLE[c.grp] || '')}</span></div></div></div></div>`;
     return `<div class="kd-card${big ? ' is-big' : ''}" data-kd-card="${esc(c.id)}" role="button" tabindex="0" aria-label="${esc(c.t)}, ${c.m} ${plural(c.m, 'минута', 'минуты', 'минут')}. Перевернуть карту">
       <div class="kd-in"><div class="kd-face kd-front">
-        <div class="kd-row"><span class="kd-min"><i class="kd-pip">${svg(c.v)}</i>${c.m}<small>мин</small></span><span class="kd-chips">${chips(c, big)}</span></div>
+        <div class="kd-row"><span class="kd-min"><i class="kd-pip">${svg(c.v)}</i>${c.m}<small>мин</small></span><span class="kd-chips">${chips(c, big, cat)}</span></div>
         <div class="kd-t">${esc(c.t)}</div><div class="kd-r">${esc(c.r)}</div>
         <div class="kd-foot"><span class="kd-hint">↻ Что внутри</span><a class="kd-go" href="#unit-${esc(c.id)}" data-kd-open="${esc(c.id)}">Открыть →</a></div>
       </div><div class="kd-face kd-back">${back(c)}</div></div></div>`;
@@ -158,7 +160,8 @@
       const go = (n) => { const el = document.getElementById(co.dataset.kdCo); if (el) scrollToEl(el); else if (n) setTimeout(() => go(n - 1), 150); }; setTimeout(() => go(20), 50); return; }
     const pre = t.closest('[data-kd-preset]'); if (pre) { ev.preventDefault(); const onCat = !!document.getElementById('kd-cat-list'); applyPreset(onCat ? pre.dataset.kdPreset : (CAT.p = '', pre.dataset.kdPreset));
       track('kd-preset', { id: pre.dataset.kdPreset, from: onCat ? 'catalog' : 'home' });
-      if (onCat) { catChips(); catList(); const f = document.getElementById('v6-ask-t'); if (f) f.value = ''; } else V6.open('tasks'); return; }
+      // выбрали подборку — показываем результат: прокрутка к «Найдено N»; сняли подборку — остаёмся на месте
+      if (onCat) { catChips(); catList(); const f = document.getElementById('v6-ask-t'); if (f) f.value = ''; if (CAT.p) scrollToEl(document.querySelector('.kd-found')); } else V6.open('tasks'); return; }
     const all = t.closest('[data-kd-all]'); if (all) { ev.preventDefault(); CAT.a = aud; CAT.w = wrole; CAT.v = 'all'; CAT.l = 'all'; CAT.p = ''; track('kd-all', { aud }); V6.open('tasks'); return; }
     const pk = t.closest('[data-kd-pick]'); if (pk) { const h = document.getElementById('kd-verbs'); if (h) h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; }
     const wk = t.closest('[data-kd-work]'); if (wk) { ev.stopPropagation(); track('agency-door', { from: 'home-deck' }); V6.open('companies'); return; }
@@ -224,9 +227,8 @@
     const pr = PRESET(CAT.p);
     document.getElementById('kd-cat-found').innerHTML = (ready ? `Найдено ${ready} ${pl(ready, 'задание', 'задания', 'заданий')}` : 'Ничего не нашлось. Попробуйте другое слово или сбросьте фильтры')
       + (pr ? ` · подборка «${esc(pr.title)}» <button type="button" class="kd-pre-x" data-kd-preset="${esc(pr.id)}">сбросить</button>` : '');
-    box.innerHTML = items.map((c) => c.gap
-      ? `<div class="kd-row is-soon"><b>${esc(c.t)}<span class="kd-tag is-o">${esc(gname(c.grp))}</span></b><span class="kd-row-r">${esc(c.r)}</span><span class="kd-row-m">скоро</span></div>`
-      : `<a class="kd-row" href="#unit-${esc(c.id)}" data-kd-open="${esc(c.id)}"><b>${esc(c.t)}${c.review ? '<span class="kd-tag is-o">черновик</span>' : ''}<span class="kd-tag is-o">${esc(gname(c.grp))}</span>${c.lv && c.lv !== 'с нуля' ? `<span class="kd-tag is-lv">${esc(c.lv)}</span>` : ''}</b><span class="kd-row-r">${esc(c.r)}</span><span class="kd-row-m">${c.m}<small>мин</small></span></a>`).join('');
+    // 29.11: каталог — сеткой тех же карт, что колода на главной (переворот, «Открыть»), а не узким списком
+    box.innerHTML = items.map((c) => card(c, false, true)).join('');
   }
   function catChips() {
     const chip = (k, v, t) => `<button type="button" data-kd-cat="${k}" data-v="${esc(v)}" aria-pressed="${CAT[k] === v}">${esc(t)}</button>`;
@@ -249,9 +251,10 @@
       <div class="kd-fl"><span class="kd-fl-l">Что сделать</span><div class="kd-chiprow" id="kd-cat-v"></div></div>
       <div class="kd-fl"><span class="kd-fl-l">Уровень</span><div class="kd-chiprow" id="kd-cat-l"></div></div>
       <div class="kd-found"><span id="kd-cat-found"></span>${K.soon.length ? `<label><input type="checkbox" id="kd-cat-soon"${CAT.soon ? ' checked' : ''}> показать, что скоро</label>` : ''}</div>
-      <div class="kd-rows" id="kd-cat-list"></div>`;
+      <div class="kd-grid kd-cat-grid" id="kd-cat-list"></div>`;
     catChips(); catList();
-    if (CAT.p) setTimeout(() => scrollToEl(document.getElementById('kd-cat-p')), 0);
+    // пришли с подборкой (с главной) — сразу к найденным заданиям
+    if (CAT.p) setTimeout(() => scrollToEl(document.querySelector('.kd-found')), 0);
     if (document.getElementById('kd-cat-soon')) document.getElementById('kd-cat-soon').onchange = (ev) => { CAT.soon = ev.target.checked; catList(); };
     if (field) { field.value = CAT.q; field.addEventListener('input', () => { CAT.q = field.value; catList(); }); }
     if (!bound) { document.addEventListener('click', onClick); document.addEventListener('keydown', onKey); bound = true; }

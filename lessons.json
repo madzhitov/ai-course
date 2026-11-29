@@ -2,8 +2,8 @@
   "course": "Артефакты",
   "site": "https://ai.madzhitov.ru",
   "updated": "2026-11-29",
-  "total": 140,
-  "published": 124,
+  "total": 135,
+  "published": 119,
   "note": "modified у урока — дата изменения материала в Git; updated — дата релиза всего сайта.",
   "lessons": [
     {
@@ -1474,61 +1474,6 @@
       "published": true,
       "url": "https://ai.madzhitov.ru/lessons/v6.html",
       "app_url": "https://ai.madzhitov.ru/#lesson-v6"
-    },
-    {
-      "id": "v11",
-      "modified": "2026-10-07",
-      "track": "vibe",
-      "phase": null,
-      "title": "Справка: основы веба",
-      "duration": 50,
-      "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v11.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v11"
-    },
-    {
-      "id": "v12",
-      "modified": "2026-10-07",
-      "track": "vibe",
-      "phase": null,
-      "title": "Справка: данные и API",
-      "duration": 45,
-      "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v12.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v12"
-    },
-    {
-      "id": "v13",
-      "modified": "2026-10-07",
-      "track": "vibe",
-      "phase": null,
-      "title": "Справка: инструменты разработчика",
-      "duration": 40,
-      "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v13.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v13"
-    },
-    {
-      "id": "v14",
-      "modified": "2026-10-07",
-      "track": "vibe",
-      "phase": null,
-      "title": "Справка: от кода к продукту",
-      "duration": 40,
-      "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v14.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v14"
-    },
-    {
-      "id": "v15",
-      "modified": "2026-10-10",
-      "track": "vibe",
-      "phase": null,
-      "title": "Справка: продвинутые темы",
-      "duration": 60,
-      "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v15.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v15"
     }
   ]
 }

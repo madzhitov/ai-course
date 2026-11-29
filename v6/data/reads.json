@@ -122,6 +122,61 @@
    "date": "2026-11-27",
    "url": "/pochitat/gaidy/creative-stack-2026.html",
    "cover": "v6/art/trail-projects.webp"
+  },
+  {
+   "id": "how-the-web-works",
+   "title": "Как устроен веб: карта для тех, кто не пишет код",
+   "lead": "Что происходит между адресом в браузере и готовой страницей, чем frontend отличается от backend и зачем в коде от нейросети появляются Node.js, React и фреймворки.",
+   "minutes": 6,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/how-the-web-works.html",
+   "cover": "v6/art/lesson.webp"
+  },
+  {
+   "id": "data-api-login",
+   "title": "Где живут данные и как программы договариваются: базы, API и вход",
+   "lead": "Чем база данных отличается от хранилища в браузере, что такое API и webhook, как сайт понимает, кто вы, и почему вход для пользователей не стоит писать с нуля.",
+   "minutes": 6,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/data-api-login.html",
+   "cover": "v6/art/knowledge.webp"
+  },
+  {
+   "id": "git-packages-keys-spec",
+   "title": "Git, пакеты, ключи и ТЗ: на чём держится любой проект",
+   "lead": "Как Git хранит историю и почему коммит ещё не публикация, что такое пакеты и файл зависимостей, где держать ключи и как написать задание, по которому нейросеть сделает то, что нужно.",
+   "minutes": 6,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/git-packages-keys-spec.html",
+   "cover": "v6/art/role-creator.webp"
+  },
+  {
+   "id": "code-to-product",
+   "title": "Как код становится продуктом: публикация, приложения и схема целиком",
+   "lead": "Что происходит между командой push и сайтом по вашему адресу, какой хостинг нужен статической странице, а какой боту, чем мобильное приложение отличается от сайта и как выглядит схема типового проекта.",
+   "minutes": 5,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/code-to-product.html",
+   "cover": "v6/art/icon-puti.webp"
+  },
+  {
+   "id": "prototype-to-product",
+   "title": "Чем прототип отличается от продукта: отладка, тесты, скорость и защита",
+   "lead": "Как читать ошибки и показывать их нейросети, что и когда тестировать, зачем кэш и мониторинг, как сделать сайт заметным для поисковиков и от каких атак защищаться в первую очередь.",
+   "minutes": 8,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/prototype-to-product.html",
+   "cover": "v6/art/role-specialist.webp"
   }
  ]
 }
