@@ -483,7 +483,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
           body = `<div class="v6-role-hero"><div><span class="v6t ${r.state === 'growing' ? 'is-grey' : ''}">${roleReady.length ? 'Готовые задания' : roleDrafts.length ? 'Задания на проверке' : r.state === 'growing' ? 'Роль растёт' : 'Роль'}</span><h1 class="v6-d" style="margin-top:20px !important">${e(r.title)}</h1>
               <p class="v6-lead">${e(r.description)}.</p>${pick}</div>${ART_WEBP.has('role-' + r.id) ? art('role-' + r.id, 'v6-phero-art') : ''}</div>
             ${draftBlock}${taskBlock}
-            ${r.state === 'growing' && !roleReady.length && !roleDrafts.length ? `<section class="v6-sec" style="margin-top:56px"><div class="v6-card"><h2 class="v6-h3">Что уже есть и что будет</h2><p class="v6-lead" style="font-size:18px">Сейчас для этой роли ${ready.length} ${pluralUrok(ready.length)}${routes.length ? ` и ${routes.length === 1 ? 'готовый маршрут' : 'готовые маршруты'}` : ''}. Задачи и короткие задания появятся — роль растёт.</p></div></section>` : ''}
+            ${r.state === 'growing' && !roleReady.length && !roleDrafts.length ? `<section class="v6-sec" style="margin-top:56px"><div class="v6-card"><h3 class="v6-h3">Что уже есть и что будет</h3><p class="v6-lead" style="font-size:18px">Сейчас для этой роли ${ready.length} ${pluralUrok(ready.length)}${routes.length ? ` и ${routes.length === 1 ? 'готовый маршрут' : 'готовые маршруты'}` : ''}. Задачи и короткие задания появятся — роль растёт.</p></div></section>` : ''}
             ${routes.length ? `<section class="v6-sec"><div class="v6-sec-head"><h2 class="v6-h2">Готовые маршруты</h2></div><div class="v6-grid2">${routes.map((x) => `<div class="v6-task"><h3>${e(stripEmoji(x.title))}</h3><p>${e(x.description || '')}</p><span class="v6-meta">${e(x.meta || '')}</span><button class="v6b is-soft is-sm" onclick="${x.lessons && x.lessons.length ? `openLesson(${lessonArg(x.lessons[0])})` : `openSection('${e(x.section || 'main')}')`}">Начать маршрут</button></div>`).join('')}</div></section>` : ''}
             ${r.id === 'creator' ? `<section class="v6-sec"><div class="v6-dark v6-dark-row"><div><span class="v6-meta">Путь роли</span><h2 class="v6-h2" style="margin-top:12px !important">${e(D.paths.main.title)}</h2><p style="margin-top:12px">Общий старт из пяти уроков, потом четыре уровня. Каждый замыкается Вехой.</p></div><button class="v6b is-accent" onclick="V6.open('paths')">Открыть путь</button></div></section>`
               : !ls_.length ? '' : `<section class="v6-sec"><div class="v6-sec-head"><h2 class="v6-h2">Уроки роли</h2></div><div class="v6-card"><ul class="v6-steps">${ls_.map((l) => l.content ? `<li class="${done(l.id) ? 'is-done' : ''}"><a onclick="openLesson(${lessonArg(l.id)})"><span class="dot">${done(l.id) ? '✓' : ''}</span><span>${e(l.title)}</span><span class="v6-meta">${l.duration ? l.duration + ' мин' : ''}</span></a></li>` : `<li><span class="row"><span class="dot"></span><span class="v6-meta">${e(l.title)}</span><span class="v6-meta">пишется</span></span></li>`).join('')}</ul></div></section>`}
@@ -901,7 +901,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       return x.href ? `<a class="v6-tool" href="${x.href}">${inner}</a>` : `<a class="v6-tool" href="#${x.hash}" onclick="${x.on}; return false;">${inner}</a>`;
     };
     const groups = toolItems().map((g) => ({ ...g, items: g.items.filter((x) => !q || norm(x.title + ' ' + x.gives).includes(q)) })).filter((g) => g.items.length);
-    box.innerHTML = groups.length ? groups.map((g) => `<section class="v6-toolg"><h2 class="v6-h3">${e(g.title)} <span class="v6-meta">${g.items.length}</span></h2><div class="v6-tools">${g.items.map(card).join('')}</div></section>`).join('') : '<p class="v6-meta">Ничего не нашлось. Попробуйте другое слово.</p>';
+    box.innerHTML = groups.length ? groups.map((g) => `<section class="v6-toolg"><h3 class="v6-h3">${e(g.title)} <span class="v6-meta">${g.items.length}</span></h3><div class="v6-tools">${g.items.map(card).join('')}</div></section>`).join('') : '<p class="v6-meta">Ничего не нашлось. Попробуйте другое слово.</p>';
   }
   function knowledgePage() {
     shell('<div class="v6c" id="v6-kn"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
@@ -1621,12 +1621,12 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
           <div class="v6-task"><span class="v6-meta">Бесплатно</span><h3>Своими силами</h3><p>Отправьте команде ссылку на «Решения». Каждый проходит задания сам и уносит результат. Без регистрации.</p><button class="v6b is-soft is-sm" onclick="V6.open('tasks')">Открыть решения</button></div>
           <div class="v6-task"><span class="v6-meta">Когда учиться некогда</span><h3>Внедрение под ключ</h3><p>Отчёты и автоматизации под ваши процессы делает Руслан Маджитов с командой. Пример — сервис «Птичка напела».</p><a class="v6b is-soft is-sm" href="https://birdtold.ru/demo" target="_blank" rel="noopener" onclick="umTrack('bird-door', { from: 'companies' })">Посмотреть пример ↗</a></div>
         </div></section>
-        <section class="v6-psec" id="co-system"><details class="v6-co-more"><summary><h2 class="v6-h3">Если нужен разбор бренда, а не обучение</h2><span class="v6-meta">${e(BS.packages.lead)}</span></summary>
+        <section class="v6-psec" id="co-system"><details class="v6-co-more"><summary><h3 class="v6-h3">Если нужен разбор бренда, а не обучение</h3><span class="v6-meta">${e(BS.packages.lead)}</span></summary>
           <ol class="v6-copk" style="margin-top:20px">
             <li class="v6-copk-i is-free"><span class="v6-copk-n">0</span><div class="v6-copk-b"><b>Диагностика стадии</b><p>Пять стадий бренда, 13 вопросов, три самых слабых места и первые дела. Сами, за 3 минуты.</p></div><div class="v6-copk-m"><span class="v6-meta">бесплатно</span><a class="v6b is-soft is-sm" href="#brand-stages" onclick="V6.open('brand-stages'); return false;">Пройти</a></div></li>
             ${BS.packages.items.map((x, n) => `<li class="v6-copk-i"><span class="v6-copk-n">${n + 1}</span><div class="v6-copk-b"><b>${e(x.name)}</b><p>${e(x.text)}</p><p class="v6-copk-r">${e(x.result)}</p></div><div class="v6-copk-m"><span class="v6-meta">${e(x.time)}</span><small>${e(x.data)}</small><a class="v6b is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-system-${e(x.id)}' })">Обсудить ↗</a></div></li>`).join('')}
           </ol></details></section>
-        <section class="v6-psec"><div class="v6-card v6-co-safe"><span class="v6-meta">Безопасность</span><h2 class="v6-h3">Правила использования ИИ в компании</h2>
+        <section class="v6-psec"><div class="v6-card v6-co-safe"><span class="v6-meta">Безопасность</span><h3 class="v6-h3">Правила использования ИИ в компании</h3>
           <p>Что можно отправлять в модели, а что нельзя, какие инструменты разрешить и как проверять ответы.</p>
           <span class="v6-co-safe-l">${l3 && l3.content ? `<a class="v6-link" href="#lesson-3" onclick="openLesson(3); return false;">Урок для сотрудников · бесплатно →</a>` : ''}<span class="v6-meta">Правила под вашу компанию — в пилоте</span></span></div></section>
         <section class="v6-sec" id="co-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta">Обсудить задачу</span><h2 class="v6-h2" style="margin-top:16px !important">Напишите Руслану в Telegram</h2></div>
@@ -1712,7 +1712,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         <section class="v6-sec"><div class="v6-sec-head"><div><h2 class="v6-h2">План на 30 дней</h2><p>Не больше одного-двух дел в неделю. У каждого есть цифра, по которой видно, сработало ли.</p></div></div>
           <ol class="v6-copk">${SMP.plan.map(([w, x, m], i) => `<li class="v6-copk-i"><span class="v6-copk-n">${i + 1}</span><div class="v6-copk-b"><b>${e(x)}</b><p class="v6-copk-r">${e(m)}</p></div><div class="v6-copk-m"><span class="v6-meta">${e(w)}</span></div></li>`).join('')}</ol>
           <p class="v6-meta" style="margin-top:16px">В разбор не вошли реклама, техническое SEO и ассортимент: это отдельные задачи. Если по ходу видно проблему там, она попадает в отчёт со статусом «проверить».</p></section>
-        <section class="v6-sec" id="smp-mini"><div class="v6-card v6-smp-mini"><span class="v6-meta">Бесплатно · мини-разбор с Алёшей</span><h2 class="v6-h3">Опишите бизнес одной фразой</h2>
+        <section class="v6-sec" id="smp-mini"><div class="v6-card v6-smp-mini"><span class="v6-meta">Бесплатно · мини-разбор с Алёшей</span><h3 class="v6-h3">Опишите бизнес одной фразой</h3>
           <p>Алёша не видит ваш сайт и цифры. Он назовёт места, где такой бизнес обычно теряет деньги, и что проверить у себя первым. Это гипотезы для самопроверки, не разбор.</p>
           <label class="v6-uinput"><span class="v6-meta">Что продаёте, где и кому</span><textarea id="v6-smp-biz" rows="2" maxlength="400" placeholder="Например: детская одежда из хлопка, свой сайт и Wildberries, средний чек 3 500 ₽"></textarea><span class="v6-meta">Текст уйдёт Алёше. Не пишите туда пароли и данные покупателей.</span></label>
           <span class="v6-btns" style="margin-top:16px"><button type="button" class="v6b is-accent" onclick="V6.smpAsk()">Получить мини-разбор</button><button type="button" class="v6b is-soft" onclick="V6.smpCopy(this)">Скопировать запрос</button>${leaksSelfLink('co-sample')}</span>
@@ -1783,10 +1783,10 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     track('co-audit-result', { tasks: rows.length, hours: Math.round(week) });
     const phrase = `Здравствуйте, Руслан! Посчитали на Артефактах: отдел тратит около ${month} ч в месяц на ${rows.length} ${plural(rows.length, 'задачу', 'задачи', 'задач')}${top.length ? ', больше всего — ' + top.map((x) => x.u.title.toLowerCase()).join('; ') : ''}. Хочу обсудить пилот.`;
     box.innerHTML = `<div class="v6-ca-sum"><div><span class="v6-meta">Сейчас уходит</span><b>${fmtH(week)} ч в неделю</b><small>около ${month} ч в месяц</small></div><div><span class="v6-meta">Задач отмечено</span><b>${rows.length}</b><small>по каждой есть задание по шагам</small></div></div>
-      <h2 class="v6-h3" style="margin-top:32px">Карта: с чего начать</h2>
+      <h3 class="v6-h3" style="margin-top:32px">Карта: с чего начать</h3>
       <ol class="v6-ca-map">${rows.map((x) => `<li><span class="v6-ca-hh">${x.h ? fmtH(x.h) + ' ч/нед' : 'часы не указаны'}</span><span><b>${e(x.u.title)}</b><small>${e(x.u.result || '')}</small></span><a class="v6-link" href="#unit-${e(x.u.id)}" onclick="V6.openUnit('${e(x.u.id)}','co-audit'); return false;">Задание · ${x.u.minutes} мин →</a></li>`).join('')}</ol>
       <p class="v6-meta" style="margin-top:16px">Сколько времени сэкономит ИИ, зависит от ваших данных и процесса. Задание показывает, за сколько минут его проходят по шагам; в пилоте замеряем до и после на ваших задачах.</p>
-      <div class="v6-card" style="margin-top:28px"><h2 class="v6-h3">Разобрать карту с командой</h2><p>Пилот начинается с этого замера. Скопируйте фразу с итогом и отправьте Руслану.</p>${tgBox('ca-phrase', phrase, 'audit')}</div>`;
+      <div class="v6-card" style="margin-top:28px"><h3 class="v6-h3">Разобрать карту с командой</h3><p>Пилот начинается с этого замера. Скопируйте фразу с итогом и отправьте Руслану.</p>${tgBox('ca-phrase', phrase, 'audit')}</div>`;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // ---------- Стадии бренда: перенесено из Stage 06.10 (диагностика, пять стадий, метод). Аудит и внедрение — формат «Внедрение» для компаний ----------
@@ -1815,12 +1815,12 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     const c = BS.check, Q = c.questions, S = BS.stages;
     const opt = (t, on) => `<button type="button" class="v6b is-soft" onclick="${on}">${t}</button>`;
     if (BSC.rev === null) {
-      box.innerHTML = `<p class="v6-meta">Шаг 1 из 14</p><h2 class="v6-h3">Какая годовая выручка бренда?</h2><div class="v6-bs-opts">${S.map((x, i) => opt(`${e(x.name)} <small>${e(x.revenue)}</small>`, `V6.bsRev(${i})`)).join('')}</div>`;
+      box.innerHTML = `<p class="v6-meta">Шаг 1 из 14</p><h3 class="v6-h3">Какая годовая выручка бренда?</h3><div class="v6-bs-opts">${S.map((x, i) => opt(`${e(x.name)} <small>${e(x.revenue)}</small>`, `V6.bsRev(${i})`)).join('')}</div>`;
       return;
     }
     if (BSC.i < Q.length) {
       const q = Q[BSC.i];
-      box.innerHTML = `<p class="v6-meta">Шаг ${BSC.i + 2} из 14 · ${e(q.area)}</p><h2 class="v6-h3">${e(q.q)}</h2>
+      box.innerHTML = `<p class="v6-meta">Шаг ${BSC.i + 2} из 14 · ${e(q.area)}</p><h3 class="v6-h3">${e(q.q)}</h3>
         <div class="v6-bs-opts">${[['Да', 2], ['Частично', 1], ['Нет', 0]].concat(q.na ? [['Не применимо', -1]] : []).map(([t, v]) => opt(t, `V6.bsAns(${v})`)).join('')}</div>
         <button type="button" class="v6-link" onclick="V6.bsBack()">← назад</button>`;
       return;
@@ -1834,7 +1834,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     const stOf = (id) => S.find((x) => x.id === id);
     box.innerHTML = `<div class="v6-bs-res"><div><span class="v6-meta">Стадия по выручке</span><b>${e(S[BSC.rev].name)}</b><small>${e(S[BSC.rev].revenue)}</small></div><div><span class="v6-meta">Готовность процессов</span><b>${e(S[r].name)}</b><small>${pct}% по 13 направлениям</small></div></div>
       <div class="v6-bs-gap${gap === c.gaps.behind ? ' is-risk' : ''}"><b>${e(gap.label)}</b><p>${e(gap.text)}</p></div>
-      <h2 class="v6-h3">Самые слабые места</h2>
+      <h3 class="v6-h3">Самые слабые места</h3>
       ${weak.length ? `<ul class="v6-bs-weak">${weak.map((x) => { const st = stOf(x.q.stage); return `<li><b>${e(x.q.area)}</b><span>${e(x.q.fix)}</span>${st ? `<button type="button" class="v6-link" onclick="V6.bsGo('${e(st.id)}')">Что делать: стадия «${e(st.name)}» →</button>` : ''}</li>`; }).join('')}</ul>` : '<p>Явных провалов нет. Точную глубину покажет аудит на ваших данных.</p>'}
       <span class="v6-btns"><button type="button" class="v6b is-accent" onclick="V6.bsGo('${e(S[BSC.rev].id)}')">К делам стадии «${e(S[BSC.rev].name)}»</button><button type="button" class="v6b is-soft" onclick="V6.bsReset()">Пройти заново</button></span>
       <div class="v6-tdoor"><span>Разобрать результат вместе с вашей командой.</span><a href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'brand-check-result' })">${e(consultation)} ↗</a></div>`;
