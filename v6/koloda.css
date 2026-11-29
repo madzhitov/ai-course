@@ -293,13 +293,19 @@ body.v6 .kd-rows>a.kd-row:hover b{color:var(--accent)}
 .kd-pre-l{font-size:14px;line-height:1.4;color:var(--text-2)}
 .kd-pre-x{border:0;background:none;color:var(--accent);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
 @media (max-width:760px){.kd-pres{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kd-pre-img{aspect-ratio:4/3}.kd-pre-l{display:none}.kd-pre-b b{font-size:15px}}
-/* полоса «Новое» в строке онбординга */
-.kd-news{display:inline-flex;align-items:baseline;gap:8px;margin-left:auto;padding:6px 12px;border-radius:8px;background:var(--accent-tint);color:var(--ink);text-decoration:none;font-size:14px;max-width:100%;min-width:0}
-.kd-news[hidden]{display:none!important}
-.kd-news-k{font-weight:600;color:var(--accent);white-space:nowrap}
-.kd-news-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
-.kd-news:hover .kd-news-t{text-decoration:underline}
-@media (max-width:760px){.kd-news{margin-left:0;order:-1;width:100%}}
+/* Что нового (29.11): три последние записи между полосой и «Что нужно сделать?» */
+.kd-newstop{margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 16px}
+.kd-newstop[hidden]{display:none!important}
+.kd-nt-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+.kd-nt-k{font:700 13px/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+body.v6 .kd-newstop a.kd-nt-all{font-size:14px;color:var(--accent);font-weight:600;text-decoration:none}
+.kd-nt-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.v6 .kd-newstop a.kd-nt-i{display:grid;gap:4px;align-content:start;padding:10px 12px;border-radius:8px;background:var(--accent-tint);color:var(--ink);text-decoration:none}
+.kd-nt-i small{font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
+.kd-nt-i span{font-size:15px;line-height:1.35;font-weight:600;text-wrap:pretty}
+body.v6 .kd-newstop a.kd-nt-i:hover span,body.v6 .kd-newstop a.kd-nt-all:hover{text-decoration:underline}
+body.v6 .kd-newstop a.kd-nt-pulse{display:none}
+@media (max-width:760px){.kd-newstop{padding:0;border:0;background:none;margin-top:10px}.kd-nt-head,.kd-nt-list{display:none}body.v6 .kd-newstop a.kd-nt-pulse{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;background:var(--accent-tint);color:var(--ink);text-decoration:none;font-size:14.5px}.kd-nt-pulse span{font-variant-numeric:tabular-nums}.kd-nt-pulse b{color:var(--accent);font-weight:600;white-space:nowrap}}
 /* услуги для бизнеса — плашки-ссылки */
 .kd-wl a{display:grid;gap:4px;color:inherit;text-decoration:none;height:100%}
 .kd-wl li{transition:border-color .15s}
@@ -310,13 +316,11 @@ body.v6 .kd-rows>a.kd-row:hover b{color:var(--accent)}
 #kd-about{display:grid;gap:56px}
 .kd-aboutzone{gap:56px}
 .kd-more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:24px 0 0}
-body.v6 .kd-onb-band a.kd-news{text-decoration:none;font-weight:400;color:var(--ink)}
 .v6x-homedoor{margin-top:32px}
 .kd-wb a{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:12px 18px;font:600 14px/1.2 var(--font-body);text-decoration:none}
 .kd-wb a:hover{border-color:var(--accent)}
-@media (max-width:760px){.kd-news{flex-wrap:wrap;gap:2px 8px}.kd-news-t{white-space:normal}}
 .kd-pre-b b{text-wrap:balance}.kd-pre-l{text-wrap:pretty}
-.kd-pre-n,.kd-news-k,#kd-cat-found{font-variant-numeric:tabular-nums}
+.kd-pre-n,#kd-cat-found{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.kd-pre,.kd-wl li{transition:none}}
 /* элементы сетки «Об Артефактах» не растягиваются по широкой таблице сервисов (min-width:auto у grid-элементов); таблица скроллится внутри .kd-tbl */
 #kd-about > *, .kd-aboutzone > *, .kd-work > * { min-width:0; }

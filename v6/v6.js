@@ -307,22 +307,20 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       </div>
       ${trails ? `<p class="v6-roleline" style="margin-top:20px"><span>Мини-курсы рядом с путём:</span>${trails}</p>` : ''}</section>`;
   }
-  // Новое (27.11): одна строка в полосе наверху главной — свежая запись «Что нового» за 14 дней; в полосе и в развёрнутом онбординге
-  function newsBand() {
-    const a = document.getElementById('kd-news'); if (!a) return;
-    const c = (CHANGELOG || []).find((x) => (Date.now() - new Date(x.date).getTime()) / 864e5 <= 14);
-    if (!c) { a.hidden = true; return; }
-    a.innerHTML = `<span class="kd-news-k">Новое · ${e(fmtDateRu(c.date))}</span><span class="kd-news-t">${e(stripEmoji(c.title))}</span>`;
-    a.href = c.link || '#changelog';
-    a.onclick = (ev) => { umTrack('news-top', { link: c.link || 'changelog' }); if (!c.link) { ev.preventDefault(); openStaticPage('changelog'); } };
-    a.hidden = false;
-  }
-  // свежая запись «Что нового» сразу под первым экраном: последние 2, если им не больше 30 дней
+  // Что нового (29.11): блок из трёх последних записей между полосой и «Что нужно сделать?» — виден всем, и новичкам с развёрнутым онбордингом.
+  // Записи старше 30 дней не показываем: старая новость говорит, что сайт стоит. На телефоне только дата обновления и ссылка — видно темп, первый экран не съедается.
   function newsTop() {
-    const fresh = (CHANGELOG || []).filter((c) => (Date.now() - new Date(c.date).getTime()) / 864e5 <= 30).slice(0, 2);
-    if (!fresh.length) return '';
-    const it = (c) => c.link ? `<a href="${e(c.link)}" onclick="umTrack('news-top', { link: '${e(c.link)}' })">${e(stripEmoji(c.title))}</a>` : `<a href="#changelog" onclick="openStaticPage('changelog'); return false;">${e(stripEmoji(c.title))}</a>`;
-    return `<section class="v6-newstop" aria-label="Новое на сайте"><span class="v6-meta">Новое</span>${fresh.map((c) => `<span class="v6-newstop-i">${it(c)}<small>${e(fmtDateRu(c.date))}</small></span>`).join('')}<a class="v6-link" href="#changelog" onclick="openStaticPage('changelog'); return false;">Все изменения →</a></section>`;
+    const box = document.getElementById('kd-newstop'); if (!box) return;
+    const fresh = (CHANGELOG || []).filter((c) => (Date.now() - new Date(c.date).getTime()) / 864e5 <= 30).slice(0, 3);
+    if (!fresh.length) { box.hidden = true; return; }
+    const it = (c) => `<a class="kd-nt-i" href="${e(c.link || '#changelog')}" data-link="${e(c.link || '')}"><small>${e(fmtDateRu(c.date))}</small><span>${e(stripEmoji(c.title))}</span></a>`;
+    box.innerHTML = `<a class="kd-nt-pulse" href="#changelog"><span>Обновлено ${e(fmtDateRu(fresh[0].date))}</span><b>Что нового →</b></a><div class="kd-nt-head"><span class="kd-nt-k">Что нового</span><a class="kd-nt-all" href="#changelog">Все изменения →</a></div><div class="kd-nt-list">${fresh.map(it).join('')}</div>`;
+    box.querySelectorAll('a').forEach((a) => { a.onclick = (ev) => {
+      const link = a.dataset.link;
+      umTrack('news-top', { link: link || 'changelog' });
+      if (!link) { ev.preventDefault(); openStaticPage('changelog'); }
+    }; });
+    box.hidden = false;
   }
   function home() {
     setPage(true, null);
@@ -337,7 +335,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       [...el.children].forEach((n) => { if (n !== pre) n.remove(); });
       pre.removeAttribute('id');
       document.documentElement.classList.remove('not-home'); // неизвестный адрес (#что-то) тоже открывает главную
-    } else el = shell(`<div class="v6c" id="v6-home"><div id="v6-strip"></div><section class="kd-onb" id="kd-onb" aria-label="Как тут всё устроено"><div class="kd-onb-full"><h2 class="kd-onb-h">Как тут всё устроено</h2><p class="kd-onb-lead">Бесплатная платформа про ИИ в работе и учёбе. Три раздела: выберите, с чего начать, или вытяните задание ниже.</p><div class="kd-three"><a class="kd-tile" href="#tasks" onclick="V6.open('tasks'); return false;"><span class="kd-tile-k">Сделать</span><b>Решения</b><span class="kd-tile-p">Задания по шагам на ваших данных: письмо, расчёт, план, презентация. Результат за 15–60 минут.</span><span class="kd-tile-n"><span id="kd-n-units">задания по шагам</span></span><span class="kd-tile-go">Найти задание</span></a><a class="kd-tile" href="#paths" onclick="V6.open('paths'); return false;"><span class="kd-tile-k">Научиться</span><b>Обучение</b><span class="kd-tile-p">Путь от первых запросов до своих приложений и короткие мини-курсы по темам.</span><span class="kd-tile-n"><span id="kd-n-lessons">уроки</span><span id="kd-n-minis">мини-курсы</span></span><span class="kd-tile-go">Начать учиться</span></a><a class="kd-tile" href="#knowledge" onclick="V6.open('knowledge'); return false;"><span class="kd-tile-k">Разобраться</span><b>Справочник</b><span class="kd-tile-p">Методы, термины, инструменты и сервисы, которые работают без VPN.</span><span class="kd-tile-n"><span id="kd-n-fw">методы</span><span id="kd-n-terms">термины</span></span><span class="kd-tile-go">Открыть справочник</span></a></div><button type="button" class="kd-onb-close" data-kd-onb="1">Понятно, свернуть</button></div><div class="kd-onb-band"><span><b>Артефакты</b> — бесплатно, на русском, без регистрации:</span><a href="#tasks" onclick="V6.open('tasks'); return false;"><span id="kd-b-units">решения</span></a><a href="#paths" onclick="V6.open('paths'); return false;"><span id="kd-b-lessons">обучение</span></a><a href="#knowledge" onclick="V6.open('knowledge'); return false;"><span id="kd-b-fw">справочник</span></a><a href="/pochitat/">почитать</a><a class="kd-news" id="kd-news" hidden></a><button type="button" data-kd-onb="0">Как тут всё устроено</button></div></section><section class="kd-hero" id="kd-hero"><div><h1 class="kd-h1" id="kd-h1">Что нужно сделать?</h1><p class="kd-lead" id="kd-lead">Выберите действие и вытяните карту. На каждой готовая вещь, время и сервис без VPN. На обороте шаги, запрос для ИИ и проверка результата.</p><div class="kd-verbs" id="kd-verbs"></div></div><div class="kd-firstbox"><span class="kd-firsttag">Первая карта</span><div id="kd-first"></div><p class="kd-note" id="kd-note"></p></div></section><div id="v6-home-rest"></div></div>`);
+    } else el = shell(`<div class="v6c" id="v6-home"><div id="v6-strip"></div><section class="kd-onb" id="kd-onb" aria-label="Как тут всё устроено"><div class="kd-onb-full"><h2 class="kd-onb-h">Как тут всё устроено</h2><p class="kd-onb-lead">Бесплатная платформа про ИИ в работе и учёбе. Три раздела: выберите, с чего начать, или вытяните задание ниже.</p><div class="kd-three"><a class="kd-tile" href="#tasks" onclick="V6.open('tasks'); return false;"><span class="kd-tile-k">Сделать</span><b>Решения</b><span class="kd-tile-p">Задания по шагам на ваших данных: письмо, расчёт, план, презентация. Результат за 15–60 минут.</span><span class="kd-tile-n"><span id="kd-n-units">задания по шагам</span></span><span class="kd-tile-go">Найти задание</span></a><a class="kd-tile" href="#paths" onclick="V6.open('paths'); return false;"><span class="kd-tile-k">Научиться</span><b>Обучение</b><span class="kd-tile-p">Путь от первых запросов до своих приложений и короткие мини-курсы по темам.</span><span class="kd-tile-n"><span id="kd-n-lessons">уроки</span><span id="kd-n-minis">мини-курсы</span></span><span class="kd-tile-go">Начать учиться</span></a><a class="kd-tile" href="#knowledge" onclick="V6.open('knowledge'); return false;"><span class="kd-tile-k">Разобраться</span><b>Справочник</b><span class="kd-tile-p">Методы, термины, инструменты и сервисы, которые работают без VPN.</span><span class="kd-tile-n"><span id="kd-n-fw">методы</span><span id="kd-n-terms">термины</span></span><span class="kd-tile-go">Открыть справочник</span></a></div><button type="button" class="kd-onb-close" data-kd-onb="1">Понятно, свернуть</button></div><div class="kd-onb-band"><span><b>Артефакты</b> — бесплатно, на русском, без регистрации:</span><a href="#tasks" onclick="V6.open('tasks'); return false;"><span id="kd-b-units">решения</span></a><a href="#paths" onclick="V6.open('paths'); return false;"><span id="kd-b-lessons">обучение</span></a><a href="#knowledge" onclick="V6.open('knowledge'); return false;"><span id="kd-b-fw">справочник</span></a><a href="/pochitat/">почитать</a><button type="button" data-kd-onb="0">Как тут всё устроено</button></div></section><section class="kd-newstop" id="kd-newstop" aria-label="Что нового" hidden></section><section class="kd-hero" id="kd-hero"><div><h1 class="kd-h1" id="kd-h1">Что нужно сделать?</h1><p class="kd-lead" id="kd-lead">Выберите действие и вытяните карту. На каждой готовая вещь, время и сервис без VPN. На обороте шаги, запрос для ИИ и проверка результата.</p><div class="kd-verbs" id="kd-verbs"></div></div><div class="kd-firstbox"><span class="kd-firsttag">Первая карта</span><div id="kd-first"></div><p class="kd-note" id="kd-note"></p></div></section><div id="v6-home-rest"></div></div>`);
     load().then(() => {
       const pn = document.getElementById('v6-pre-n');
       const nReady = D.units.filter((u) => hasSteps(u) && !u.review).length;
@@ -378,7 +376,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       box('v6-home-rest').innerHTML = '<div id="kd-rest"></div>' + `<div class="v6x-homedoor">${xDoor('setup', 'Не знаете, с какого сервиса начать?', 'Мой ИИ-сетап за 5 минут: четыре вопроса, два сервиса и три первых задания', 'home')}</div>` + learnBlock()
         + '<div class="kd-aboutzone"><h2 class="v6-h2">Об Артефактах</h2>' + '<div id="v6-reads-home"></div><div id="kd-about"></div>' + authorBlock() + '</div>';
       if (window.Koloda) Koloda.mount(D, box('kd-rest'), box('kd-about'));
-      readsHome(); newsBand();
+      readsHome(); newsTop();
     }).catch(() => fail('v6-home'));
     return el;
   }
