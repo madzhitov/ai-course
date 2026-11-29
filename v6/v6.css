@@ -1440,3 +1440,42 @@ body.v6 .lesson-content .v6-page .v6-readc.is-soon { background:transparent; bor
   .v6-smp-rows .v6-smp-st { justify-self:start; }
 }
 @media (max-width:520px) { .v6-smp-facts { grid-template-columns:minmax(0, 1fr); } .v6-leaks { gap:20px; padding:22px 18px; } .v6-leaks .v6-btns .v6b { white-space:normal; height:auto; min-height:44px; text-align:left; } }
+
+/* ===== Система 29.11 (DESIGN.md §5–6): единые кнопки, карточки, отступы. Первая страница по ней — «Для бизнеса» (#v6-co). ===== */
+/* кнопки: углы 10 у всех, высоты 56 / 44; текстовая кнопка — третий вид */
+.v6b.is-sm { border-radius:var(--r-sm); }
+.v6b.is-text { background:none; color:var(--accent); padding:0 8px; border:0; }
+.v6-page a.v6b.is-text { color:var(--accent) !important; }
+.v6b.is-text:hover { text-decoration:underline !important; text-underline-offset:3px; }
+/* карточка: поля 24, высота по тексту */
+#v6-co .v6-task { min-height:0; padding:24px; gap:8px; border-radius:var(--r-md); }
+#v6-co .v6-task > p { font-size:16px; line-height:1.55; }
+#v6-co .v6-task .v6b { margin-top:12px; }
+#v6-co .v6-grid2, #v6-co .v6-grid3 { gap:16px; }
+/* разделы: 64 / 48 между ними */
+#v6-co .v6-psec { padding-bottom:64px; }
+#v6-co > .v6-sec { margin:0 0 64px; }
+#v6-co .v6-phero { padding-bottom:64px; }
+/* заголовок раздела и содержимое: один зазор 24 (gap у .v6-psec), без добавочных отступов */
+#v6-co .v6-psec > .v6-grid2, #v6-co .v6-psec > .v6-grid3, #v6-co .v6-psec > ol.v6-copk { margin-top:0 !important; }
+#v6-co .v6-sec-head { margin:0 !important; }
+#v6-co .v6-sec-head > div { flex:1; }
+#v6-co .v6-sec-head .v6-meta { max-width:640px; }
+/* шаги пилота и пакеты — по общему левому краю */
+.v6-page ol.v6-copk { margin-left:0; }
+/* короткие факты строкой с линией сверху */
+.v6-facts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px; margin-top:12px; }
+.v6-facts > div { border-top:2px solid var(--accent); padding-top:12px; display:flex; flex-direction:column; gap:4px; }
+.v6-facts p { margin:0; font-size:16px; line-height:1.55; color:var(--text-2); }
+/* безопасность: ссылка «→» и подпись в строку */
+.v6-co-safe-l { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:baseline; }
+/* тёмная панель — одна на сайт, обращение к Руслану: главная кнопка белая, вторая в белой рамке, обе 56 */
+.v6-co-tg.is-dark .v6b.is-accent, body.v6 .lesson-content .v6-companies a.v6b.is-accent { background:#fff; color:var(--ink) !important; height:var(--h-btn); padding:0 24px; font-size:18px; }
+.v6-co-tg.is-dark .v6b.is-soft { background:transparent; color:#fff; border:1px solid rgba(255,255,255,.5); }
+.v6-co-tg.is-dark .v6b.is-soft:hover { border-color:#fff; }
+.v6-companies .v6-meta { font-size:14px !important; }
+@media (max-width:720px) {
+  .v6-facts { grid-template-columns:minmax(0,1fr); gap:16px; }
+  #v6-co .v6-psec { padding-bottom:48px; }
+  #v6-co > .v6-sec { margin-bottom:48px; }
+}

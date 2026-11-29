@@ -1572,7 +1572,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
   // блок «написать в Telegram»: фраза текстом, кнопка «Скопировать», ссылка на чат
   function tgBox(id, phrase, from, dark) {
     return `<div class="v6-co-tg${dark ? ' is-dark' : ''}"><span class="v6-meta">Первая фраза, можно скопировать</span><p class="v6-co-phrase" id="${id}">${e(phrase)}</p>
-      <span class="v6-btns"><button type="button" class="v6b is-soft is-sm" onclick="V6.copyText('${id}', this); V6.coTrack('co-copy', '${from}')">Скопировать</button><a class="v6b is-accent is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Написать в Telegram ↗</a></span></div>`;
+      <span class="v6-btns"><a class="v6b is-accent${dark ? '' : ' is-sm'}" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Написать в Telegram ↗</a><button type="button" class="v6b is-soft${dark ? '' : ' is-sm'}" onclick="V6.copyText('${id}', this); V6.coTrack('co-copy', '${from}')">Скопировать</button></span></div>`;
   }
   function coTrack(n, from) { track(n, { from }); }
   function companiesPage() {
@@ -1584,7 +1584,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       const talk = `<a class="v6b is-accent v6-btn-lg" href="#co-talk" onclick="document.getElementById('co-talk').scrollIntoView({ behavior: 'smooth' }); return false;">Обсудить задачу</a>`;
       document.getElementById('v6-co').innerHTML = `<section class="v6-phero"><div class="v6-phero-text"><span class="v6-eyebrow">Для бизнеса</span><h1 class="v6-d">ИИ в работе компании</h1>
           <p class="v6-phero-lead">Обучим команду работать с ИИ на своих данных или сделаем под ключ: дашборды и отчёты, финмодель и юнит-экономику, разбор бренда. Ведёт Руслан Маджитов с командой.</p>
-          <span class="v6-btns" style="margin-top:20px">${talk}<a class="v6b is-soft v6-btn-lg" href="#co-audit" onclick="V6.open('co-audit'); return false;">Посчитать часы отдела · 10 минут</a></span></div>${art('icon-kompanii', 'v6-phero-art')}</section>
+          <span class="v6-btns" style="margin-top:20px">${talk}<a class="v6b is-text v6-btn-lg" href="#co-audit" onclick="V6.open('co-audit'); return false;">Посчитать часы отдела · 10 минут →</a></span></div>${art('icon-kompanii', 'v6-phero-art')}</section>
         ${leaksBlock()}
         <section class="v6-psec"><h2 class="v6-psec-h">Что делаем</h2>
           <div class="v6-grid2" style="margin-top:28px">
@@ -1605,13 +1605,13 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
             <li class="v6-copk-i"><span class="v6-copk-n">0</span><div class="v6-copk-b"><b>Замер рутины</b><p>Отмечаем задачи отдела и часы на каждую. Отсюда видно, где ИИ вернёт больше всего времени, и с чем сравнивать в конце.</p></div><div class="v6-copk-m"><span class="v6-meta">неделя 0</span><a class="v6b is-soft is-sm" href="#co-audit" onclick="V6.open('co-audit'); return false;">Начать сами</a></div></li>
             ${(vehi.length === 3 ? vehi : ['первая Веха', 'вторая Веха', 'третья Веха']).map((v, i) => `<li class="v6-copk-i"><span class="v6-copk-n">${i + 1}</span><div class="v6-copk-b"><b>Веха «${e(v)}»</b><p>${e(sp && sp.stages[i] ? 'Этап «' + sp.stages[i].title + '» пути «' + sp.title + '», на ваших товарах и данных.' : 'Этап пути продавца на ваших товарах.')}</p></div><div class="v6-copk-m"><span class="v6-meta">неделя ${i + 1}</span></div></li>`).join('')}
           </ol>
-          <div class="v6-grid3" style="margin-top:28px">
-            <div class="v6-task"><span class="v6-meta">Формат</span><h3>Встречи и чат</h3><p>Старт на 90 минут, три встречи по 60 минут, чат группы между встречами.</p></div>
-            <div class="v6-task"><span class="v6-meta">Данные</span><h3>Остаются у вас</h3><p>Сайт не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</p></div>
-            <div class="v6-task"><span class="v6-meta">Результат</span><h3>Как поймём, что сработало</h3><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
+          <div class="v6-facts">
+            <div><span class="v6-meta">Формат</span><p>Старт на 90 минут, три встречи по 60 минут, чат группы между встречами.</p></div>
+            <div><span class="v6-meta">Данные</span><p>Сайт не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</p></div>
+            <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
           </div>
           <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
-        <section class="v6-sec v6-author" style="margin-bottom:56px"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
+        <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
         <section class="v6-psec"><h2 class="v6-psec-h">Для каких отделов</h2>
@@ -1628,8 +1628,8 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
           </ol></details></section>
         <section class="v6-psec"><div class="v6-card v6-co-safe"><span class="v6-meta">Безопасность</span><h2 class="v6-h3">Правила использования ИИ в компании</h2>
           <p>Что можно отправлять в модели, а что нельзя, какие инструменты разрешить и как проверять ответы.</p>
-          <span class="v6-tags">${l3 && l3.content ? `<a class="v6t" href="#lesson-3" onclick="openLesson(3); return false;">Урок для сотрудников · бесплатно</a>` : ''}<span class="v6t is-grey">Правила под вашу компанию · в пилоте</span></span></div></section>
-        <section class="v6-sec" id="co-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta" style="font-size:17px;color:#C9CACF">Обсудить задачу</span><h2 class="v6-h2" style="margin-top:16px !important">Напишите Руслану в Telegram</h2></div>
+          <span class="v6-co-safe-l">${l3 && l3.content ? `<a class="v6-link" href="#lesson-3" onclick="openLesson(3); return false;">Урок для сотрудников · бесплатно →</a>` : ''}<span class="v6-meta">Правила под вашу компанию — в пилоте</span></span></div></section>
+        <section class="v6-sec" id="co-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta">Обсудить задачу</span><h2 class="v6-h2" style="margin-top:16px !important">Напишите Руслану в Telegram</h2></div>
           <div><p>Расскажите о компании и задаче. Ответим и предложим формат и сроки.</p>${tgBox('co-phrase', CO_PHRASE, 'bottom', true)}</div></div></section>`;
     }).catch(() => fail('v6-co'));
   }
@@ -1645,13 +1645,13 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
   ];
   function leaksSelfLink(from) {
     const u = unitById(LEAKS_UNIT);
-    return u ? `<a class="v6b is-soft is-sm" href="#unit-${LEAKS_UNIT}" onclick="V6.openUnit('${LEAKS_UNIT}','${from}'); return false;">Самопроверка сами · ${u.minutes} мин</a>` : '';
+    return u ? `<a class="v6b is-text is-sm" href="#unit-${LEAKS_UNIT}" onclick="V6.openUnit('${LEAKS_UNIT}','${from}'); return false;">Самопроверка сами · ${u.minutes} мин →</a>` : '';
   }
   function leaksBlock() {
     return `<section class="v6-psec" id="co-leaks"><div class="v6-card v6-leaks"><div><span class="v6-meta">Разбор · цена по запросу</span><h2 class="v6-h2" style="margin-top:10px !important">Где сайт теряет деньги</h2>
         <p>Разбираем ваш сайт или интернет-магазин и пишем выводы. У каждой находки статус «подтверждено» или «проверить на ваших данных», первый шаг и кто его делает. В конце план на 30 дней.</p>
         <ol class="v6-leaks-l">${LEAKS_PARTS.map(([t, x]) => `<li><b>${e(t)}</b><span>${e(x)}</span></li>`).join('')}</ol>
-        <span class="v6-btns" style="margin-top:20px"><a class="v6b is-accent is-sm" href="#companies-sample" onclick="V6.open('companies-sample'); return false;">Образец разбора</a>${leaksSelfLink('companies')}</span></div>
+        <span class="v6-btns" style="margin-top:20px"><a class="v6b is-soft is-sm" href="#companies-sample" onclick="V6.open('companies-sample'); return false;">Образец разбора</a>${leaksSelfLink('companies')}</span></div>
       <div><p class="v6-meta">Ведёт Руслан Маджитов с командой. Срок и стоимость зависят от размера сайта и числа каналов.</p>${tgBox('co-leaks-phrase', LEAKS_PHRASE, 'leaks')}</div></div></section>`;
   }
   const SMP = {
