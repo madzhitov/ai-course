@@ -308,13 +308,13 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       ${trails ? `<p class="v6-roleline" style="margin-top:20px"><span>Мини-курсы рядом с путём:</span>${trails}</p>` : ''}</section>`;
   }
   // Что нового (29.11): блок из трёх последних записей между полосой и «Что нужно сделать?» — виден всем, и новичкам с развёрнутым онбордингом.
-  // Записи старше 30 дней не показываем: старая новость говорит, что сайт стоит.
+  // Записи старше 30 дней не показываем: старая новость говорит, что сайт стоит. На телефоне только дата обновления и ссылка — видно темп, первый экран не съедается.
   function newsTop() {
     const box = document.getElementById('kd-newstop'); if (!box) return;
     const fresh = (CHANGELOG || []).filter((c) => (Date.now() - new Date(c.date).getTime()) / 864e5 <= 30).slice(0, 3);
     if (!fresh.length) { box.hidden = true; return; }
     const it = (c) => `<a class="kd-nt-i" href="${e(c.link || '#changelog')}" data-link="${e(c.link || '')}"><small>${e(fmtDateRu(c.date))}</small><span>${e(stripEmoji(c.title))}</span></a>`;
-    box.innerHTML = `<div class="kd-nt-head"><span class="kd-nt-k">Что нового</span><a class="kd-nt-all" href="#changelog">Все изменения →</a></div><div class="kd-nt-list">${fresh.map(it).join('')}</div>`;
+    box.innerHTML = `<a class="kd-nt-pulse" href="#changelog"><span>Обновлено ${e(fmtDateRu(fresh[0].date))}</span><b>Что нового →</b></a><div class="kd-nt-head"><span class="kd-nt-k">Что нового</span><a class="kd-nt-all" href="#changelog">Все изменения →</a></div><div class="kd-nt-list">${fresh.map(it).join('')}</div>`;
     box.querySelectorAll('a').forEach((a) => { a.onclick = (ev) => {
       const link = a.dataset.link;
       umTrack('news-top', { link: link || 'changelog' });

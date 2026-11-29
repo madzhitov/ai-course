@@ -304,7 +304,8 @@ body.v6 .kd-newstop a.kd-nt-i{display:grid;gap:4px;align-content:start;padding:1
 .kd-nt-i small{font-size:12.5px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .kd-nt-i span{font-size:15px;line-height:1.35;font-weight:600;text-wrap:pretty}
 body.v6 .kd-newstop a.kd-nt-i:hover span,body.v6 .kd-newstop a.kd-nt-all:hover{text-decoration:underline}
-@media (max-width:760px){.kd-nt-list{grid-template-columns:1fr;gap:6px}body.v6 .kd-newstop a.kd-nt-i{padding:8px 12px}}
+body.v6 .kd-newstop a.kd-nt-pulse{display:none}
+@media (max-width:760px){.kd-newstop{padding:0;border:0;background:none;margin-top:10px}.kd-nt-head,.kd-nt-list{display:none}body.v6 .kd-newstop a.kd-nt-pulse{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:10px;background:var(--accent-tint);color:var(--ink);text-decoration:none;font-size:14.5px}.kd-nt-pulse span{font-variant-numeric:tabular-nums}.kd-nt-pulse b{color:var(--accent);font-weight:600;white-space:nowrap}}
 /* услуги для бизнеса — плашки-ссылки */
 .kd-wl a{display:grid;gap:4px;color:inherit;text-decoration:none;height:100%}
 .kd-wl li{transition:border-color .15s}
