@@ -59,7 +59,7 @@
   .st-read-body pre { white-space:pre-wrap; background:var(--bg-code); border-radius:14px; padding:14px; font-size:14px; }
   .st-read-body img { max-width:100%; height:auto; border-radius:14px; }
 </style>
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"DefinedTerm","name":"MCP (Model Context Protocol)","alternateName":"Model Context Protocol","description":"Открытый протокол для стандартного подключения ИИ-моделей к внешним системам: файлам, сервисам, базам. Предложен Anthropic в ноябре 2024 года, с декабря 2025 года развивается в Agentic AI Foundation при Linux Foundation.","url":"https://ai.madzhitov.ru/slovar/mcp.html","inLanguage":"ru","inDefinedTermSet":{"@type":"DefinedTermSet","@id":"https://ai.madzhitov.ru/slovar/#set","name":"Словарь терминов Артефактов","url":"https://ai.madzhitov.ru/slovar/"},"dateModified":"2026-10-05"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Артефакты","item":"https://ai.madzhitov.ru/"},{"@type":"ListItem","position":2,"name":"Словарь","item":"https://ai.madzhitov.ru/slovar/"},{"@type":"ListItem","position":3,"name":"MCP (Model Context Protocol): что это","item":"https://ai.madzhitov.ru/slovar/mcp.html"}]}]</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"DefinedTerm","name":"MCP (Model Context Protocol)","alternateName":"Model Context Protocol","description":"Открытый протокол для стандартного подключения ИИ-моделей к внешним системам: файлам, сервисам, базам. Предложен Anthropic в ноябре 2024 года, с декабря 2025 года развивается в Agentic AI Foundation при Linux Foundation.","url":"https://ai.madzhitov.ru/slovar/mcp.html","inLanguage":"ru","inDefinedTermSet":{"@type":"DefinedTermSet","@id":"https://ai.madzhitov.ru/slovar/#set","name":"Словарь терминов Артефактов","url":"https://ai.madzhitov.ru/slovar/"},"dateModified":"2026-11-29"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Артефакты","item":"https://ai.madzhitov.ru/"},{"@type":"ListItem","position":2,"name":"Словарь","item":"https://ai.madzhitov.ru/slovar/"},{"@type":"ListItem","position":3,"name":"MCP (Model Context Protocol): что это","item":"https://ai.madzhitov.ru/slovar/mcp.html"}]}]</script>
 <link rel="stylesheet" href="../v6/v6.css?v=6a7963e4">
 <link rel="stylesheet" href="../v6/static.css?v=4c7f4d53">
 <script defer src="../v6/shell.js?v=9aaa2852"></script>
@@ -95,18 +95,18 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="../slovar/">Словарь</a></nav>
-    <header class="st-hero"><span class="st-eyebrow">Термин · Агенты</span><h1 class="st-term-title">MCP (Model Context Protocol): что это</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-10-05">05.10.2026</time></p><p class="lead">Открытый протокол для стандартного подключения ИИ-моделей к внешним системам: файлам, сервисам, базам. Предложен Anthropic в ноябре 2024 года, с декабря 2025 года развивается в Agentic AI Foundation при Linux Foundation.</p></header>
+    <header class="st-hero"><span class="st-eyebrow">Термин · Агенты</span><h1 class="st-term-title">MCP (Model Context Protocol): что это</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-29">29.11.2026</time></p><p class="lead">Открытый протокол для стандартного подключения ИИ-моделей к внешним системам: файлам, сервисам, базам. Предложен Anthropic в ноябре 2024 года, с декабря 2025 года развивается в Agentic AI Foundation при Linux Foundation.</p></header>
     <div class="st-card">
-      <p class="st-meta">Ещё называют: Model Context Protocol</p>
-      
-      
+      <p class="st-meta">Ещё называют: Model Context Protocol, мсп</p>
+      <h2>Простыми словами</h2><p>MCP — общий стандарт подключения ИИ к внешним системам. Раньше каждому сервису нужна была своя интеграция под каждую модель. Теперь сервис один раз делает MCP-сервер, и его подключают к любому клиенту, который понимает MCP: агенту для кода, редактору, ассистенту.</p><p>Сам по себе MCP ничего не делает: работу выполняют MCP-серверы, а MCP-клиент — программа с ИИ — их подключает. Чем больше серверов, тем больше ИИ может сделать сам, и тем внимательнее нужно следить за правами.</p>
+      <h2>Пример</h2><p>Вы подключаете к агенту сервер для файлов с доступом к папке «Отчёты» и сервер календаря. Просите: «собери итоги недели из отчётов и поставь встречу на пятницу». Агент читает файлы через первый сервер, создаёт встречу через второй.</p>
       <h2>Как об этом в уроках</h2><blockquote class="st-quote"><p>MCP — открытый протокол Anthropic, представленный в конце 2024 года: стандартный способ, которым модель получает контекст и вызывает действия во внешних системах. С тех пор он стал индустриальным стандартом: его поддержали OpenAI, Google, Microsoft, а в декабре 2025 Anthropic передала MCP в Agentic AI Foundation под эгидой Linux Foundation. Конкурирующие компании, согласившиеся на общий стандарт вместо своего, — сигнал, что проблема была настоящей.</p><footer><a href="../lessons/28.html">Урок 28. Агентские протоколы (MCP)</a></footer></blockquote>
       
       
       
       
       <h2>Источник</h2><p><a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation" target="_blank" rel="noopener">anthropic.com</a></p>
-      <h2>Рядом в словаре</h2><p><a href="../slovar/tool-use.html">Tool use / Function calling</a> · <a href="../slovar/agent.html">Агент</a></p>
+      <h2>Рядом в словаре</h2><p><a href="../slovar/tool-use.html">Tool use / Function calling</a> · <a href="../slovar/agent.html">Агент</a> · <a href="../slovar/cli.html">CLI (командная строка)</a> · <a href="../slovar/coding-agent.html">Агент для кода</a> · <a href="../slovar/mcp-server.html">MCP-сервер</a></p>
       <p><a href="../slovar/">Весь словарь</a> · <a href="../znaniya/">Справочник</a></p><div class="pp-open"><a href="../#term-mcp">Открыть в словаре с поиском →</a></div></div>
   </div>
 </main>

@@ -177,6 +177,17 @@
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/prototype-to-product.html",
    "cover": "v6/art/role-specialist.webp"
+  },
+  {
+   "id": "mcp-cli",
+   "title": "MCP и CLI: как ИИ работает с вашими файлами и сервисами",
+   "lead": "Чем агент в терминале отличается от чата, что такое MCP-сервер и зачем он нужен, чем это опасно и что из этого работает из России на конец ноября 2026 года.",
+   "minutes": 8,
+   "kind": "guide",
+   "checked": "2026-11-29",
+   "date": "2026-11-29",
+   "url": "/pochitat/gaidy/mcp-cli.html",
+   "cover": "v6/art/fw-card.webp"
   }
  ]
 }
