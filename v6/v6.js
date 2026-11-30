@@ -1295,6 +1295,18 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       })
       .catch(() => { b.disabled = false; msg.textContent = 'Нет связи. Попробуйте позже или напишите в Telegram @madzhitov.'; });
   }
+  // Открытка «Сделано с ИИ»: скрипты грузятся только по клику
+  const loadJs = (src) => new Promise((ok, no) => { if (document.querySelector(`script[src="${src}"]`)) return ok(); const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+  function postcard(id) {
+    const box = document.getElementById('v6-pc'), u = unitById(id); if (!box || !u) return;
+    if (box.innerHTML) { box.innerHTML = ''; return; }
+    track('postcard-open', { unit: id });
+    box.innerHTML = '<p class="v6-meta">Рисую открытку…</p>';
+    const base = (document.querySelector('script[src*="v6/v6.js"]') || {}).src || '/v6/v6.js';
+    const dir = base.replace(/v6\.js.*$/, '');
+    loadJs(dir + 'vendor/qrcode.js').then(() => loadJs(dir + 'postcard.js')).then(() => window.V6Postcard.make(u, box, track))
+      .catch(() => { box.innerHTML = '<p class="v6-meta">Не загрузилось. Проверьте связь и нажмите ещё раз.</p>'; });
+  }
   function tgLater(btn) { ls.set(KEY.tgOffer, new Date().toISOString()); const b = btn.closest('.v6-tgoffer'); if (b) b.remove(); }
   function renderUnit(id) {
     const box = document.getElementById('v6-unit'); if (!box) return;
@@ -1313,7 +1325,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         const next = nextUnit(u);
         return `<div class="v6-ucard"><span class="v6-pcard-label">Готово · записано в тетрадь</span><h2 class="v6-ucard-t">Следующее по этой теме</h2><p><b>${e(next.title)}</b> · ≈ ${next.minutes} мин</p>
           ${u.repeat ? '<p class="v6-meta">Повторите это задание через неделю на новых данных.</p>' : ''}
-          <span class="v6-btns"><button class="v6b v6-btn-lg" onclick="V6.openUnit('${e(next.id)}','unit-yes')">Начать следующее задание</button><a class="v6b is-soft v6-btn-lg" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" onclick="umTrack('tg-click', { from: 'unit-yes', unit: '${e(id)}' })">Новые задания и разборы в канале ↗</a><a class="v6b is-soft v6-btn-lg" href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('artifact-submit-click', { from: 'unit', unit: '${e(id)}' })">Показать автору в Telegram ↗</a></span>
+          <span class="v6-btns"><button class="v6b v6-btn-lg" onclick="V6.openUnit('${e(next.id)}','unit-yes')">Начать следующее задание</button><button class="v6b is-soft v6-btn-lg" onclick="V6.postcard('${e(id)}')">Открытка «Сделано с ИИ»</button><a class="v6b is-soft v6-btn-lg" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" onclick="umTrack('tg-click', { from: 'unit-yes', unit: '${e(id)}' })">Новые задания и разборы в канале ↗</a><a class="v6b is-soft v6-btn-lg" href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('artifact-submit-click', { from: 'unit', unit: '${e(id)}' })">Показать автору в Telegram ↗</a></span><div id="v6-pc"></div>
           <label class="v6-lnote"><span class="v6-lnote-h"><b>Что вышло</b><span class="v6-meta">в тетрадь</span></span><textarea placeholder="Что получилось, что поправили, что пригодится в следующий раз" oninput="V6.unitNote('${e(id)}', this)">${e(st.note || '')}</textarea></label>
           <div id="v6-show"></div><p class="v6-meta">Скопируйте результат и напишите автору в Telegram. Публиковать его не будем без отдельного согласования.</p>
           <button class="v6-link" onclick="V6.open('notebook')">Открыть тетрадь</button>${resultDoor(u)}${tgOfferBox()}</div>`;
@@ -2030,5 +2042,5 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     });
   }
 
-  window.V6 = { ext, openX, coSystem, coTrack, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
+  window.V6 = { ext, openX, coSystem, coTrack, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, postcard, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
 })();

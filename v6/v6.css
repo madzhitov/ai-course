@@ -1513,3 +1513,11 @@ details[open] > summary .v6-more-cue::after { font-size:15px; }
 .v6-bs-st > summary { grid-template-columns:auto minmax(0, 1.2fr) minmax(0, 1fr) auto auto; }
 @media (max-width:720px) { .v6-bs-st > summary { grid-template-columns:auto minmax(0, 1fr) auto auto; } .v6-more-cue { font-size:0; gap:0; } }
 @media (prefers-reduced-motion:reduce) { .v6-more-cue::after { transition:none; } }
+
+/* Открытка «Сделано с ИИ» (30.11): превью слева, действия справа; на телефоне — столбиком */
+#v6-pc:empty { display:none; }
+.v6-pc { display:grid; grid-template-columns:minmax(0,260px) 1fr; gap:24px; align-items:start; margin:16px 0; padding:16px; background:var(--ground); border-radius:12px; }
+.v6-pc img { width:100%; height:auto; border-radius:10px; border:1px solid var(--line); }
+.v6-pc-r { display:flex; flex-direction:column; gap:8px; }
+.v6-pc-r p { margin:0; }
+@media (max-width:640px) { .v6-pc { grid-template-columns:1fr; } .v6-pc img { max-width:280px; } }
