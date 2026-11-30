@@ -74,6 +74,7 @@
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 58</span></div>
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> понять, как линейная формула превращается в вероятность; научиться читать коэффициенты через шансы; выбирать порог, проверять честность вероятностей и управлять штрафом C</span>
   <span><strong>Время:</strong> ~60 минут</span>
@@ -90,7 +91,7 @@
 </ul>
 
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные «Титаника» скачиваются при первом запуске, для этого нужен интернет.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные «Титаника» скачиваются при первом запуске, для этого нужен интернет. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 <h2>1. Почему не линейная регрессия</h2>
@@ -101,6 +102,8 @@ from sklearn.datasets import fetch_openml
 from sklearn.linear_model import LinearRegression
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 d = titanic.dropna(subset=["age"]).copy()

@@ -76,6 +76,7 @@
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 56</span></div>
 
 
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> научиться превращать грязную таблицу в данные для модели: убирать утечки, работать с пропусками, выбросами и категориями, придумывать признаки и собирать всё в один пайплайн</span>
   <span><strong>Время:</strong> ~60 минут</span>
@@ -98,6 +99,8 @@ import pandas as pd
 from sklearn.datasets import fetch_openml
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(titanic.shape)                         # (1309, 14)

@@ -76,6 +76,7 @@
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 53</span></div>
 
 
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> понять, как предвзятость попадает в модель, научиться её измерять и увидеть, почему справедливость нельзя вычислить — её можно только выбрать</span>
   <span><strong>Время:</strong> ~50 минут</span>
@@ -115,6 +116,8 @@
 from sklearn.datasets import fetch_openml
 
 adult = fetch_openml("adult", version=2, as_frame=True).frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# adult = pd.read_csv("https://ai.madzhitov.ru/data/adult.csv.gz")
 adult["y"] = (adult["class"] == ">50K").astype(int)
 
 print(len(adult), round(adult["y"].mean(), 3))                 # 48842 0.239

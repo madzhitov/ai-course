@@ -16457,6 +16457,7 @@ registerLesson(50, `
 registerLesson(51, `
 
 
+
 <h1>Урок 51. Что такое машинное обучение</h1>
 
 <div class="lesson-meta">
@@ -16476,7 +16477,7 @@ registerLesson(51, `
 <p>Что такое ИИ вообще, чем ML отличается от DL и какие бывают типы обучения, разбирали в уроке 31. Здесь на этом не останавливаемся.</p>
 
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 <h2>1. Определение, которое работает</h2>
@@ -16522,6 +16523,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 X, y = fetch_california_housing(return_X_y=True)
+# если не скачивается, та же таблица с нашего сайта:
+# import pandas as pd
+# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
+# X, y = df.drop(columns="MedHouseVal").values, df["MedHouseVal"].values
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
 boost = HistGradientBoostingRegressor(random_state=42).fit(X_tr, y_tr)
@@ -16813,6 +16818,7 @@ print(iris.frame.groupby("target").mean().round(2))</code></pre>
 registerLesson(53, `
 
 
+
 <h1>Урок 53. Этика и справедливость в ML</h1>
 
 <div class="lesson-meta">
@@ -16854,6 +16860,8 @@ registerLesson(53, `
 from sklearn.datasets import fetch_openml
 
 adult = fetch_openml("adult", version=2, as_frame=True).frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# adult = pd.read_csv("https://ai.madzhitov.ru/data/adult.csv.gz")
 adult["y"] = (adult["class"] == ">50K").astype(int)
 
 print(len(adult), round(adult["y"].mean(), 3))                 # 48842 0.239
@@ -17031,6 +17039,7 @@ audit(full)</code></pre>
 
 
 registerLesson(54, `
+
 
 
 <h1>Урок 54. Техники ML: train/test/val, метрики, кросс-валидация</h1>
@@ -17235,6 +17244,8 @@ print(round(cross_val_score(pipe, X_noise, y_noise, cv=5).mean(), 2))           
 from sklearn.datasets import fetch_openml
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(pd.crosstab(titanic["boat"].notna(), titanic["survived"]))
@@ -17337,6 +17348,7 @@ print(confusion_matrix(y_test, test_pred))
 
 registerLesson(55, `
 
+
 <h1>Урок 55. Инструменты регрессии (scikit-learn, pandas)</h1>
 
 <div class="lesson-meta">
@@ -17364,7 +17376,7 @@ registerLesson(55, `
 </table>
 <p>Почему не PyTorch? Для таблиц он избыточен. Большинство классических моделей обучаются не градиентным спуском по эпохам, а точными формулами или построением деревьев — автоматическое дифференцирование им не нужно. А на таблицах, как ты видел в уроке 51, деревья и так обычно выигрывают.</p>
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 
@@ -17374,6 +17386,8 @@ registerLesson(55, `
 from sklearn.datasets import fetch_california_housing
 
 df = fetch_california_housing(as_frame=True).frame
+# если не скачивается, та же таблица с нашего сайта:
+# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
 print(df.shape)   # (20640, 9)
 df.head(3)</code></pre>
 <table>
@@ -17591,6 +17605,7 @@ print(np.allclose(loaded.predict(X_test[:5]), models["Бустинг"].predict(X
 registerLesson(56, `
 
 
+
 <h1>Урок 56. Подготовка и очистка данных</h1>
 
 <div class="lesson-meta">
@@ -17615,6 +17630,8 @@ import pandas as pd
 from sklearn.datasets import fetch_openml
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(titanic.shape)                         # (1309, 14)
@@ -17893,6 +17910,7 @@ print(evaluate(["age", "fare", "boat_flag"], ["sex", "pclass"], leaky))
 
 
 registerLesson(57, `
+
 <h1>Урок 57. Линейная и полиномиальная регрессия</h1>
 
 <div class="lesson-meta">
@@ -17912,7 +17930,7 @@ registerLesson(57, `
 </ul>
 
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные для разделов 1–9 код создаёт сам, интернет нужен только для раздела 10.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные для разделов 1–9 код создаёт сам, интернет нужен только для раздела 10. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 <h2>1. Данные, у которых мы знаем ответ</h2>
@@ -18109,6 +18127,8 @@ print(pd.DataFrame(rows, columns=["price", "ads", "shows"]).round(1))</code></pr
 from sklearn.linear_model import RidgeCV
 
 house = fetch_california_housing(as_frame=True).frame
+# если не скачивается, та же таблица с нашего сайта:
+# house = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
 Xh, yh = house.drop(columns="MedHouseVal"), house["MedHouseVal"]
 Xh_train, Xh_test, yh_train, yh_test = train_test_split(Xh, yh, test_size=0.2, random_state=42)
 
@@ -18208,6 +18228,7 @@ print(p.min().round(2), p.max().round(2))    # -2.69 13.01</code></pre>
 
 
 registerLesson(58, `
+
 <h1>Урок 58. Логистическая регрессия</h1>
 
 <div class="lesson-meta">
@@ -18226,7 +18247,7 @@ registerLesson(58, `
 </ul>
 
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные «Титаника» скачиваются при первом запуске, для этого нужен интернет.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные «Титаника» скачиваются при первом запуске, для этого нужен интернет. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 <h2>1. Почему не линейная регрессия</h2>
@@ -18237,6 +18258,8 @@ from sklearn.datasets import fetch_openml
 from sklearn.linear_model import LinearRegression
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается, та же таблица с нашего сайта:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 d = titanic.dropna(subset=["age"]).copy()

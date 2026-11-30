@@ -74,6 +74,7 @@
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 57</span></div>
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> понять, как линейная регрессия находит коэффициенты и как их читать; научиться видеть по остаткам, чего не хватает модели; добавлять нелинейность полиномиальными признаками, выбирать степень и сдерживать переобучение регуляризацией</span>
   <span><strong>Время:</strong> ~60 минут</span>
@@ -91,7 +92,7 @@
 </ul>
 
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные для разделов 1–9 код создаёт сам, интернет нужен только для раздела 10.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные для разделов 1–9 код создаёт сам, интернет нужен только для раздела 10. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 <h2>1. Данные, у которых мы знаем ответ</h2>
@@ -288,6 +289,8 @@ print(pd.DataFrame(rows, columns=["price", "ads", "shows"]).round(1))</code></pr
 from sklearn.linear_model import RidgeCV
 
 house = fetch_california_housing(as_frame=True).frame
+# если не скачивается, та же таблица с нашего сайта:
+# house = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
 Xh, yh = house.drop(columns="MedHouseVal"), house["MedHouseVal"]
 Xh_train, Xh_test, yh_train, yh_test = train_test_split(Xh, yh, test_size=0.2, random_state=42)
 

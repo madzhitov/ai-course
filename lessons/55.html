@@ -75,6 +75,7 @@
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 55</span></div>
 
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> освоить pandas для работы с таблицами и scikit-learn для моделей, пройти полный цикл регрессии от загрузки данных до сохранённой модели</span>
   <span><strong>Время:</strong> ~55 минут</span>
@@ -100,7 +101,7 @@
 </table>
 <p>Почему не PyTorch? Для таблиц он избыточен. Большинство классических моделей обучаются не градиентным спуском по эпохам, а точными формулами или построением деревьев — автоматическое дифференцирование им не нужно. А на таблицах, как ты видел в уроке 51, деревья и так обычно выигрывают.</p>
 <div class="callout callout-info">
-<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет.
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab, там всё установлено. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Учебные датасеты скачиваются при первом запуске, для этого нужен интернет. Если набор данных не скачивается, в коде есть закомментированная строка, которая берёт его копию с нашего сайта.
 </div>
 
 
@@ -110,6 +111,8 @@
 from sklearn.datasets import fetch_california_housing
 
 df = fetch_california_housing(as_frame=True).frame
+# если не скачивается, та же таблица с нашего сайта:
+# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
 print(df.shape)   # (20640, 9)
 df.head(3)</code></pre>
 <table>
