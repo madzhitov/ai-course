@@ -3,7 +3,7 @@
   "site": "https://ai.madzhitov.ru",
   "updated": "2026-11-30",
   "total": 135,
-  "published": 121,
+  "published": 122,
   "note": "modified у урока — дата изменения материала в Git; updated — дата релиза всего сайта.",
   "lessons": [
     {
@@ -646,11 +646,12 @@
     },
     {
       "id": 59,
+      "modified": "2026-11-30",
       "track": "main",
       "phase": 4,
       "title": "Веб-приложение с ML-моделью",
       "duration": 70,
-      "published": false,
+      "published": true,
       "url": "https://ai.madzhitov.ru/lessons/59.html",
       "app_url": "https://ai.madzhitov.ru/#lesson-59"
     },

@@ -4,19 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Веб-приложение с ML-моделью — урок 59 · Артефакты</title>
-<meta name="description" content="Урок 59. Веб-приложение с ML-моделью. Бесплатно, на русском, около 70 мин.">
-<meta name="robots" content="noindex, follow">
+<meta name="description" content="Модель в ноутбуке видишь только ты. Пока ей не может воспользоваться человек без Python, это эксперимент, а не продукт. Самый короткий путь от модели к…">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Веб-приложение с ML-моделью — урок 59 · Артефакты">
-<meta property="og:description" content="Урок 59. Веб-приложение с ML-моделью. Бесплатно, на русском, около 70 мин.">
+<meta property="og:description" content="Модель в ноутбуке видишь только ты. Пока ей не может воспользоваться человек без Python, это эксперимент, а не продукт. Самый короткий путь от модели к…">
 <meta property="og:image" content="https://ai.madzhitov.ru/og/59.png?v=066cc4c8">
 <meta property="og:url" content="https://ai.madzhitov.ru/lessons/59.html">
 <meta property="og:site_name" content="Артефакты">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Веб-приложение с ML-моделью — урок 59 · Артефакты">
-<meta name="twitter:description" content="Урок 59. Веб-приложение с ML-моделью. Бесплатно, на русском, около 70 мин.">
+<meta name="twitter:description" content="Модель в ноутбуке видишь только ты. Пока ей не может воспользоваться человек без Python, это эксперимент, а не продукт. Самый короткий путь от модели к…">
 <meta name="twitter:image" content="https://ai.madzhitov.ru/og/59.png?v=066cc4c8">
 
 <link rel="canonical" href="https://ai.madzhitov.ru/lessons/59.html">
@@ -35,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Веб-приложение с ML-моделью — урок 59 · Артефакты","description":"Урок 59. Веб-приложение с ML-моделью. Бесплатно, на русском, около 70 мин.","url":"https://ai.madzhitov.ru/lessons/59.html","inLanguage":"ru","image":"https://ai.madzhitov.ru/og/59.png?v=066cc4c8","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Веб-приложение с ML-моделью — урок 59 · Артефакты","description":"Модель в ноутбуке видишь только ты. Пока ей не может воспользоваться человек без Python, это эксперимент, а не продукт. Самый короткий путь от модели к…","url":"https://ai.madzhitov.ru/lessons/59.html","inLanguage":"ru","dateModified":"2026-11-30","image":"https://ai.madzhitov.ru/og/59.png?v=066cc4c8","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=1fdd92dc">
 <link rel="stylesheet" href="../v6/static.css?v=4c7f4d53">
 <script defer src="../v6/shell.js?v=9aaa2852"></script>
@@ -71,8 +70,307 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Веб-приложение с ML-моделью — урок 59 · Артефакты</h1><p class="lead">Урок 59. Веб-приложение с ML-моделью. Бесплатно, на русском, около 70 мин.</p></header>
-    <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 59</span></div><p>Этот урок ещё пишется — загляни позже.</p><div class="pp-open"><a href="../#lesson-59">Открыть интерактивную версию (с Алёшей) →</a></div></div>
+    <header class="st-hero"><h1>Урок 59. Веб-приложение с ML-моделью</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-30">30.11.2026</time></p>
+
+</header>
+    <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 59</span></div>
+<div class="lesson-meta">
+  <span><strong>Цель:</strong> превратить модель из урока 58 в веб-страницу, где человек вводит данные и получает вероятность; не допустить расхождения признаков между обучением и приложением; проверить приложение тестом и понять, как показать его другим из России</span>
+  <span><strong>Время:</strong> ~70 минут</span>
+</div>
+
+<h2>Зачем тебе этот урок</h2>
+<p>Модель в ноутбуке видишь только ты. Пока ей не может воспользоваться человек без Python, это эксперимент, а не продукт. Самый короткий путь от модели к продукту — маленькое веб-приложение: поля ввода, кнопки, ответ. Так показывают модель заказчику, коллегам, на собеседовании.</p>
+<p>Технически это просто: Streamlit делает страницу из обычного Python-скрипта за полсотни строк. Сложность в другом — приложение должно считать признаки ровно так же, как при обучении. Ошибки здесь тихие: модель не падает, а просто врёт. На этом и сосредоточимся.</p>
+<p>К концу урока ты:</p>
+<ul>
+<li>Разнесёшь проект на три файла: признаки, обучение, приложение.</li>
+<li>Соберёшь страницу «Выжил бы на „Титанике“?» на Streamlit и запустишь её у себя.</li>
+<li>Проверишь тестом, что приложение отвечает так же, как модель в ноутбуке.</li>
+<li>Защитишь модель от ввода, которого она не видела, и узнаешь, где можно выложить приложение из России.</li>
+</ul>
+
+<div class="callout callout-info">
+<strong>Что понадобится.</strong> Python на своём компьютере, как в уроках 55–58, и ещё одна библиотека: <code>pip install streamlit</code> или <code>conda install -c conda-forge streamlit</code>. Урок проверен на scikit-learn 1.9.1, pandas 3.1.1 и Streamlit 1.67. В Google Colab такое приложение запустить неудобно, поэтому работаем на своём компьютере.
+</div>
+
+<h2>1. Что соберём</h2>
+<p>Страница: слева пол, возраст, класс и обращение, справа цена билета, порт и семья. Под полями — вероятность выжить и полоска. Меняешь любое поле — ответ пересчитывается сразу. В проекте четыре файла и одна настройка:</p>
+<pre><code>titanic-app/
+├── features.py          # признаки: одна функция для обучения и приложения
+├── train.py             # обучает модель и сохраняет её в файл
+├── app.py               # веб-страница
+├── test_app.py          # проверка, что страница считает правильно
+└── .streamlit/
+    └── config.toml      # настройки Streamlit</code></pre>
+
+<h2>2. Главная ловушка: признаки считаются в двух местах</h2>
+<p>В уроке 56 мы придумали признаки: титул из имени, группу размера семьи. Модель училась на них. Значит, приложение должно посчитать их из того, что ввёл человек, — и посчитать <strong>точно так же</strong>.</p>
+<p>Если скопировать код признаков в приложение, рано или поздно копии разойдутся. Поменяешь границы групп в обучении («5+» на «6+») и забудешь про приложение — модель будет получать другие признаки, чем учила. Ошибки не будет, будут неверные вероятности. Это называют расхождением обучения и работы (training-serving skew), и это одна из самых частых поломок ML в продакшене.</p>
+<p>Лечение — один источник правды. Признаки живут в отдельном файле, его импортируют и обучение, и приложение:</p>
+<pre><code># features.py
+import pandas as pd
+
+
+def add_features(df: pd.DataFrame) -&gt; pd.DataFrame:
+    """Признаки из урока 56. Одна функция и для обучения, и для приложения."""
+    df = df.copy()
+    df["family_size"] = df["sibsp"] + df["parch"] + 1
+    df["family_group"] = pd.cut(df["family_size"], bins=[0, 1, 4, 20],
+                                labels=["один", "2–4", "5+"]).astype(str)
+    return df
+
+
+def title_from_name(name: pd.Series) -&gt; pd.Series:
+    title = name.str.extract(r",\s*([^\.]+)\.")[0].str.strip()
+    title = title.replace({"Mlle": "Miss", "Ms": "Miss", "Mme": "Mrs"})
+    return title.where(title.isin(["Mr", "Mrs", "Miss", "Master"]), "Rare")</code></pre>
+<p>Титул — особый случай. При обучении его достают из полного имени «Braund, Mr. Owen Harris». В приложении спрашивать имя глупо, поэтому титул человек выберет из списка. Значения списка должны совпадать с теми, что выдаёт <code>title_from_name</code>: Mr, Mrs, Miss, Master, Rare.</p>
+
+<h2>3. Обучение и сохранение модели</h2>
+<pre><code># train.py
+import joblib
+import pandas as pd
+import sklearn
+from sklearn.datasets import fetch_openml
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.linear_model import LogisticRegression
+
+from features import add_features, title_from_name
+
+titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+# если OpenML не открывается:
+# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
+titanic["survived"] = titanic["survived"].astype(int)
+titanic["title"] = title_from_name(titanic["name"])
+titanic = add_features(titanic)
+
+NUM = ["age", "fare"]
+CAT = ["sex", "pclass", "embarked", "title", "family_group"]
+prep = ColumnTransformer([
+    ("num", make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
+                          StandardScaler()), NUM),
+    ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"),
+                          OneHotEncoder(handle_unknown="ignore")), CAT),
+])
+model = make_pipeline(prep, LogisticRegression(max_iter=1000))
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+print(round(cross_val_score(model, titanic, titanic["survived"], cv=cv).mean(), 3))   # 0.811
+
+model.fit(titanic, titanic["survived"])
+joblib.dump({"model": model, "sklearn": sklearn.__version__,
+             "age_range": (float(titanic["age"].min()), float(titanic["age"].max())),
+             "fare_range": (float(titanic["fare"].min()), float(titanic["fare"].max()))},
+            "titanic_model.joblib")
+print("сохранено")</code></pre>
+<p>Запусти <code>python train.py</code> в папке проекта. Точность на кросс-валидации 0.811 — та же, что в уроках 56 и 58, значит, признаки собраны правильно.</p>
+<p>Три решения, которые стоит заметить:</p>
+<ul>
+<li><strong>Сохраняем весь пайплайн</strong>, а не одну регрессию. Заполнение пропусков, масштабирование и one-hot — внутри. Приложению останется подать таблицу с исходными столбцами.</li>
+<li><strong>Последнее обучение — на всех данных.</strong> Кросс-валидация нужна, чтобы оценить качество. Для работы модель обучаем на всём, что есть: так она знает больше.</li>
+<li><strong>Рядом с моделью — версия scikit-learn и диапазоны признаков.</strong> Версия нужна потому, что файл модели, сохранённый одной версией, может не загрузиться или вести себя иначе в другой. Диапазоны пригодятся в разделе 7.</li>
+</ul>
+
+<h2>4. Как думает Streamlit</h2>
+<p>Streamlit устроен необычно, и это надо понять до кода. <strong>При каждом изменении любого поля весь скрипт выполняется заново, сверху вниз.</strong> Нет обработчиков событий и кнопок «Отправить». Виджет — это функция, которая рисует поле и возвращает его текущее значение:</p>
+<pre><code>age = st.number_input("Возраст, лет", min_value=0, max_value=100, value=30)
+# age — обычное число; передвинул значение — скрипт перезапустился, age уже другое</code></pre>
+<p>Это делает код простым: пишешь как обычный скрипт сверху вниз. Но всё тяжёлое при каждом перезапуске выполнялось бы снова. Загружать модель с диска на каждое движение ползунка незачем. Для этого есть кэш: функция с <code>@st.cache_resource</code> выполнится один раз, дальше Streamlit вернёт сохранённый результат.</p>
+
+<h2>5. Приложение</h2>
+<pre><code># app.py
+import joblib
+import pandas as pd
+import sklearn
+import streamlit as st
+
+from features import add_features
+
+st.set_page_config(page_title="Выжил бы на «Титанике»?", page_icon="🚢")
+
+
+@st.cache_resource
+def load():
+    return joblib.load("titanic_model.joblib")
+
+
+saved = load()
+model = saved["model"]
+if saved["sklearn"] != sklearn.__version__:
+    st.warning(f"Модель обучена на scikit-learn {saved['sklearn']}, а сейчас стоит "
+               f"{sklearn.__version__}. Переобучите её: python train.py")
+
+st.title("Выжил бы на «Титанике»?")
+st.caption("Учебная модель из уроков 56–58: логистическая регрессия на 1309 пассажирах 1912 года.")
+
+TITLES = {"Mr": "Mr — взрослый мужчина", "Master": "Master — мальчик",
+          "Mrs": "Mrs — замужняя женщина", "Miss": "Miss — незамужняя женщина",
+          "Rare": "титул: доктор, священник, офицер, дворянин"}
+PORTS = {"S": "Саутгемптон", "C": "Шербур", "Q": "Квинстаун"}
+
+col1, col2 = st.columns(2)
+with col1:
+    sex = st.radio("Пол", ["male", "female"], format_func={"female": "женщина", "male": "мужчина"}.get)
+    age = st.number_input("Возраст, лет", min_value=0, max_value=100, value=30)
+    pclass = st.selectbox("Класс билета", [1, 2, 3], index=2)
+    title = st.selectbox("Обращение в списке пассажиров", list(TITLES), format_func=TITLES.get)
+with col2:
+    fare = st.number_input("Цена билета, фунтов", min_value=0.0, max_value=600.0, value=15.0)
+    embarked = st.selectbox("Порт посадки", list(PORTS), format_func=PORTS.get)
+    sibsp = st.number_input("Братья, сёстры, супруг на борту", min_value=0, max_value=10, value=0)
+    parch = st.number_input("Родители и дети на борту", min_value=0, max_value=10, value=0)
+
+passenger = add_features(pd.DataFrame([{
+    "sex": sex, "age": float(age), "pclass": float(pclass), "title": title, "fare": fare,
+    "embarked": embarked, "sibsp": float(sibsp), "parch": float(parch),
+}]))
+p = model.predict_proba(passenger)[0, 1]
+
+st.metric("Вероятность выжить", f"{p:.0%}")
+st.progress(float(p))
+
+lo, hi = saved["age_range"]
+if not lo &lt;= age &lt;= hi:
+    st.warning(f"В данных возраст был от {lo:.0f} до {hi:.0f} лет. За этими пределами модель гадает.")
+if fare &gt; saved["fare_range"][1]:
+    st.warning("Таких дорогих билетов в данных не было. За пределами данных модель гадает.")
+if (title == "Master" and (sex == "female" or age &gt;= 18)) or (title in ("Mrs", "Miss") and sex == "male"):
+    st.info("Обращение не сходится с полом или возрастом. Модель посчитает, но такого пассажира в данных не было.")
+
+st.caption("Это учебный пример. Модель описывает одну катастрофу 1912 года и не годится для решений о реальных людях.")</code></pre>
+<p>Разберём места, где легко ошибиться:</p>
+<ul>
+<li><strong>Значения в модель — как при обучении.</strong> Пол передаём как «male» и «female», а не «мужчина» и «женщина»: на русских словах модель училась бы впервые. Русский текст в интерфейсе делает <code>format_func</code> — он меняет только подпись, а значение остаётся прежним.</li>
+<li><strong>Типы — как при обучении.</strong> В данных класс билета — число 1.0, 2.0 или 3.0. Целое 3 сработает так же, потому что 3 == 3.0. А вот строка «1», например из текстового поля, — уже незнакомая категория: <code>handle_unknown="ignore"</code> молча обнулит её, и модель забудет про класс. Для женщины 30 лет в первом классе вероятность тихо упадёт с 93% до 85%. Поэтому значения из полей приводим к числам явно: <code>float(pclass)</code>.</li>
+<li><strong>Таблица из одной строки.</strong> Пайплайн ждёт DataFrame с теми же именами столбцов, поэтому собираем <code>pd.DataFrame([{...}])</code> и прогоняем через тот же <code>add_features</code>. Столбцов, которые модель не использует, вроде имени, можно не передавать: <code>ColumnTransformer</code> берёт только свои.</li>
+</ul>
+
+<h2>6. Запуск</h2>
+<p>Сначала настройка. Streamlit по умолчанию отправляет статистику использования на свои серверы. Она не нужна, а запросы за границу из России могут вести себя непредсказуемо. Создай в папке проекта файл <code>.streamlit/config.toml</code>:</p>
+<pre><code>[browser]
+gatherUsageStats = false</code></pre>
+<p>Теперь запуск из папки проекта:</p>
+<pre><code>streamlit run app.py --server.headless true</code></pre>
+<p>Флаг <code>--server.headless true</code> убирает вопрос про почту, который Streamlit задаёт при первом запуске: без флага терминал будет ждать ответа, и новички думают, что всё зависло. В терминале появятся адреса:</p>
+<pre><code>Local URL: http://localhost:8501
+Network URL: http://192.168.1.5:8501</code></pre>
+<p>Первый открой в браузере. Второй — адрес в твоей домашней сети: если телефон подключён к тому же Wi-Fi, открой его на телефоне, и приложение заработает там. Это первый и самый простой способ показать модель другому человеку.</p>
+<p>Меняешь <code>app.py</code> и сохраняешь — Streamlit предложит перезапуск прямо на странице. Остановить сервер — <code>Ctrl+C</code> в терминале.</p>
+
+<h2>7. Проверка: приложение отвечает как модель</h2>
+<p>Глазами не проверить, считает ли страница так же, как модель в ноутбуке: 9% и 11% выглядят одинаково правдоподобно. Нужен тест. В Streamlit есть <code>AppTest</code>: он запускает приложение без браузера, меняет поля и читает ответ.</p>
+<pre><code># test_app.py
+import joblib
+import pandas as pd
+from streamlit.testing.v1 import AppTest
+
+from features import add_features
+
+at = AppTest.from_file("app.py").run()
+assert not at.exception
+print("по умолчанию:", at.metric[0].value)                # 9%
+
+at.radio[0].set_value("female").run()
+at.selectbox[0].set_value(1).run()
+at.selectbox[1].set_value("Mrs").run()
+print("женщина 30 лет, 1-й класс:", at.metric[0].value)   # 93%
+
+model = joblib.load("titanic_model.joblib")["model"]
+for row in [dict(sex="male", pclass=3.0, title="Mr"), dict(sex="female", pclass=1.0, title="Mrs")]:
+    same = add_features(pd.DataFrame([{**row, "age": 30.0, "fare": 15.0, "embarked": "S",
+                                       "sibsp": 0.0, "parch": 0.0}]))
+    print("напрямую:", row["sex"], f"{model.predict_proba(same)[0, 1]:.0%}")   # 9%, 93%</code></pre>
+<p>Запусти <code>python test_app.py</code>. Мужчина 30 лет в третьем классе — 9% и на странице, и напрямую. Женщина того же возраста в первом — 93% и там, и там. Если цифры разойдутся, значит, приложение подаёт модели не те признаки. Ищи, что отличается: значения, типы, имена столбцов.</p>
+<p>Такой тест запускай после каждого изменения признаков или переобучения. Это дешёвая страховка от тихой поломки из раздела 2.</p>
+
+<h2>8. Защита от ввода, которого модель не видела</h2>
+<p>Человек может ввести что угодно: возраст 95, билет за 600 фунтов, мальчика с обращением Mrs. Модель на всё ответит числом. В уроке 57 мы видели, как регрессия уверенно врёт за пределами данных. Поэтому приложение делает три вещи:</p>
+<ul>
+<li><strong>Ограничивает поля.</strong> <code>min_value</code> и <code>max_value</code> не дают ввести отрицательный возраст или семью из ста человек.</li>
+<li><strong>Предупреждает о выходе за данные.</strong> Диапазоны возраста и цены сохранены при обучении. Вышел за них — жёлтая плашка «модель гадает». Это честнее, чем молча показать цифру.</li>
+<li><strong>Замечает противоречия.</strong> Обращение Master у взрослой женщины модель посчитает, но такого пассажира в данных не было.</li>
+</ul>
+<p>И главное — подпись внизу. Модель описывает одну катастрофу 1912 года. Её нельзя переносить на людей сегодня, а приложение не должно выглядеть так, будто оно что-то решает о живых людях. Об этом был урок 53.</p>
+
+<h2>9. Как показать приложение другим</h2>
+<p>Пока приложение работает у тебя на компьютере. Чтобы им пользовались другие, его надо где-то запустить. Положение на 30.11.2026 для России:</p>
+<table>
+<tr><th>Способ</th><th>Из России</th><th>Деньги</th><th>Сложность</th></tr>
+<tr><td>Тот же Wi-Fi: Network URL из раздела 6</td><td>работает</td><td>бесплатно</td><td>ничего делать не надо</td></tr>
+<tr><td>Туннель tuna.am: временная ссылка на приложение, запущенное у тебя</td><td>по отзывам работает, мы не проверяли</td><td>есть бесплатный тариф</td><td>поставить клиент, работает, пока включён компьютер</td></tr>
+<tr><td>Российский хостинг приложений, например Amvera</td><td>работает</td><td>платно, небольшие суммы, тарифы смотри на сайте</td><td><code>git push</code> и файл настроек</td></tr>
+<tr><td>Yandex Cloud, бессерверные контейнеры</td><td>работает</td><td>есть бесплатный объём, но нужна карта</td><td>нужны Docker и реестр контейнеров, для первого раза тяжело</td></tr>
+<tr><td>Streamlit Community Cloud, Hugging Face Spaces</td><td>нестабильно</td><td>бесплатно</td><td>нужен GitHub, а он из России с 2026 года работает со сбоями</td></tr>
+</table>
+<p>Кнопка Deploy в правом верхнем углу страницы ведёт в Streamlit Community Cloud. Из России на него не рассчитывай. Скрыть кнопку можно строкой <code>toolbarMode = "viewer"</code> в разделе <code>[client]</code> файла <code>config.toml</code>.</p>
+<p>Для любого хостинга понадобится список библиотек с точными версиями — файл <code>requirements.txt</code>:</p>
+<pre><code>scikit-learn==1.9.1
+pandas==3.1.1
+streamlit==1.67.0
+joblib==1.6.0</code></pre>
+<p>Точные версии нужны по той же причине, по которой мы сохранили версию scikit-learn рядом с моделью: на сервере должна стоять та же версия, на которой модель обучалась.</p>
+
+<h2>10. Тонкости и подводные камни</h2>
+<div class="callout callout-warning">
+<ul>
+<li><strong>Загружай только свои файлы моделей.</strong> <code>joblib.load</code> и <code>pickle.load</code> при загрузке могут выполнить произвольный код. Файл модели из чужого чата или незнакомого репозитория — то же самое, что запуск чужой программы.</li>
+<li><strong>Одна функция признаков на обучение и работу.</strong> Скопированный код рано или поздно разойдётся, а модель не сообщит об этом ошибкой.</li>
+<li><strong>Значения и типы — как при обучении.</strong> «male», а не «мужчина»; число 1.0, а не строка «1». <code>handle_unknown="ignore"</code> спасает от падения, но прячет ошибку.</li>
+<li><strong>Тяжёлое — в кэш.</strong> Без <code>@st.cache_resource</code> модель грузится с диска при каждом движении поля.</li>
+<li><strong>Тест после каждого изменения.</strong> <code>test_app.py</code> выполняется за секунды и ловит то, что глазами не видно.</li>
+<li><strong>Не выкладывай в интернет модель на чувствительных данных</strong> без анализа из урока 53: по ответам модели иногда можно восстановить, кто был в обучающих данных.</li>
+</ul>
+</div>
+
+<h2>11. Глоссарий</h2>
+<div class="glossary-term"><h3>Streamlit</h3><p>Библиотека Python, которая превращает скрипт в веб-страницу. Скрипт перезапускается целиком при каждом изменении поля.</p></div>
+<div class="glossary-term"><h3>Расхождение обучения и работы</h3><p>Training-serving skew: признаки в приложении считаются не так, как при обучении. Модель не падает, а тихо ошибается.</p></div>
+<div class="glossary-term"><h3>joblib</h3><p>Библиотека для сохранения объектов Python в файл, в том числе моделей и пайплайнов scikit-learn.</p></div>
+<div class="glossary-term"><h3>Кэш ресурса</h3><p>Декоратор <code>@st.cache_resource</code>: функция выполняется один раз, дальше Streamlit возвращает сохранённый результат.</p></div>
+<div class="glossary-term"><h3>AppTest</h3><p>Инструмент Streamlit для тестов: запускает приложение без браузера, меняет поля и читает ответы.</p></div>
+<div class="glossary-term"><h3>requirements.txt</h3><p>Файл со списком библиотек и их версий. По нему сервер ставит то же окружение, что у тебя.</p></div>
+<div class="glossary-term"><h3>Туннель</h3><p>Сервис, который даёт публичную ссылку на приложение, запущенное на твоём компьютере.</p></div>
+
+<h2>12. Практика (70 минут)</h2>
+<ol>
+<li>Собери проект из пяти файлов, обучи модель, запусти приложение и тест. Убедись, что получил 0.811, 9% и 93%.</li>
+<li>Открой приложение с телефона по Network URL.</li>
+<li>Сломай приложение нарочно: передай в модель <code>pclass</code> строкой — <code>str(pclass)</code> вместо <code>float(pclass)</code>. Что покажет тест? Как изменилась вероятность для первого класса и почему модель не упала?</li>
+<li>Поменяй в <code>features.py</code> границы групп семьи и не переобучай модель. Что покажет тест? Теперь переобучи и запусти тест снова.</li>
+<li>Добавь под вероятностью объяснение: какие три признака сильнее всего подняли или опустили шансы этого пассажира. Подсказка: коэффициенты модели из урока 58, умноженные на значения преобразованных признаков. Их даёт <code>model[0].transform(passenger)</code>.</li>
+<li>Добавь кнопку «Сравнить с „Титаником“»: покажи долю выживших среди похожих пассажиров в данных — того же пола и класса.</li>
+<li>Запиши в <code>progress.md</code>: почему признаки живут в отдельном файле, что хранить рядом с моделью и как проверить, что приложение считает правильно.</li>
+</ol>
+
+<h2>13. Проверь себя</h2>
+<p><strong>1. Зачем выносить признаки в отдельный файл?</strong><br>Чтобы обучение и приложение считали их одним и тем же кодом. Две копии рано или поздно разойдутся, и модель начнёт получать не те признаки, без всякой ошибки.</p>
+<p><strong>2. Почему в модель передаём «male», а в интерфейсе видно «мужчина»?</strong><br>Модель училась на значениях «male» и «female». Слово «мужчина» для неё незнакомая категория. Перевод — дело интерфейса: <code>format_func</code> меняет подпись, а не значение.</p>
+<p><strong>3. Что делает @st.cache_resource и зачем он здесь?</strong><br>Выполняет загрузку модели один раз. Streamlit перезапускает скрипт при каждом изменении поля, без кэша модель грузилась бы с диска каждый раз.</p>
+<p><strong>4. Зачем сохранять версию scikit-learn вместе с моделью?</strong><br>Файл модели, сохранённый одной версией, может не загрузиться или работать иначе в другой. Версия рядом позволяет заметить расхождение и переобучить.</p>
+<p><strong>5. Друг прислал файл модели .joblib — «попробуй, классная». Что не так?</strong><br>Загрузка такого файла может выполнить любой код на твоём компьютере. Загружай только модели, которые обучил сам или получил из проверенного источника.</p>
+
+<h2>14. Что должно остаться в голове</h2>
+<ol>
+<li>Приложение — это пайплайн плюс интерфейс. Сохраняй весь пайплайн, а не одну модель.</li>
+<li>Признаки — одной функцией на обучение и работу. Значения и типы — как при обучении.</li>
+<li>Streamlit перезапускает скрипт целиком. Тяжёлое — в кэш.</li>
+<li>Тест «страница отвечает как модель» дешевле любой отладки.</li>
+<li>Модель честно предупреждает, когда ввод выходит за данные, и не притворяется, что решает за людей.</li>
+</ol>
+
+<div class="callout callout-info">
+<strong>📌 Закрепление:</strong> в уроке 60 начнём блок классификации: какие ещё бывают модели для «да или нет» и как их сравнивать. Приложение сохрани — в него можно будет подставить модель получше и проверить тем же тестом.
+</div>
+
+<p class="lesson-source">Источники: документация Streamlit (st.cache_resource, AppTest, параметры config.toml); документация scikit-learn (model persistence); документация joblib о безопасности загрузки</p>
+
+<nav class="st-neighbors" aria-label="Соседние уроки"><a href="58.html"><small>Предыдущий урок</small><span>Логистическая регрессия</span></a></nav>
+      <p class="st-catalog-links"><a href="./">Все уроки</a> · <a href="../zadaniya/">Найти решение с ИИ</a></p><div class="pp-open"><a href="../#lesson-59">Открыть интерактивную версию (с Алёшей) →</a></div></div>
   </div>
 </main>
 <footer class="site-footer v6 v6f" id="site-footer"><div class="v6f-in">
