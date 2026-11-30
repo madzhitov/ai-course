@@ -34,8 +34,8 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Этика и справедливость в ML — урок 53 · Артефакты","description":"В уроке 3 ты смотрел на риски ИИ глазами пользователя: галлюцинации, утечки, предвзятые ответы чат-бота. Здесь другая позиция. Ты инженер, и твоя модель…","url":"https://ai.madzhitov.ru/lessons/53.html","inLanguage":"ru","dateModified":"2026-10-29","image":"https://ai.madzhitov.ru/og/53.png?v=1f7d3820","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
-<link rel="stylesheet" href="../v6/v6.css?v=6a7963e4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Этика и справедливость в ML — урок 53 · Артефакты","description":"В уроке 3 ты смотрел на риски ИИ глазами пользователя: галлюцинации, утечки, предвзятые ответы чат-бота. Здесь другая позиция. Ты инженер, и твоя модель…","url":"https://ai.madzhitov.ru/lessons/53.html","inLanguage":"ru","dateModified":"2026-11-30","image":"https://ai.madzhitov.ru/og/53.png?v=1f7d3820","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<link rel="stylesheet" href="../v6/v6.css?v=1fdd92dc">
 <link rel="stylesheet" href="../v6/static.css?v=4c7f4d53">
 <script defer src="../v6/shell.js?v=9aaa2852"></script>
 <script defer src="../v6/static.js?v=e97e63c9"></script>
@@ -70,10 +70,11 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Урок 53. Этика и справедливость в ML</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-10-29">29.10.2026</time></p>
+    <header class="st-hero"><h1>Урок 53. Этика и справедливость в ML</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-30">30.11.2026</time></p>
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 53</span></div>
+
 
 <div class="lesson-meta">
   <span><strong>Цель:</strong> понять, как предвзятость попадает в модель, научиться её измерять и увидеть, почему справедливость нельзя вычислить — её можно только выбрать</span>
@@ -119,7 +120,7 @@ adult["y"] = (adult["class"] == ">50K").astype(int)
 print(len(adult), round(adult["y"].mean(), 3))                 # 48842 0.239
 print(adult.groupby("sex", observed=True)["y"].mean().round(3))  # Female 0.109, Male 0.304</code></pre>
 <p>Уже в данных доля высоких доходов у мужчин почти втрое выше. Это и есть историческая дверь: модель, обученная на 1994 годе, будет воспроизводить рынок труда 1994 года.</p>
-<p>Обучим логистическую регрессию — подробно она будет в уроке 58, здесь важен не метод, а аудит. Для аудита есть библиотека fairlearn — её начинали в Microsoft, сейчас это открытый проект сообщества. В Colab её надо поставить: <code>!pip install fairlearn</code>.</p>
+<p>Обучим логистическую регрессию — подробно она будет в уроке 58, здесь важен не метод, а аудит. Для аудита есть библиотека fairlearn — её начинали в Microsoft, сейчас это открытый проект сообщества. Её надо поставить: <code>pip install fairlearn</code> (в Colab — <code>!pip install fairlearn</code>).</p>
 <pre><code>from sklearn.model_selection import train_test_split
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import make_pipeline
@@ -256,7 +257,7 @@ audit(full)</code></pre>
 
 <h2>10. Практика (50 минут)</h2>
 <ol>
-<li>Запусти код из раздела 3 в Colab и воспроизведи все три таблицы.</li>
+<li>Запусти код из раздела 3 и воспроизведи все три таблицы.</li>
 <li>Добавь в <code>metrics</code> метрику <code>false_negative_rate</code> из fairlearn. Кого модель чаще ошибочно отклоняет?</li>
 <li>Посчитай метрики не по полу, а по расе: передай в <code>sensitive_features</code> столбец <code>test["race"]</code>. Какая группа самая маленькая? Насколько её метрикам можно доверять?</li>
 <li>Посчитай руками по таблице из раздела 5: какой была бы доля одобренных в группах A и B? Выполняется ли демографический паритет?</li>

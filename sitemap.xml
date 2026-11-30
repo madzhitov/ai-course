@@ -2,12 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://ai.madzhitov.ru/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.6</priority>
   </url>
   <url>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/35.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/51.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -272,22 +272,27 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/53.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/54.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/55.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/lessons/56.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ai.madzhitov.ru/lessons/57.html</loc>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1287,32 +1292,32 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/izmeneniya/2026-11.html</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/znaniya/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/kak-ya-rabotayu/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/gaidy/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/pochitat/obzory/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -1657,7 +1662,7 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/metody/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2182,12 +2187,12 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/zadaniya/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/slovar/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2232,17 +2237,17 @@
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/kalkulyatory/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/instrumenty/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://ai.madzhitov.ru/stadii-brenda/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-11-30</lastmod>
     <priority>0.8</priority>
   </url>
 </urlset>
