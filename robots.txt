@@ -1,4 +1,12 @@
 User-agent: *
 Allow: /
+Disallow: /lessons-content/
+Disallow: /v6/shell/
+
+User-agent: Yandex
+Allow: /
+Disallow: /lessons-content/
+Disallow: /v6/shell/
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
 Sitemap: https://ai.madzhitov.ru/sitemap.xml
