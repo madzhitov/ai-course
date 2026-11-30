@@ -34,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Первое приложение — генерация текста через API — урок 6 · Артефакты","description":"...тебе нужен API . Это база всего, что мы будем делать дальше — чат-боты, поиск, RAG, агенты. К концу урока у тебя будет рабочий Python-скрипт, который…","url":"https://ai.madzhitov.ru/lessons/6.html","inLanguage":"ru","dateModified":"2026-10-29","image":"https://ai.madzhitov.ru/og/6.png?v=eeffeede","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Первое приложение — генерация текста через API — урок 6 · Артефакты","description":"...тебе нужен API . Это база всего, что мы будем делать дальше — чат-боты, поиск, RAG, агенты. К концу урока у тебя будет рабочий Python-скрипт, который…","url":"https://ai.madzhitov.ru/lessons/6.html","inLanguage":"ru","dateModified":"2026-11-30","image":"https://ai.madzhitov.ru/og/6.png?v=eeffeede","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=1fdd92dc">
 <link rel="stylesheet" href="../v6/static.css?v=4c7f4d53">
 <script defer src="../v6/shell.js?v=9aaa2852"></script>
@@ -70,8 +70,9 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Урок 6. Первое приложение — генерация текста через API</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-10-29">29.10.2026</time></p></header>
+    <header class="st-hero"><h1>Урок 6. Первое приложение — генерация текста через API</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-30">30.11.2026</time></p></header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 1. Пользователь</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 6</span></div>
+
 
 <aside class="lesson-notice" role="note"><b>Если вы в России</b><p>Ключ OpenAI в России не получить: России нет в списке стран OpenAI. Код урока работает с Yandex AI Studio через ту же библиотеку openai, меняются только адрес сервера и ключ. Другой вариант — ГигаЧат API, у него бесплатный пакет для физлиц.</p><p><a href="../pochitat/kak-ya-rabotayu/ai-setup.html#russia">Как собрать рабочий набор на доступных сервисах</a></p></aside>
 
@@ -116,28 +117,21 @@
 
 <h2>2. Получение ключа</h2>
 
-<h3>OpenAI</h3>
-<ol>
-<li>Зайди на <a href="https://platform.openai.com" target="_blank">platform.openai.com</a> (это <strong>не</strong> то же, что chatgpt.com: логин общий, но оплата API отдельная от подписки ChatGPT).</li>
-<li>Зарегистрируйся или войди.</li>
-<li>Пополни баланс: Billing → Add to credit balance. Минимум $5. Этого хватит на тысячи запросов.</li>
-<li>Создай ключ: API keys → Create new secret key. Скопируй и сохрани в надёжное место — показывается один раз.</li>
-<li>Поставь ограничения: Settings → Limits, например $20/мес. Проверь, блокирует ли лимит запросы или только присылает уведомление. Надёжная страховка: небольшой баланс без автопополнения.</li>
-</ol>
-
-<h3>Anthropic (Claude)</h3>
-<ol>
-<li>Зайди на <a href="https://platform.claude.com" target="_blank">platform.claude.com</a>.</li>
-<li>Аналогично: пополни баланс, создай ключ, поставь лимиты.</li>
-</ol>
-
-<h3>Альтернативы для России</h3>
+<h3>Из России: Yandex AI Studio или ГигаЧат API</h3>
 <ul>
-<li><strong>Yandex GPT</strong> — yandex.cloud, оплата с российской карты.</li>
-<li><strong>GigaChat</strong> от Сбера: developers.sber.ru, API доступен и физлицам, есть бесплатный лимит.</li>
-<li><strong>OpenRouter</strong>: единый API к десяткам моделей, но российские карты он не принимает, а доступ из РФ ограничен.</li>
-<li><strong>Прокси-провайдеры</strong> (есть, но не все легальны — на свой риск).</li>
+<li><strong>Yandex AI Studio</strong> (Yandex Cloud): модели YandexGPT и открытые модели вроде Qwen, оплата российской картой. API совместим с библиотекой <code>openai</code>: код урока работает, если поменять адрес сервера, ключ и имя модели.</li>
+<li><strong>ГигаЧат API</strong> от Сбера: developers.sber.ru, доступен физлицам, есть бесплатный пакет токенов.</li>
 </ul>
+<p>Как получить ключ в каждом из них по шагам, разобрано в уроке e11 «AI без VPN». Дальше в уроке примеры написаны на библиотеке <code>openai</code>, потому что это общий стандарт: те же вызовы работают с Yandex AI Studio.</p>
+
+<h3>Если у тебя есть доступ к OpenAI или Anthropic</h3>
+<p>Из России ключ OpenAI или Anthropic официально не получить: России нет в списках стран этих компаний, российские карты к оплате не подходят. Если доступ у тебя есть, например через компанию за рубежом:</p>
+<ol>
+<li>OpenAI: <a href="https://platform.openai.com" target="_blank">platform.openai.com</a> (это <strong>не</strong> то же, что chatgpt.com: логин общий, но оплата API отдельная от подписки ChatGPT). Пополни баланс в Billing, создай ключ в API keys, сохрани его: он показывается один раз.</li>
+<li>Anthropic: <a href="https://platform.claude.com" target="_blank">platform.claude.com</a>, порядок тот же.</li>
+<li>В обоих случаях сразу поставь лимит расходов в настройках. Надёжная страховка: небольшой баланс без автопополнения.</li>
+</ol>
+<p>OpenRouter, единый API к десяткам моделей, российские карты не принимает. Посредников, которые перепродают зарубежные API, не советуем: ключи и данные проходят через третьи руки.</p>
 
 <h2>3. Подготовка окружения</h2>
 
@@ -510,7 +504,7 @@ data = json.loads(response.choices[0].message.content)
 
 <h3>Упражнение 1. Hello, AI (15 минут)</h3>
 <ol>
-<li>Заведи аккаунт OpenAI, пополни на $5.</li>
+<li>Получи ключ Yandex AI Studio или ГигаЧат API (раздел 2). Если у тебя есть доступ к OpenAI, подойдёт и его ключ.</li>
 <li>Создай ключ, сохрани в <code>.env</code>.</li>
 <li>Установи <code>openai</code> и <code>python-dotenv</code>.</li>
 <li>Напиши минимальный скрипт hello_ai.py из урока. Запусти.</li>
