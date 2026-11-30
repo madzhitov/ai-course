@@ -75,6 +75,7 @@
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 54</span></div>
 
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> научиться честно оценивать модель: правильно делить данные, выбирать метрику под цену ошибки, пользоваться кросс-валидацией и ловить утечки данных</span>
   <span><strong>Время:</strong> ~60 минут</span>
@@ -274,7 +275,7 @@ print(round(cross_val_score(pipe, X_noise, y_noise, cv=5).mean(), 2))           
 <pre><code>import pandas as pd
 from sklearn.datasets import fetch_openml
 
-titanic = fetch_openml("titanic", version=1, as_frame=True).frame
+titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(pd.crosstab(titanic["boat"].notna(), titanic["survived"]))

@@ -4,19 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Логистическая регрессия — урок 58 · Артефакты</title>
-<meta name="description" content="Урок 58. Логистическая регрессия. Бесплатно, на русском, около 60 мин.">
-<meta name="robots" content="noindex, follow">
+<meta name="description" content="В уроках 53 и 56 мы уже обучали логистическую регрессию и обещали разобрать её позже. Разбираем сейчас. Это главная модель для вопросов «да или нет»…">
 
 <meta property="og:type" content="article">
 <meta property="og:title" content="Логистическая регрессия — урок 58 · Артефакты">
-<meta property="og:description" content="Урок 58. Логистическая регрессия. Бесплатно, на русском, около 60 мин.">
+<meta property="og:description" content="В уроках 53 и 56 мы уже обучали логистическую регрессию и обещали разобрать её позже. Разбираем сейчас. Это главная модель для вопросов «да или нет»…">
 <meta property="og:image" content="https://ai.madzhitov.ru/og/58.png?v=b987120c">
 <meta property="og:url" content="https://ai.madzhitov.ru/lessons/58.html">
 <meta property="og:site_name" content="Артефакты">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Логистическая регрессия — урок 58 · Артефакты">
-<meta name="twitter:description" content="Урок 58. Логистическая регрессия. Бесплатно, на русском, около 60 мин.">
+<meta name="twitter:description" content="В уроках 53 и 56 мы уже обучали логистическую регрессию и обещали разобрать её позже. Разбираем сейчас. Это главная модель для вопросов «да или нет»…">
 <meta name="twitter:image" content="https://ai.madzhitov.ru/og/58.png?v=b987120c">
 
 <link rel="canonical" href="https://ai.madzhitov.ru/lessons/58.html">
@@ -35,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Логистическая регрессия — урок 58 · Артефакты","description":"Урок 58. Логистическая регрессия. Бесплатно, на русском, около 60 мин.","url":"https://ai.madzhitov.ru/lessons/58.html","inLanguage":"ru","image":"https://ai.madzhitov.ru/og/58.png?v=b987120c","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Логистическая регрессия — урок 58 · Артефакты","description":"В уроках 53 и 56 мы уже обучали логистическую регрессию и обещали разобрать её позже. Разбираем сейчас. Это главная модель для вопросов «да или нет»…","url":"https://ai.madzhitov.ru/lessons/58.html","inLanguage":"ru","dateModified":"2026-11-30","image":"https://ai.madzhitov.ru/og/58.png?v=b987120c","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=1fdd92dc">
 <link rel="stylesheet" href="../v6/static.css?v=4c7f4d53">
 <script defer src="../v6/shell.js?v=9aaa2852"></script>
@@ -71,8 +70,275 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Логистическая регрессия — урок 58 · Артефакты</h1><p class="lead">Урок 58. Логистическая регрессия. Бесплатно, на русском, около 60 мин.</p></header>
-    <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 58</span></div><p>Этот урок ещё пишется — загляни позже.</p><div class="pp-open"><a href="../#lesson-58">Открыть интерактивную версию (с Алёшей) →</a></div></div>
+    <header class="st-hero"><h1>Урок 58. Логистическая регрессия</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-30">30.11.2026</time></p>
+
+</header>
+    <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 58</span></div>
+<div class="lesson-meta">
+  <span><strong>Цель:</strong> понять, как линейная формула превращается в вероятность; научиться читать коэффициенты через шансы; выбирать порог, проверять честность вероятностей и управлять штрафом C</span>
+  <span><strong>Время:</strong> ~60 минут</span>
+</div>
+
+<h2>Зачем тебе этот урок</h2>
+<p>В уроках 53 и 56 мы уже обучали логистическую регрессию и обещали разобрать её позже. Разбираем сейчас. Это главная модель для вопросов «да или нет»: купит ли клиент, вернёт ли товар, уйдёт ли подписчик, мошенническая ли транзакция. В банках, страховании и медицине её до сих пор выбирают первой: она быстрая, устойчивая и объяснимая, а ответ даёт вероятностью, которую можно положить в расчёт денег.</p>
+<p>К концу урока ты:</p>
+<ul>
+<li>Поймёшь, почему для «да или нет» не годится обычная линейная регрессия и что делает сигмоида.</li>
+<li>Будешь переводить коэффициенты в понятные фразы: «шансы выше в 9 раз».</li>
+<li>Выберешь порог под цену ошибки и проверишь, можно ли верить вероятностям модели.</li>
+<li>Разберёшься со штрафом C и прочитаешь коэффициенты модели из урока 56.</li>
+</ul>
+
+<div class="callout callout-info">
+<strong>Где запускать код.</strong> Надёжнее всего на своём компьютере: поставь Python с python.org или Miniforge и выполни <code>pip install scikit-learn pandas matplotlib jupyterlab</code>, потом открой <code>jupyter lab</code>. Если pip не может скачать пакеты, поставь их через Miniforge: <code>conda install -c conda-forge scikit-learn pandas matplotlib jupyterlab</code>. Если у тебя уже есть Google-аккаунт, подойдёт и Google Colab. Новый аккаунт Google из России завести трудно, поэтому на Colab не рассчитывай. Данные «Титаника» скачиваются при первом запуске, для этого нужен интернет.
+</div>
+
+<h2>1. Почему не линейная регрессия</h2>
+<p>Возьмём «Титаник» из урока 56. Ответ — выжил пассажир (1) или нет (0). Попробуем самое простое — линейную регрессию из урока 57 на трёх признаках: пол, класс билета, возраст.</p>
+<pre><code>import numpy as np
+import pandas as pd
+from sklearn.datasets import fetch_openml
+from sklearn.linear_model import LinearRegression
+
+titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+titanic["survived"] = titanic["survived"].astype(int)
+
+d = titanic.dropna(subset=["age"]).copy()
+d["female"] = (d["sex"] == "female").astype(int)
+X = d[["female", "pclass", "age"]].astype(float)
+y = d["survived"]
+
+p = LinearRegression().fit(X, y).predict(X)
+print(len(d), p.min().round(2), p.max().round(2), (p &lt; 0).sum(), (p &gt; 1).sum())   # 1046 -0.15 1.08 17 8</code></pre>
+<p>Про <code>parser="liac-arff"</code>: со свежими версиями pandas загрузчик по умолчанию на этом датасете падает с ошибкой, этот параметр её обходит. Строки без возраста пока выбросили, чтобы не отвлекаться: как заполнять пропуски, было в уроке 56.</p>
+<p>Прямая выдала 17 пассажирам «вероятность» меньше нуля, а 8 — больше единицы. Так не бывает. Прямая не знает, что ответ живёт между 0 и 1, и уходит за границы на краях. Нужна функция, которая сожмёт любое число в этот отрезок.</p>
+
+<h2>2. Сигмоида: из любого числа в вероятность</h2>
+<p>Логистическая регрессия считает ту же линейную формулу, что и в уроке 57:</p>
+<p><code>z = b₀ + b₁ · женщина + b₂ · класс + b₃ · возраст</code></p>
+<p>Но не отдаёт z как ответ, а пропускает через сигмоиду: <code>p = 1 / (1 + e^(−z))</code>. Сигмоида — плавная ступенька:</p>
+<table>
+<tr><th>z</th><th>−4</th><th>−2</th><th>−1</th><th>0</th><th>1</th><th>2</th><th>4</th></tr>
+<tr><td>p</td><td>0.018</td><td>0.119</td><td>0.269</td><td>0.5</td><td>0.731</td><td>0.881</td><td>0.982</td></tr>
+</table>
+<p>z = 0 — ровно 50 на 50. Чем дальше z от нуля, тем увереннее модель, но до 0 и 1 вероятность не дотягивается никогда. Само z называют <strong>логарифмом шансов</strong>, к нему вернёмся в разделе 3.</p>
+<pre><code>from sklearn.linear_model import LogisticRegression
+from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=42, stratify=y)
+logit = LogisticRegression(C=1e6, max_iter=1000).fit(X_train, y_train)
+print(logit.intercept_.round(3), logit.coef_.round(3))     # [2.196] [[ 2.238 -1.108 -0.034]]
+print(round(logit.score(X_test, y_test), 3))               # 0.832</code></pre>
+<p><code>stratify=y</code> сохраняет долю выживших одинаковой в обучении и тесте, это было в уроке 54. <code>C=1e6</code> почти выключает штраф, который у логистической регрессии в scikit-learn включён по умолчанию. Так коэффициенты проще читать, а про штраф поговорим в разделе 7. Точность на тесте 0.832.</p>
+
+<h2>3. Как читать коэффициенты: шансы</h2>
+<p>Вероятность 0.8 можно записать иначе: шансы 4 к 1, то есть 0.8 / 0.2. Логистическая регрессия линейна именно в логарифме шансов. Поэтому её коэффициенты читаются так: <strong>e в степени коэффициента — во сколько раз меняются шансы</strong>, когда признак растёт на единицу, а остальные не меняются.</p>
+<pre><code>print(np.exp(logit.coef_).round(3))     # [[9.378 0.33  0.967]]</code></pre>
+<ul>
+<li><strong>Женщина: 9.38.</strong> При том же классе и возрасте шансы выжить у женщины в 9.4 раза выше, чем у мужчины. Правило «женщины и дети вперёд» видно в данных.</li>
+<li><strong>Класс: 0.33.</strong> Каждая ступень вниз, из первого во второй или из второго в третий, уменьшает шансы втрое. Из первого в третий — в 0.33² ≈ 0.11 раза, то есть в 9 раз.</li>
+<li><strong>Возраст: 0.967.</strong> Каждый год жизни — минус 3.3% шансов. За 10 лет: 0.967¹⁰ ≈ 0.71, то есть шансы ниже на 29%.</li>
+</ul>
+<p>Внимание: шансы — не вероятность. «Шансы в 9 раз выше» не значит «вероятность в 9 раз выше». Если вероятность и так 0.9, вырасти в 9 раз она не может. Чтобы назвать вероятность конкретного человека, считаем z и пропускаем через сигмоиду:</p>
+<pre><code>two = pd.DataFrame({"female": [1.0, 0.0], "pclass": [1.0, 3.0], "age": [30.0, 30.0]})
+print(logit.decision_function(two).round(2))         # [ 2.31 -2.15]
+print(logit.predict_proba(two)[:, 1].round(3))       # [0.91  0.105]</code></pre>
+<p>Женщина 30 лет в первом классе: z = 2.31, вероятность выжить 91%. Мужчина 30 лет в третьем: z = −2.15, вероятность 10.5%. <code>decision_function</code> возвращает само z, <code>predict_proba</code> — вероятности обоих классов, поэтому берём второй столбец.</p>
+
+<h2>4. Как она учится: штраф за уверенную ошибку</h2>
+<p>Метод наименьших квадратов из урока 57 здесь не используют. Модель учат так, чтобы она давала высокую вероятность тому, что случилось на самом деле. Мера — <strong>логарифмическая потеря</strong>, log loss: для каждого пассажира берут минус логарифм вероятности, которую модель дала правильному ответу.</p>
+<table>
+<tr><th>Модель сказала «выживет» с вероятностью</th><th>0.9</th><th>0.6</th><th>0.1</th><th>0.01</th></tr>
+<tr><td>Штраф, если выжил</td><td>0.11</td><td>0.51</td><td>2.30</td><td>4.61</td></tr>
+</table>
+<p>Ошибиться неуверенно дёшево, ошибиться уверенно — очень дорого. Поэтому модель учится не только угадывать класс, но и быть уверенной ровно настолько, насколько позволяют данные.</p>
+<pre><code>from sklearn.metrics import log_loss
+proba = logit.predict_proba(X_test)[:, 1]
+print(round(log_loss(y_test, proba), 3))                                        # 0.412
+print(round(log_loss(y_test, np.full(len(y_test), y_train.mean())), 3))         # 0.676</code></pre>
+<p>Бейзлайн — всем дать одну вероятность, долю выживших в обучении. У него потеря 0.676, у модели 0.412. Сравнивай log loss всегда с бейзлайном: сама по себе цифра ничего не говорит.</p>
+<p>Точной формулы, как в линейной регрессии, тут нет. Коэффициенты ищутся пошаговой оптимизацией, родственницей градиентного спуска. Отсюда два практических следствия. Если видишь <code>ConvergenceWarning</code>, модель не успела дойти до минимума: масштабируй признаки и увеличь <code>max_iter</code>. А масштабирование ещё и ускоряет обучение, поэтому <code>StandardScaler</code> перед логистической регрессией почти всегда к месту.</p>
+
+<h2>5. Порог: когда говорить «да»</h2>
+<p><code>predict</code> по умолчанию говорит «да» при вероятности от 0.5. Но в уроке 54 мы выяснили, что порог — это бизнес-решение. Посмотрим, что даёт его сдвиг:</p>
+<pre><code>from sklearn.metrics import accuracy_score, precision_score, recall_score
+for t in [0.3, 0.5, 0.7]:
+    pred = (proba &gt;= t).astype(int)
+    print(t, pred.sum(), round(accuracy_score(y_test, pred), 3),
+          round(precision_score(y_test, pred), 3), round(recall_score(y_test, pred), 3))</code></pre>
+<table>
+<tr><th>Порог</th><th>Сказали «выживет»</th><th>Точность</th><th>Precision</th><th>Recall</th></tr>
+<tr><td>0.3</td><td>150</td><td>0.782</td><td>0.667</td><td>0.935</td></tr>
+<tr><td>0.5</td><td>111</td><td>0.832</td><td>0.784</td><td>0.813</td></tr>
+<tr><td>0.7</td><td>70</td><td>0.798</td><td>0.886</td><td>0.579</td></tr>
+</table>
+<p>Низкий порог ловит почти всех выживших (recall 0.935), но каждый третий «да» ошибочен. Высокий почти не ошибается в своих «да» (precision 0.886), но пропускает больше 40% выживших. Если «да» стоит дорого — звонок менеджера, ручная проверка, — порог поднимают. Если дорог пропуск — мошенничество, болезнь, — опускают. Порог выбирают по валидационной выборке, а не по тесту.</p>
+
+<h2>6. Можно ли верить вероятностям</h2>
+<p>Если модель говорит «70%», то среди всех, кому она так сказала, должно выжить около 70%. Это называется <strong>калибровкой</strong>. Проверим: разобьём вероятности на корзины и сравним среднее предсказание с фактом.</p>
+<pre><code>from sklearn.metrics import brier_score_loss
+check = pd.DataFrame({"p": proba, "y": y_test.values})
+check["bin"] = pd.cut(check["p"], [0, 0.2, 0.4, 0.6, 0.8, 1.0])
+print(check.groupby("bin", observed=True).agg(n=("y", "size"), predicted=("p", "mean"), actual=("y", "mean")).round(2))
+print(round(brier_score_loss(y_test, proba), 3))    # 0.126</code></pre>
+<table>
+<tr><th>Корзина</th><th>Пассажиров</th><th>Модель обещала</th><th>Выжило на деле</th></tr>
+<tr><td>0–0.2</td><td>77</td><td>0.12</td><td>0.05</td></tr>
+<tr><td>0.2–0.4</td><td>58</td><td>0.29</td><td>0.17</td></tr>
+<tr><td>0.4–0.6</td><td>42</td><td>0.52</td><td>0.45</td></tr>
+<tr><td>0.6–0.8</td><td>42</td><td>0.71</td><td>0.81</td></tr>
+<tr><td>0.8–1.0</td><td>43</td><td>0.88</td><td>0.93</td></tr>
+</table>
+<p>Направление верное, но модель слишком осторожна: где обещает 29%, выживает 17%, где обещает 71%, выживает 81%. В корзинах по 40–80 человек, поэтому часть разницы — случайность. Но картина типичная: модели с тремя признаками не хватает информации, и она прижимает вероятности к середине. Модель из раздела 7 с титулами и семьями знает больше — проверь в практике, станет ли калибровка лучше.</p>
+<p>Брайер-скор 0.126 — средний квадрат разницы между вероятностью и фактом, чем меньше, тем лучше. Логистическая регрессия обычно откалибрована неплохо сама по себе, в отличие от многих других моделей. Это одна из причин, почему её любят банки. Если калибровка плохая, её исправляют <code>CalibratedClassifierCV</code>, а проверяют — графиком из <code>sklearn.calibration</code>.</p>
+<p>Зачем это нужно: если вероятность идёт в расчёт денег — ожидаемая выручка, резерв под возвраты, — некалиброванная модель даст неверную сумму даже при хорошей точности.</p>
+
+<h2>7. Штраф C: насколько модели можно быть уверенной</h2>
+<p>У логистической регрессии в scikit-learn штраф включён по умолчанию — это Ridge из урока 57. Сила задаётся параметром <code>C</code>, и он обратный: <strong>чем меньше C, тем сильнее штраф</strong>. По умолчанию <code>C=1</code>.</p>
+<p>Возьмём признак из урока 56, который мы выбросили как утечку: попал ли пассажир в шлюпку.</p>
+<pre><code>raw = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
+raw["survived"] = raw["survived"].astype(int)
+raw["boat_flag"] = raw["boat"].notna().astype(float)
+for C in [1e6, 1.0, 0.01]:
+    m = LogisticRegression(C=C, max_iter=1000).fit(raw[["boat_flag"]], raw["survived"])
+    pr = m.predict_proba(pd.DataFrame({"boat_flag": [1.0, 0.0]}))[:, 1]
+    print(C, m.coef_.round(2), pr.round(3))</code></pre>
+<table>
+<tr><th>C</th><th>Коэффициент</th><th>Вероятность выжить: в шлюпке</th><th>Не в шлюпке</th></tr>
+<tr><td>1 000 000</td><td>7.52</td><td>0.982</td><td>0.028</td></tr>
+<tr><td>1</td><td>6.68</td><td>0.968</td><td>0.036</td></tr>
+<tr><td>0.01</td><td>1.71</td><td>0.630</td><td>0.236</td></tr>
+</table>
+<p>Признак почти идеально делит пассажиров: без шлюпки выжили только 23 человека из 823, в шлюпке погибли 9 из 486. Без штрафа модель уверена на 98%. Сильный штраф сжимает коэффициент и тянет вероятности к середине, даже когда данные говорят ясно. Если бы признак делил классы идеально, без единого исключения, коэффициент без штрафа рос бы бесконечно — это называется полным разделением. Штраф по умолчанию от этого и защищает.</p>
+<p>C подбирают кросс-валидацией. На полной модели из урока 56:</p>
+<pre><code>titanic["title"] = titanic["name"].str.extract(r",\s*([^\.]+)\.")[0].str.strip()
+titanic["title"] = titanic["title"].replace({"Mlle": "Miss", "Ms": "Miss", "Mme": "Mrs"})
+titanic["title"] = titanic["title"].where(titanic["title"].isin(["Mr", "Mrs", "Miss", "Master"]), "Rare")
+titanic["family_size"] = titanic["sibsp"] + titanic["parch"] + 1
+titanic["family_group"] = pd.cut(titanic["family_size"], bins=[0, 1, 4, 20],
+                                 labels=["один", "2–4", "5+"]).astype(str)
+
+from sklearn.model_selection import StratifiedKFold, cross_val_score
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+def build(C=1.0):
+    prep = ColumnTransformer([
+        ("num", make_pipeline(SimpleImputer(strategy="median", add_indicator=True),
+                              StandardScaler()), ["age", "fare"]),
+        ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"),
+                              OneHotEncoder(handle_unknown="ignore")),
+         ["sex", "pclass", "embarked", "title", "family_group"]),
+    ])
+    return make_pipeline(prep, LogisticRegression(C=C, max_iter=1000))
+
+cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+for C in [0.01, 0.1, 1, 10, 100]:
+    s = cross_val_score(build(C), titanic, titanic["survived"], cv=cv)
+    print(C, f"{s.mean():.3f} ± {s.std():.3f}")</code></pre>
+<table>
+<tr><th>C</th><th>0.01</th><th>0.1</th><th>1</th><th>10</th><th>100</th></tr>
+<tr><td>Точность</td><td>0.786</td><td>0.811</td><td>0.811</td><td>0.810</td><td>0.811</td></tr>
+</table>
+<p>Слишком сильный штраф (C = 0.01) мешает, дальше всё в пределах разброса ± 0.02. Это обычная картина: на тысяче строк и двух десятках признаков штраф почти не важен. Он становится важным, когда признаков сотни, как после полиномов в уроке 57 или после one-hot по категориям с тысячами значений.</p>
+
+<h2>8. Что выучила модель из урока 56</h2>
+<pre><code>full = build().fit(titanic, titanic["survived"])
+coef = pd.Series(full[-1].coef_[0], index=full[0].get_feature_names_out())
+print(coef.sort_values().round(2))</code></pre>
+<table>
+<tr><th>Признак</th><th>Коэффициент</th><th>Признак</th><th>Коэффициент</th></tr>
+<tr><td>семья 5+</td><td>−1.39</td><td>титул Master</td><td>+1.27</td></tr>
+<tr><td>титул Mr</td><td>−0.97</td><td>1-й класс</td><td>+0.92</td></tr>
+<tr><td>мужчина</td><td>−0.92</td><td>женщина</td><td>+0.89</td></tr>
+<tr><td>3-й класс</td><td>−0.85</td><td>один в поездке</td><td>+0.77</td></tr>
+<tr><td>титул Rare</td><td>−0.58</td><td>семья 2–4</td><td>+0.59</td></tr>
+<tr><td>возраст</td><td>−0.33</td><td>титул Mrs</td><td>+0.43</td></tr>
+</table>
+<p>Как это читать:</p>
+<ul>
+<li><strong>Категории сравнивают между собой.</strong> One-hot оставил столбец на каждое значение, и штраф разложил эффект симметрично вокруг нуля. Сам по себе «мужчина −0.92» ничего не значит, важна разница: женщина против мужчины — 0.89 − (−0.92) = 1.81 в логарифме шансов, e^1.81 ≈ 6 раз.</li>
+<li><strong>Пол и титул дублируют друг друга.</strong> Mr — всегда мужчина, Mrs и Miss — всегда женщины. Это мультиколлинеарность из урока 57: эффект пола размазан между двумя группами признаков, и по отдельности их не читай. Зато титул Master, мальчики, отделился от взрослых мужчин: +1.27 против −0.97. «Дети вперёд» модель нашла через титул.</li>
+<li><strong>Числа стандартизированы.</strong> Возраст −0.33 — это изменение логарифма шансов на одно стандартное отклонение возраста, примерно 14 лет.</li>
+<li><strong>Большие семьи — самый сильный минус.</strong> Семью из шести человек было труднее собрать и посадить в шлюпку вместе. Модель этого не знает, она видит только цифры. Объяснение — работа человека, и его надо проверять, а не придумывать задним числом.</li>
+</ul>
+
+<h2>9. Больше двух классов</h2>
+<p>Логистическая регрессия умеет выбирать и из нескольких вариантов. Для каждого класса строится своя линейная формула, а функция softmax превращает все z в вероятности, которые в сумме дают 1. В scikit-learn ничего менять не надо:</p>
+<pre><code>from sklearn.datasets import load_iris
+iris = load_iris(as_frame=True)
+Xi_train, Xi_test, yi_train, yi_test = train_test_split(
+    iris.data, iris.target, test_size=0.3, random_state=42, stratify=iris.target)
+flowers = make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000)).fit(Xi_train, yi_train)
+print(round(flowers.score(Xi_test, yi_test), 3))     # 0.911
+print(pd.DataFrame(flowers.predict_proba(Xi_test[:3]), columns=iris.target_names).round(3))</code></pre>
+<table>
+<tr><th>Цветок</th><th>setosa</th><th>versicolor</th><th>virginica</th></tr>
+<tr><td>1</td><td>0.000</td><td>0.101</td><td>0.899</td></tr>
+<tr><td>2</td><td>0.014</td><td>0.789</td><td>0.196</td></tr>
+<tr><td>3</td><td>0.004</td><td>0.620</td><td>0.376</td></tr>
+</table>
+<p>Ирисы встроены в scikit-learn, интернет не нужен. Третий цветок модель относит к versicolor, но с 62% — по таким неуверенным ответам видно, где классы соседствуют. Коэффициентов теперь по набору на каждый класс: матрица 3 × 4.</p>
+
+<h2>10. Тонкости и подводные камни</h2>
+<div class="callout callout-warning">
+<ul>
+<li><strong>Штраф включён по умолчанию.</strong> Коэффициенты scikit-learn отличаются от того, что выдаст статистический пакет вроде statsmodels. Для честных p-значений и доверительных интервалов используют statsmodels, для прогнозов — scikit-learn.</li>
+<li><strong>Шансы — не вероятности.</strong> «В 9 раз выше шансы» и «в 9 раз выше вероятность» — разные утверждения. Для разговора с заказчиком переводи в вероятности для конкретных людей, как в разделе 3.</li>
+<li><strong>Модель линейна в логарифме шансов.</strong> Возраст у неё действует одинаково от 1 до 80 лет. Если связь изогнута — младенцы и подростки выживали по-разному, — нужны те же приёмы, что в уроке 57: группы, логарифмы, сплайны.</li>
+<li><strong>Дисбаланс классов.</strong> Если «да» — доли процента, модель с порогом 0.5 почти никогда не скажет «да». Сдвигай порог или используй <code>class_weight="balanced"</code>, а оценивай по precision, recall и log loss, а не по точности.</li>
+<li><strong>Не объясняй коэффициенты причинами.</strong> Модель нашла, что пассажиры первого класса выживали чаще. Почему — палубы ближе к шлюпкам, порядок посадки, — данные не говорят.</li>
+<li><strong>Если загрузка «Титаника» падает</strong> с ошибкой про <code>expected string or bytes-like object</code>, добавь <code>parser="liac-arff"</code>, как в уроке. Цифры могут разойтись в третьем знаке с другой версией scikit-learn, урок проверен на 1.9.</li>
+</ul>
+</div>
+
+<h2>11. Глоссарий</h2>
+<div class="glossary-term"><h3>Логистическая регрессия</h3><p>Модель для классификации: линейная формула, пропущенная через сигмоиду. Выдаёт вероятность класса.</p></div>
+<div class="glossary-term"><h3>Сигмоида</h3><p>Функция 1 / (1 + e^(−z)), превращает любое число в значение от 0 до 1.</p></div>
+<div class="glossary-term"><h3>Шансы</h3><p>Отношение вероятности события к вероятности, что оно не случится. Вероятность 0.8 — шансы 4 к 1.</p></div>
+<div class="glossary-term"><h3>Логарифм шансов</h3><p>Натуральный логарифм шансов. Именно он в логистической регрессии линеен по признакам.</p></div>
+<div class="glossary-term"><h3>Log loss</h3><p>Логарифмическая потеря: средний минус логарифм вероятности, которую модель дала правильному ответу. Сильно наказывает уверенные ошибки.</p></div>
+<div class="glossary-term"><h3>Калибровка</h3><p>Соответствие вероятностей модели реальным частотам: из тех, кому модель дала 70%, должно случиться около 70%.</p></div>
+<div class="glossary-term"><h3>Брайер-скор</h3><p>Средний квадрат разницы между вероятностью и фактом 0 или 1. Меньше — лучше.</p></div>
+<div class="glossary-term"><h3>Softmax</h3><p>Обобщение сигмоиды на несколько классов: превращает набор чисел в вероятности, сумма которых равна 1.</p></div>
+
+<h2>12. Практика (60 минут)</h2>
+<ol>
+<li>Прогони весь код урока и сверь цифры.</li>
+<li>Посчитай вручную по коэффициентам из раздела 2 вероятность выжить для девочки 8 лет из третьего класса: z = 2.196 + 2.238 − 1.108 · 3 − 0.034 · 8, потом сигмоида. Сверь с <code>predict_proba</code>.</li>
+<li>Построй таблицу калибровки из раздела 6 для полной модели из раздела 7. Обучи её на <code>X_train</code>, проверь на тесте. Стала ли калибровка лучше, чем у модели на трёх признаках?</li>
+<li>Добавь в модель на трёх признаках возраст группами: дети до 14, взрослые, пожилые от 60. Изменились ли log loss и коэффициент пола?</li>
+<li>Представь, что пропуск выжившего стоит 5 условных единиц, а ложное «выживет» — 1. Перебери пороги от 0.1 до 0.9 с шагом 0.05 и найди тот, при котором суммарная стоимость ошибок на валидационной выборке минимальна.</li>
+<li>Запиши в <code>progress.md</code>: как перевести коэффициент в «во сколько раз меняются шансы», что такое калибровка и зачем она бизнесу, как C связан с силой штрафа.</li>
+</ol>
+
+<h2>13. Проверь себя</h2>
+<p><strong>1. Почему для «да или нет» не берут линейную регрессию?</strong><br>Прямая выходит за пределы от 0 до 1: на «Титанике» она дала 25 пассажирам невозможные «вероятности». Сигмоида сжимает любое число в этот отрезок.</p>
+<p><strong>2. Коэффициент признака «женщина» равен 2.238. Как это сказать человеку?</strong><br>При том же классе и возрасте шансы выжить у женщины в e^2.238 ≈ 9.4 раза выше. Не вероятность в 9 раз, а шансы.</p>
+<p><strong>3. Модель говорит «70%», а среди таких случаев сбывается 80%. Что не так и чем это опасно?</strong><br>Модель плохо откалибрована, она недооценивает. Если вероятности идут в расчёт денег, сумма выйдет неверной даже при хорошей точности.</p>
+<p><strong>4. Уменьшили C с 1 до 0.01. Что произойдёт с коэффициентами и вероятностями?</strong><br>Штраф станет сильнее, коэффициенты сожмутся к нулю, вероятности сдвинутся к середине. При слишком сильном штрафе качество падает.</p>
+<p><strong>5. Почему коэффициенты пола и титула в полной модели нельзя читать по отдельности?</strong><br>Титул почти полностью определяет пол, признаки дублируют друг друга. Модель раскладывает общий эффект между ними произвольно — мультиколлинеарность из урока 57.</p>
+
+<h2>14. Что должно остаться в голове</h2>
+<ol>
+<li>Логистическая регрессия — линейная формула плюс сигмоида. Ответ — вероятность, а не класс.</li>
+<li>e в степени коэффициента — во сколько раз меняются шансы. Шансы не равны вероятности.</li>
+<li>Учится через log loss: уверенная ошибка стоит дорого.</li>
+<li>Порог выбирают по цене ошибок, а вероятности проверяют на калибровку, если они идут в расчёты.</li>
+<li>В scikit-learn штраф включён по умолчанию, C обратен его силе. Подбирай кросс-валидацией.</li>
+</ol>
+
+<div class="callout callout-info">
+<strong>📌 Закрепление:</strong> в уроке 59 упакуем модель в небольшое веб-приложение: пользователь вводит данные — получает вероятность. Сохрани пайплайн из раздела 7 через <code>joblib.dump</code>, как в уроке 55, он пригодится.
+</div>
+
+<p class="lesson-source">Источники: документация scikit-learn (LogisticRegression, log_loss, brier_score_loss, calibration); James, Witten, Hastie, Tibshirani «An Introduction to Statistical Learning», глава 4; открытый курс Microsoft «ML for Beginners»</p>
+
+<nav class="st-neighbors" aria-label="Соседние уроки"><a href="57.html"><small>Предыдущий урок</small><span>Линейная и полиномиальная регрессия</span></a></nav>
+      <p class="st-catalog-links"><a href="./">Все уроки</a> · <a href="../zadaniya/">Найти решение с ИИ</a></p><div class="pp-open"><a href="../#lesson-58">Открыть интерактивную версию (с Алёшей) →</a></div></div>
   </div>
 </main>
 <footer class="site-footer v6 v6f" id="site-footer"><div class="v6f-in">

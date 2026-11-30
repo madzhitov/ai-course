@@ -75,6 +75,7 @@
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 56</span></div>
 
+
 <div class="lesson-meta">
   <span><strong>Цель:</strong> научиться превращать грязную таблицу в данные для модели: убирать утечки, работать с пропусками, выбросами и категориями, придумывать признаки и собирать всё в один пайплайн</span>
   <span><strong>Время:</strong> ~60 минут</span>
@@ -96,7 +97,7 @@
 import pandas as pd
 from sklearn.datasets import fetch_openml
 
-titanic = fetch_openml("titanic", version=1, as_frame=True).frame
+titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(titanic.shape)                         # (1309, 14)
@@ -306,7 +307,7 @@ print(evaluate(["age", "fare", "has_cabin"], ["sex", "pclass", "embarked", "titl
 <p>Модель одна и та же — логистическая регрессия, подробно она будет в уроке 58. Добавили титул, порт и группу размера семьи — точность выросла с 0,783 до 0,811, почти на три процентных пункта, без всякой смены модели. Размер семьи, поданный числом, дал бы 0,806: горб так не поймать. Флаг каюты добавил бы ещё 0,4 пункта, но из раздела 4 мы знаем, что он, скорее всего, частично подсматривает ответ, — такие пункты того не стоят. Это и есть отдача от подготовки данных.</p>
 <p>Честности ради: связи признаков с ответом мы смотрели на всех строках и по ним выбирали признаки. В реальном проекте такой анализ ведут только на обучающей части, а итог проверяют на отложенном тесте, как в уроке 54.</p>
 <p>И для контраста — что было бы, если бы мы не убрали утечку в разделе 2:</p>
-<pre><code>leaky = fetch_openml("titanic", version=1, as_frame=True).frame
+<pre><code>leaky = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 leaky["survived"] = leaky["survived"].astype(int)
 leaky["boat_flag"] = leaky["boat"].notna().astype(int)
 print(evaluate(["age", "fare", "boat_flag"], ["sex", "pclass"], leaky))
