@@ -410,7 +410,7 @@
      "n": 2,
      "id": "own-channel",
      "title": "Свой канал",
-     "promise": "клиент твой",
+     "promise": "клиент ваш",
      "steps": [
       {
        "kind": "framework",

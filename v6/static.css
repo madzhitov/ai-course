@@ -133,3 +133,7 @@ body.v6-static #lesson-content .st-card > :first-child, body.v6-static #lesson-c
 .st-card { border-radius:18px !important; }
 .st-copy button, .sandbox button { border-radius:10px !important; }
 .sandbox { border-radius:12px !important; }
+/* /seller/: кнопки первого экрана (30.11) */
+#lesson-content .st-seller-cta { display:flex; flex-wrap:wrap; gap:12px; margin:24px 0 8px; }
+#lesson-content .st-seller-cta a { text-decoration:none; }
+#lesson-content .st-seller-cta a.v6b.is-accent, #lesson-content .st-seller-cta a.v6b.is-accent:hover { color:#fff; }
