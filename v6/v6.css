@@ -1521,3 +1521,7 @@ details[open] > summary .v6-more-cue::after { font-size:15px; }
 .v6-pc-r { display:flex; flex-direction:column; gap:8px; }
 .v6-pc-r p { margin:0; }
 @media (max-width:640px) { .v6-pc { grid-template-columns:1fr; } .v6-pc img { max-width:280px; } }
+
+/* Путь продавца (01.12): старт, «Кто собрал», мостик в «Птичку напела» */
+.v6-sp-who p { max-width:760px; margin:12px 0 20px; }
+.v6-sp-who .v6-btns { flex-wrap:wrap; }
