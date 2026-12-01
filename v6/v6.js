@@ -1283,6 +1283,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         <label><span class="v6-meta">Что получилось</span><textarea name="text" rows="4" maxlength="4000" placeholder="Коротко: что сделали и что вышло">${e(st.note || '')}</textarea></label>
         <label><span class="v6-meta">Ссылка на результат, если есть</span><input type="url" name="link" maxlength="500" placeholder="https://"></label>
         <label><span class="v6-meta">Почта или Telegram, чтобы автор мог ответить</span><input type="text" name="contact" maxlength="200" required autocomplete="email" placeholder="name@mail.ru или @name"></label>
+        <label class="v6-showf-ok"><input type="checkbox" name="publish"><span>Можно рассказать о результате в канале @artefakty_ai, без вашего контакта</span></label>
         <label class="v6-showf-hp" aria-hidden="true">Не заполняйте<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
         <span class="v6-btns"><button class="v6b" type="submit">Отправить</button><a class="v6-quiet" href="https://t.me/madzhitov" target="_blank" rel="noopener">или написать в Telegram</a></span>
         <p class="v6-meta v6-showf-msg" role="status">Контакт нужен только для ответа.</p></form>`;
@@ -1290,7 +1291,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
   }
   function showSend(id, f) {
     const u = unitById(id), msg = f.querySelector('.v6-showf-msg'), b = f.querySelector('button[type=submit]');
-    const body = { unit: id, unitTitle: u ? u.title : '', text: f.text.value, link: f.link.value, contact: f.contact.value, publish: false, hp: f.hp.value };
+    const body = { unit: id, unitTitle: u ? u.title : '', text: f.text.value, link: f.link.value, contact: f.contact.value, publish: f.publish.checked, hp: f.hp.value };
     b.disabled = true; msg.textContent = 'Отправляю…';
     fetch(SHOW_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
@@ -1331,9 +1332,9 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         const next = nextUnit(u);
         return `<div class="v6-ucard"><span class="v6-pcard-label">Готово · записано в тетрадь</span><h2 class="v6-ucard-t">Следующее по этой теме</h2><p><b>${e(next.title)}</b> · ≈ ${next.minutes} мин</p>
           ${u.repeat ? '<p class="v6-meta">Повторите это задание через неделю на новых данных.</p>' : ''}
-          <span class="v6-btns"><button class="v6b v6-btn-lg" onclick="V6.openUnit('${e(next.id)}','unit-yes')">Начать следующее задание</button><button class="v6b is-soft v6-btn-lg" onclick="V6.postcard('${e(id)}')">Открытка «Сделано с ИИ»</button><a class="v6b is-soft v6-btn-lg" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" onclick="umTrack('tg-click', { from: 'unit-yes', unit: '${e(id)}' })">Новые задания и разборы в канале ↗</a><a class="v6b is-soft v6-btn-lg" href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('artifact-submit-click', { from: 'unit', unit: '${e(id)}' })">Показать автору в Telegram ↗</a></span><div id="v6-pc"></div>
+          <span class="v6-btns"><button class="v6b v6-btn-lg" onclick="V6.openUnit('${e(next.id)}','unit-yes')">Начать следующее задание</button><button class="v6b is-soft v6-btn-lg" onclick="V6.postcard('${e(id)}')">Открытка «Сделано с ИИ»</button><a class="v6b is-soft v6-btn-lg" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" onclick="umTrack('tg-click', { from: 'unit-yes', unit: '${e(id)}' })">Новые задания и разборы в канале ↗</a><button class="v6b is-soft v6-btn-lg" onclick="V6.showForm('${e(id)}', this)">Поделиться результатом</button></span><div id="v6-pc"></div><div id="v6-show"></div>
           <label class="v6-lnote"><span class="v6-lnote-h"><b>Что вышло</b><span class="v6-meta">в тетрадь</span></span><textarea placeholder="Что получилось, что поправили, что пригодится в следующий раз" oninput="V6.unitNote('${e(id)}', this)">${e(st.note || '')}</textarea></label>
-          <div id="v6-show"></div><p class="v6-meta">Скопируйте результат и напишите автору в Telegram. Публиковать его не будем без отдельного согласования.</p>
+          <p class="v6-meta">Результат увидит только автор. В канале расскажем, только если вы отметите это в форме.</p>
           <button class="v6-link" onclick="V6.open('notebook')">Открыть тетрадь</button>${resultDoor(u)}${tgOfferBox()}</div>`;
       }
       if (st.result === 'almost') return `<div class="v6-ucard"><span class="v6-pcard-label">Почти</span><h2 class="v6-ucard-t">Частые причины</h2><ul class="v6-ualmost">${(u.almost || []).map((a) => `<li>${e(a)}</li>`).join('')}</ul>

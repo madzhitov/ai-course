@@ -1525,3 +1525,8 @@ details[open] > summary .v6-more-cue::after { font-size:15px; }
 /* Путь продавца (01.12): старт, «Кто собрал», мостик в «Птичку напела» */
 .v6-sp-who p { max-width:760px; margin:12px 0 20px; }
 .v6-sp-who .v6-btns { flex-wrap:wrap; }
+
+/* «Поделиться результатом» (01.12): согласие показать другим */
+body.v6 .v6-showf .v6-showf-ok { flex-direction:row; align-items:flex-start; gap:10px; }
+.v6-showf-ok input { margin-top:4px; }
+.v6-showf .v6-btns { align-items:center; }
