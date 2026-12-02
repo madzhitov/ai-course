@@ -1460,10 +1460,19 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     return `<div class="v6-rub" data-key="${e(key)}"><label class="v6-sr" for="rub-${e(key)}">Ваша работа</label>
       <textarea id="rub-${e(key)}" class="v6-rub-in" placeholder="Вставьте свой документ, таблицу или ссылку и пару слов о том, что сделали">${e(prev.text || '')}</textarea>
       <span class="v6-btns"><button class="v6b is-accent v6-btn-lg" onclick="V6.rubricRun('${e(key)}', this)">Показать Алёше</button><button class="v6b is-soft v6-btn-lg" onclick="V6.rubricSave('${e(key)}')">Только в тетрадь</button></span>
-      <div class="v6-rub-out" aria-live="polite">${prev.verdict ? rubricOut(prev) : prev.text ? '<span class="v6-meta">Сохранено в тетрадь без проверки.</span>' : ''}</div></div>`;
+      <div class="v6-rub-out" aria-live="polite">${prev.verdict ? rubricOut(prev, key) : prev.text ? '<span class="v6-meta">Сохранено в тетрадь без проверки.</span>' : ''}</div></div>`;
   }
-  function rubricOut(c) {
-    return `<span class="v6t${c.verdict === 'зачтено' ? '' : ' is-grey'}">Алёша · ${e(c.verdict)}</span><div class="v6-rub-reply">${aleshaMarkdown(c.reply || '')}</div><span class="v6-meta">Записано в тетрадь${c.date ? ' · ' + new Date(c.date).toLocaleDateString('ru-RU') : ''}</span>`;
+  // Проверка по рубрике с баллами: alesha-vercel /api/check. За критерий 0, 1 или 2; итог и «зачтено» считает сервер.
+  const CHECK_API = (typeof ALESHA_API === 'string' ? ALESHA_API : 'https://alesha-vercel.vercel.app/api/alesha').replace(/\/alesha$/, '/check');
+  function rubricOut(c, key) {
+    const date = `<span class="v6-meta">Записано в тетрадь${c.date ? ' · ' + new Date(c.date).toLocaleDateString('ru-RU') : ''}</span>`;
+    if (!Array.isArray(c.crit)) return `<span class="v6t${c.verdict === 'зачтено' ? '' : ' is-grey'}">Алёша · ${e(c.verdict)}</span><div class="v6-rub-reply">${aleshaMarkdown(c.reply || '')}</div>${date}`;
+    const rub = (RUBRICS[key] || {}).rubric || [];
+    return `<span class="v6t${c.verdict === 'зачтено' ? '' : ' is-grey'}">Алёша · ${e(c.verdict)} · ${c.total} из ${c.max} ${plural(c.max, 'балла', 'баллов', 'баллов')}</span>
+      ${c.summary ? `<p class="v6-rub-reply">${e(c.summary)}</p>` : ''}
+      <ol class="v6-rcrit">${c.crit.map((x, i) => `<li><span class="v6-rdots" role="img" aria-label="${x.score} из 2"><i${x.score > 0 ? ' class="on"' : ''}></i><i${x.score > 1 ? ' class="on"' : ''}></i></span>
+        <div><b>${e((rub[i] || {}).criterion || 'Критерий ' + (i + 1))}</b>${(rub[i] || {}).must === false ? ' <span class="v6-meta">по желанию</span>' : ''}
+        ${x.quote ? `<q>${e(x.quote)}</q>` : ''}${x.tip ? `<span>${e(x.tip)}</span>` : ''}</div></li>`).join('')}</ol>${date}`;
   }
   function rubricStore(key, patch) { const all = jget(KEY.checks); all[key] = Object.assign({ title: (RUBRICS[key] || {}).title }, all[key] || {}, patch, { date: new Date().toISOString() }); jset(KEY.checks, all); return all[key]; }
   function rubricSave(key) {
@@ -1477,22 +1486,19 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     const text = box.querySelector('textarea').value.trim();
     if (!text) { box.querySelector('textarea').focus(); return; }
     rubricStore(key, { text });
-    btn.disabled = true; out.innerHTML = '<span class="v6-meta">Алёша проверяет по критериям…</span>';
-    const must = r.rubric.filter((c) => c.must).map((c) => '• ' + c.criterion).join('\n');
-    const opt = r.rubric.filter((c) => !c.must).map((c) => '• ' + c.criterion).join('\n');
-    const context = `Сверка работы ученика по рубрике.\nЗадание: ${r.task}\nОбязательные критерии:\n${must}${opt ? `\nПо желанию:\n${opt}` : ''}`;
-    const question = `Сверь мою работу по рубрике. Ответь строго в формате:\nВЕРДИКТ: зачтено или почти\n+ критерий — коротко, почему выполнен\n- критерий — что добавить\nСОВЕТ: одно предложение.\n«Зачтено» — только если выполнены все обязательные критерии.\n\nМоя работа:\n${text.slice(0, 4000)}`;
+    btn.disabled = true; out.innerHTML = '<span class="v6-meta">Алёша проверяет по критериям, это до полуминуты…</span>';
     try {
-      const res = await fetch(ALESHA_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lessonTitle: r.title, lessonText: context, history: [], question }) });
+      const res = await fetch(CHECK_API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: r.title, task: r.task, rubric: r.rubric.map((c) => ({ criterion: c.criterion, must: c.must !== false })), work: text.slice(0, 6000) }) });
       if (!res.ok) throw new Error(res.status === 429 ? 'limit' : 'http');
-      const reader = res.body.getReader(), dec = new TextDecoder(); let acc = '';
-      for (;;) { const { done: fin, value } = await reader.read(); if (fin) break; acc += dec.decode(value, { stream: true }); out.innerHTML = `<div class="v6-rub-reply">${aleshaMarkdown(acc)}</div>`; }
-      const m = acc.match(/ВЕРДИКТ:\s*(зачтено|почти)/i);
-      const c = rubricStore(key, { verdict: m ? m[1].toLowerCase() : 'почти', reply: acc.replace(/\**\s*ВЕРДИКТ:[^\n]*\n?/i, '').replace(/^\s*\*\*\s*$/gm, '').trim() });
-      out.innerHTML = rubricOut(c);
-      track('rubric-check', { key, verdict: c.verdict });
+      const d = await res.json();
+      if (!d.ok || !Array.isArray(d.criteria)) throw new Error('http');
+      const c = rubricStore(key, { verdict: d.passed ? 'зачтено' : 'почти', total: d.total, max: d.max, summary: d.summary || '',
+        crit: d.criteria.map((x) => ({ score: x.score, quote: x.quote || '', tip: x.tip || '' })), reply: '' });
+      out.innerHTML = rubricOut(c, key);
+      track('rubric-check', { key, verdict: c.verdict, score: c.total + '/' + c.max });
     } catch (err) {
-      out.innerHTML = `<span class="v6-meta">${err.message === 'limit' ? 'Алёша на сегодня устал: лимит вопросов в час. Работа сохранена в тетрадь, покажите позже.' : 'Алёша сейчас недоступен. Работа сохранена в тетрадь, покажите позже.'}</span>`;
+      out.innerHTML = `<span class="v6-meta">${err.message === 'limit' ? 'Алёша на сегодня устал: лимит проверок в час. Работа сохранена в тетрадь, покажите позже.' : 'Алёша сейчас не смог проверить. Работа сохранена в тетрадь, покажите позже.'}</span>`;
     } finally { btn.disabled = false; }
   }
   // Веха пути продавца: #veha-seller-<n>

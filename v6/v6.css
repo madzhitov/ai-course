@@ -759,6 +759,19 @@ body.v6 .lesson-content .v6-page .v6-nbitem p { margin:0; font-size:17px; line-h
 .v6-rub-in:focus { outline:2px solid var(--accent); }
 .v6-rub-out { display:flex; flex-direction:column; gap:10px; }
 .v6-rub-reply { font-size:16px; line-height:1.55; }
+/* разбор по критериям с баллами 0–2 (проверка Алёши /api/check) */
+.v6-rcrit { list-style:none !important; margin:0 !important; padding:0 !important; display:flex; flex-direction:column; }
+.v6-rcrit li { margin:0 !important; }
+.v6-rub-out > .v6t { align-self:flex-start; }
+.v6-rcrit li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; padding:12px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.5; }
+.v6-rcrit li > div { display:flex; flex-direction:column; gap:4px; }
+.v6-rcrit q { color:var(--text-2); border-left:3px solid var(--line); padding-left:10px; quotes:"«" "»"; }
+.v6-rdots { display:flex; gap:4px; padding-top:5px; }
+.v6-rdots i { width:12px; height:12px; border-radius:50%; background:var(--line); }
+.v6-rdots i.on { background:var(--accent); }
+.v6-gate .v6-rcrit li { border-color:#3A3A42; color:#fff; }
+.v6-gate .v6-rcrit q { color:#DCDDE2; border-color:#3A3A42; }
+.v6-gate .v6-rdots i { background:#3A3A42; } .v6-gate .v6-rdots i.on { background:#fff; }
 .v6-gate .v6-rub-out .v6-meta, .v6-gate .v6-rub-reply { color:#DCDDE2; }
 body.v6 .lesson-content .v6-page a.v6-mile-b { color:#16161A; }
 .v6-nbreply { display:flex; gap:12px; align-items:flex-start; background:var(--ground); border-radius:10px; padding:14px 16px; font-size:15px; line-height:1.5; color:var(--text-2); }
