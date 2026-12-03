@@ -7,7 +7,7 @@
 .v6x-h3 { font-family:var(--font-display); font-weight:800; font-size:20px; margin:12px 0 0; }
 .v6x-prog { display:flex; gap:6px; }
 .v6x-prog span { flex:1; height:4px; border-radius:2px; background:var(--line); }
-.v6x-prog span.is-done { background:var(--accent); }
+.v6x-prog span.is-done { background:var(--accent-fill); }
 .v6x-prog span.is-now { background:var(--accent-tint); box-shadow:inset 0 0 0 1px var(--accent); }
 .v6x-opts { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:6px; }
 .v6x-opt { min-height:56px; padding:12px 18px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--surface); color:var(--ink); font:inherit; font-size:17px; text-align:left; cursor:pointer; }
