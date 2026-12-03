@@ -373,7 +373,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       const box = (id) => document.getElementById(id);
       if (!box('v6-home-rest')) return;
       box('v6-strip').innerHTML = strip;
-      box('v6-home-rest').innerHTML = '<div id="kd-rest"></div>' + `<div class="v6x-homedoor">${xDoor('setup', 'Не знаете, с какого сервиса начать?', 'Мой ИИ-сетап за 5 минут: четыре вопроса, два сервиса и три первых задания', 'home')}</div>` + learnBlock()
+      box('v6-home-rest').innerHTML = '<div id="kd-rest"></div>' + `<div class="v6x-homedoor">${xDoor('route', 'Не знаете, с чего начать?', 'Маршрут на месяц за 5 вопросов: план на четыре недели из заданий и уроков', 'home')}${xDoor('setup', 'Не знаете, с какого сервиса начать?', 'Мой ИИ-сетап за 5 минут: четыре вопроса, два сервиса и три первых задания', 'home')}</div>` + learnBlock()
         + '<div class="kd-aboutzone"><h2 class="v6-h2">Об Артефактах</h2>' + '<div id="v6-reads-home"></div><div id="kd-about"></div>' + authorBlock() + '</div>';
       if (window.Koloda) Koloda.mount(D, box('kd-rest'), box('kd-about'));
       readsHome(); newsTop();
@@ -570,6 +570,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       const card = (o) => `<a class="v6-pathc" href="#${o.hash}" onclick="${o.on}; return false;">${art(o.art)}<span class="v6-pathc-in"><span class="v6-pcard-label">${o.label}${o.mine ? ' · <b>ваш</b>' : ''}</span><span class="v6-pathc-t">${e(o.title)}</span><span class="v6-pathc-p">${e(o.text)}</span>
         <span class="v6-tags">${o.chips.map((c, i) => `<span class="v6t${i || !o.accentFirst ? ' is-grey' : ''}">${e(c)}</span>`).join('')}</span><span class="v6-pathc-go">Открыть путь ${CHEV}</span></span></a>`;
       document.getElementById('v6-paths').innerHTML = `<section class="v6-phero"><div class="v6-phero-text"><span class="v6-eyebrow">Обучение · пути</span><h1 class="v6-d">Всё, что идёт по порядку</h1><p class="v6-phero-lead">Путь — порядок шагов к результату. Главный ведёт к своим ИИ-приложениям, пути ролей — к результату в работе. Выберите тот, что про вас; пройденное засчитывается везде.</p></div>${art('paths-hero', 'v6-phero-art')}</section>
+        <section class="v6-psec" style="padding-bottom:0">${xDoor('route', 'Не знаете, какой путь ваш?', 'Маршрут на месяц за 5 вопросов: план на четыре недели из заданий и уроков', 'paths')}</section>
         <section class="v6-psec"><div class="v6-pathgrid">
           ${card({ hash: 'path-main', on: "V6.openMainPath('paths')", art: 'main-path', label: 'Для всех', title: m.title, text: `Основы из ${m.commonStart.lessons.length} уроков и уровни: от первых промптов к своим приложениям.`, chips: [started ? (typeof r.id === 'number' ? 'вы на уроке ' + r.id : 'начат') : 'с нуля', `${m.levels.length} ${plural(m.levels.length, 'уровень', 'уровня', 'уровней')}`, pn(m.levels.filter((l) => l.milestone).length, 'Веха', 'Вехи', 'Вех')], accentFirst: started, mine: mine === 'creator' })}
           ${card({ hash: 'path-seller', on: "V6.openSellerPath('paths')", art: 'seller-path', label: 'Продажи онлайн', title: sp.title, text: `Три этапа по деньгам: ${sp.stages.map((x) => x.promise).join(', ')}.`, chips: [pn(sp.stages.length, 'этап', 'этапа', 'этапов'), pn(sp.stages.filter((x) => x.milestone).length, 'Веха', 'Вехи', 'Вех'), pn(D.resources.length, 'полезная вещь', 'полезные вещи', 'полезных вещей')], mine: mine === 'seller' })}
@@ -1607,10 +1608,15 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         ${leaksBlock()}
         <section class="v6-psec"><h2 class="v6-psec-h">Что делаем</h2>
           <div class="v6-grid2" style="margin-top:28px">
-            <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Обучение команды</h3><p>Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ на своих данных. Замер часов до и после.</p><a class="v6b is-soft is-sm" href="#co-pilot" onclick="document.getElementById('co-pilot').scrollIntoView({ behavior: 'smooth' }); return false;">Как устроено</a></div>
+            <div class="v6-task"><span class="v6-meta">От 19 000 ₽ за участника</span><h3>Обучение команды</h3><p>Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ на своих данных. Замер часов до и после.</p><a class="v6b is-soft is-sm" href="#co-pilot" onclick="document.getElementById('co-pilot').scrollIntoView({ behavior: 'smooth' }); return false;">Как устроено</a></div>
             <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Дашборды и отчёты</h3><p>Дашборд или регулярный отчёт под ваши процессы и данные, под ключ. Пример — сервис «Птичка напела».</p><a class="v6b is-soft is-sm" href="https://birdtold.ru/demo" target="_blank" rel="noopener" onclick="umTrack('bird-door', { from: 'companies-services' })">Посмотреть пример ↗</a></div>
             <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Финмодель и юнит-экономика</h3><p>Финмодель, P&amp;L и юнит-экономика товаров и каналов на ваших данных: видно, что приносит деньги, а что их съедает.</p><a class="v6b is-soft is-sm" href="#unit-u-seller-pnl" onclick="V6.openUnit('u-seller-pnl','companies'); return false;">Сначала сами: P&amp;L магазина</a></div>
             <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Разбор бренда</h3><p>Стадия бренда, слабые места и план на 90 дней. От снимка видимости до сопровождения.</p><a class="v6b is-soft is-sm" href="#co-system" onclick="const d=document.querySelector('#co-system details'); if (d) d.open = true; document.getElementById('co-system').scrollIntoView({ behavior: 'smooth' }); return false;">Пакеты разбора</a></div>
+          </div></section>
+        <section class="v6-psec" id="co-personal"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Лично с наставником</h2><p class="v6-meta">Один на один с Русланом Маджитовым, на ваших задачах. Четыре места в месяц.</p></div></div>
+          <div class="v6-grid2" style="margin-top:28px">
+            <div class="v6-task"><span class="v6-meta">От 19 000 ₽ · 2 недели</span><h3>Старт с ИИ</h3><p>Три встречи по часу и чат между ними. Разбираем вашу работу и переводим на ИИ три процесса, которые отнимают больше всего времени. В конце они работают без нас.</p><a class="v6b is-soft is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-personal-start' })">Записаться ↗</a></div>
+            <div class="v6-task"><span class="v6-meta">От 39 000 ₽ · 4 недели</span><h3>Свой помощник</h3><p>Собираем личного ИИ-агента в Telegram на моделях, доступных в России, на вашем компьютере или своём сервере. Агент разбирает почту, ведёт заметки и напоминает, а вы умеете его настроить.</p><a class="v6b is-soft is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-personal-agent' })">Записаться ↗</a></div>
           </div></section>
         <section class="v6-psec" id="co-cases"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Из практики</h2><p class="v6-meta">Без названий компаний.</p></div></div>
           <div class="v6-grid2" style="margin-top:28px">
@@ -1629,7 +1635,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
             <div><span class="v6-meta">Данные</span><p>Сайт не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</p></div>
             <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
           </div>
-          <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
+          <p class="v6-meta" style="margin-top:16px">Стоимость: от 19 000 ₽ за участника, группа 3–6 человек. Воркшоп на 3 часа для команды до 12 человек: от 49 000 ₽.</p></section>
         <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
@@ -1911,9 +1917,9 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       bsCheck();
     }).catch(() => fail('v6-bs'));
   }
-  // ---------- фичи-модули: v6/setup-quiz.js (#setup), v6/fake-hunt.js (#fake) ----------
+  // ---------- фичи-модули: v6/setup-quiz.js (#setup), v6/fake-hunt.js (#fake), v6/route-quiz.js (#route) ----------
   // Модуль грузится по требованию и регистрирует себя через V6.ext(name, { render(box, ctx) }).
-  const EXT = {}, EXT_FILE = { setup: 'setup-quiz', fake: 'fake-hunt' };
+  const EXT = {}, EXT_FILE = { setup: 'setup-quiz', fake: 'fake-hunt', route: 'route-quiz' };
   const ext = (name, mod) => { EXT[name] = mod; };
   const extJs = (name) => EXT[name] ? Promise.resolve() : new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = `v6/${EXT_FILE[name]}.js${VQ ? '?v=' + VQ : ''}`; s.onload = ok; s.onerror = no; document.head.appendChild(s);
@@ -1925,7 +1931,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       shell('<div class="v6c" id="v6-x"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
       Promise.all([load(), extJs(name)]).then(() => EXT[name].render(document.getElementById('v6-x'), { D, arg: arg || '', from: from || 'link', dataUrl, track, esc: e, plural }))
         .catch(() => fail('v6-x'));
-    }, 'knowledge');
+    }, name === 'route' ? 'paths' : 'knowledge');
   }
   const xDoor = (name, title, text, from) => `<a class="v6-learn-s is-ready" href="#${name}" onclick="V6.openX('${name}','','${from}'); return false;"><span><b>${title}</b><span class="v6-meta">${text}</span></span><span class="v6-meta">открыть →</span></a>`;
   const PAGES = { roles: rolesPage, tasks: tasksPage, paths: pathsPage, knowledge: knowledgePage, notebook: notebookPage, companies: companiesPage, 'companies-sample': companiesSamplePage, 'co-audit': coAuditPage, 'brand-stages': brandStagesPage };
@@ -1954,7 +1960,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     m = hash.match(/^unit-([a-z0-9-]+)$/); if (m) { openUnit(m[1], 'link'); return true; }
     m = hash.match(/^veha-seller-(\d)$/); if (m) { openVeha(m[1], 'link'); return true; }
     m = hash.match(/^res-([a-z0-9-]+)$/); if (m) { openRes(m[1], 'link'); return true; }
-    m = hash.match(/^(setup|fake)(?:-([a-z0-9]+))?$/); if (m) { openX(m[1], m[2], 'link'); return true; }
+    m = hash.match(/^(setup|fake|route)(?:-([a-z0-9]+))?$/); if (m) { openX(m[1], m[2], 'link'); return true; }
     return false;
   }
 

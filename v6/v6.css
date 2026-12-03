@@ -332,6 +332,7 @@ body.v6 .lesson-content .v6-phero h1.v6-d { font-size:clamp(44px, 5.4vw, 80px) !
 body.v6 .lesson-content .v6-page .v6-phero-lead { margin:0; font-size:21px; line-height:1.5; color:var(--text-2); max-width:560px; }
 .v6-art.v6-phero-art { height:360px; background:var(--surface); border-radius:18px; margin:0; }
 .v6-psec { padding-bottom:96px; display:flex; flex-direction:column; gap:24px; }
+.v6-psec[id] { scroll-margin-top:96px; } /* якоря «Для бизнеса» (#co-personal, #co-pilot) не уходят под закреплённую шапку */
 .v6-pmain { background:var(--surface); border-radius:18px; padding:40px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap:32px; align-items:center; }
 .v6-pmain-text { display:flex; flex-direction:column; gap:18px; }
 body.v6 .lesson-content .v6-page h2.v6-pmain-h { font-size:clamp(32px, 3.6vw, 48px) !important; font-weight:800 !important; letter-spacing:-0.03em !important; line-height:1.02 !important; }

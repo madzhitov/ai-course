@@ -1,7 +1,7 @@
-/* Фичи-модули v6: «Мой ИИ-сетап» (setup-quiz.js) и «Найди выдумку» (fake-hunt.js). Подключается из v6.js по требованию. */
+/* Фичи-модули v6: «Мой ИИ-сетап» (setup-quiz.js), «Найди выдумку» (fake-hunt.js) и «Маршрут на месяц» (route-quiz.js). Подключается из v6.js по требованию. */
 .v6x-head { padding-top:40px; max-width:820px; }
 .v6x-head .v6-lead { margin-top:16px; }
-#v6x-setup, #v6x-fake { margin:32px 0 72px; max-width:820px; }
+#v6x-setup, #v6x-fake, #v6x-route { margin:32px 0 72px; max-width:820px; }
 .v6x-card { background:var(--surface); border-radius:var(--r-md); padding:32px 36px; display:flex; flex-direction:column; gap:14px; }
 .v6x-q { font-family:var(--font-display); font-weight:800; font-size:clamp(24px,3vw,32px); line-height:1.15; letter-spacing:-.01em; margin:0; }
 .v6x-h3 { font-family:var(--font-display); font-weight:800; font-size:20px; margin:12px 0 0; }
@@ -39,6 +39,25 @@
 .v6x-why { border-left:3px solid var(--accent); padding:4px 0 4px 16px; font-size:17px; line-height:1.55; }
 .v6x-why p { margin:8px 0 0; }
 .v6x-homedoor { margin:24px 0 0; }
+.v6x-homedoor .v6-learn-s + .v6-learn-s { margin-top:12px; }
+/* Маршрут на месяц: итог, недели-станции, финал */
+.v6x-sum { display:flex; flex-wrap:wrap; gap:8px 32px; }
+.v6x-sum div { display:flex; flex-direction:column; }
+.v6x-sum b { font-family:var(--font-display); font-weight:800; font-size:28px; line-height:1.15; white-space:nowrap; }
+.v6x-weeks { list-style:none; margin:8px 0 0 !important; padding:0 !important; display:flex; flex-direction:column; }
+.v6x-wk { position:relative; padding:0 0 20px 48px; }
+.v6x-wk::before { content:""; position:absolute; left:16px; top:34px; bottom:0; width:2px; background:var(--accent-tint); }
+.v6x-wk:last-child { padding-bottom:0; }
+.v6x-wk:last-child::before { display:none; }
+.v6x-wk-n { position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:var(--accent); color:#fff; font-family:var(--font-display); font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; }
+.v6x-wk-t { font-family:var(--font-display); font-weight:800; font-size:18px; line-height:34px; margin:0; }
+.v6x-wk-s { list-style:none; margin:6px 0 0 !important; padding:0 !important; display:flex; flex-direction:column; gap:8px; }
+.v6x-step { width:100%; min-height:44px; display:flex; flex-direction:column; gap:4px; text-align:left; padding:14px 16px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--surface); color:inherit; font:inherit; cursor:pointer; }
+.v6x-step:hover, .v6x-step:focus-visible { border-color:var(--accent); outline:none; }
+.v6x-step b { font-size:17px; line-height:1.35; }
+.v6x-fin { display:flex; gap:16px 24px; align-items:center; justify-content:space-between; flex-wrap:wrap; background:var(--accent-tint); border-radius:var(--r-sm); padding:20px 22px; }
+.v6x-fin > div { flex:1 1 320px; }
+.v6x-fin p { margin:6px 0 0; font-size:17px; line-height:1.5; }
 @media (max-width:720px) {
   .v6x-head { padding-top:24px; }
   .v6x-card { padding:22px 18px; }
@@ -46,4 +65,6 @@
   .v6x-opts { grid-template-columns:1fr; }
   .v6x-res .v6-btns .v6b { width:100%; white-space:normal; }
   .v6x-lines { font-size:17px; }
+  .v6x-wk { padding-left:42px; }
+  .v6x-fin .v6b { width:100%; }
 }
