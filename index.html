@@ -34419,11 +34419,8 @@ function aleshaToggle() {
   const w = document.getElementById('alesha-widget');
   if (!w) return;
   // На не-уроке (главная/статика) виджет скрыт (нет .is-lesson) —
-  // призываем Алёшу на ближайшем уроке, чтобы кнопка работала отовсюду.
-  if (!w.classList.contains('is-lesson')) {
-    const r = (typeof resumeLesson === 'function') ? resumeLesson() : null;
-    if (r && typeof initAlesha === 'function') initAlesha(r);
-  }
+  // открываем Алёшу помощником по сайту: подскажет, с чего начать, без привязки к уроку.
+  if (!w.classList.contains('is-lesson')) initAlesha({ id: 'site', title: 'Артефакты' });
   w.classList.toggle('is-open');
   if (w.classList.contains('is-open')) umTrack('aly-ask', { from: currentLessonId || 'home' });
 }
@@ -34440,6 +34437,7 @@ function initAlesha(lesson) {
   w.classList.remove('is-collapsed-desktop', 'is-open');
   w.dataset.lessonId = String(lesson.id);
   w.dataset.lessonTitle = lesson.title || '';
+  w.dataset.mode = lesson.id === 'site' ? 'site' : 'lesson';
 
   // Reset chat
   chat.innerHTML = '';
@@ -34456,8 +34454,13 @@ function initAlesha(lesson) {
   }
 
   // Greeting + 3 suggestions
-  aleshaAddMsg('bot', lesson.id === 'v6' ? `Привет! Я Алёша. Помогу с темой «${lesson.title}». Спрашивайте.` : `Привет! Я Алёша. Помогу разобраться с уроком «${lesson.title}». Спроси что угодно.`);
-  const suggestions = [
+  const isSite = lesson.id === 'site';
+  aleshaAddMsg('bot', isSite ? 'Привет! Я Алёша. Подскажу, с чего начать, найду задание под вашу работу или объясню термин простыми словами. Спрашивайте.' : lesson.id === 'v6' ? `Привет! Я Алёша. Помогу с темой «${lesson.title}». Спрашивайте.` : `Привет! Я Алёша. Помогу разобраться с уроком «${lesson.title}». Спрашивайте что угодно.`);
+  const suggestions = isSite ? [
+    'С чего начать?',
+    'Подбери задание под мою работу',
+    'Что такое ИИ-агент?'
+  ] : [
     'Объясни проще',
     'Ещё пример',
     'Где это на практике?'
@@ -34529,7 +34532,7 @@ async function aleshaSend() {
 
   const widget = document.getElementById('alesha-widget');
   const lessonTitle = widget?.dataset.lessonTitle || '';
-  const lessonText = aleshaGetLessonText();
+  const lessonText = widget?.dataset.mode === 'site' ? '' : aleshaGetLessonText();
 
   // Bot message with typing indicator
   const botBody = aleshaAddMsg('bot', '');
@@ -34543,7 +34546,8 @@ async function aleshaSend() {
         lessonTitle,
         lessonText,
         history: aleshaHistory,
-        question
+        question,
+        mode: widget?.dataset.mode || 'lesson'
       })
     });
 
@@ -34573,7 +34577,7 @@ async function aleshaSend() {
 
     trackEvent('alesha-question', `Asked Alesha (lesson ${widget?.dataset.lessonId})`);
   } catch (err) {
-    botBody.innerHTML = aleshaMarkdown('⚠️ Не получилось связаться с Алёшей. Проверь интернет.');
+    botBody.innerHTML = aleshaMarkdown('⚠️ Не получилось связаться с Алёшей. Проверьте интернет.');
   } finally {
     aleshaBusy = false;
     document.getElementById('alesha-send').disabled = false;
