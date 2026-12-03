@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="c3-peek" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="c3-peek-title c3-peek-desc" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title id="c3-peek-title">Любопытный мастер. Выглядывает из-за карточки</title>
+<desc id="c3-peek-desc">Голова и две руки над краем. Очки за четыре секунды сползают на 2,6 пикселя; Алёша поправляет их и отдыхает восемь секунд. При уменьшении движения поза неподвижна.</desc>
+<style>
+#c3-peek .glasses { animation: c3-slide 13s linear infinite; }
+#c3-peek .resting-hand { animation: c3-rest 13s linear infinite; }
+#c3-peek .adjust-arm { transform-origin: 85px 101px; opacity: 0; animation: c3-reach 13s linear infinite; }
+@keyframes c3-slide {
+  0% { transform: translateY(0); }
+  30.769%, 35.385% { transform: translateY(2.6px); }
+  38.462%, 100% { transform: translateY(0); }
+}
+@keyframes c3-rest {
+  0%, 31% { opacity: 1; }
+  33%, 43% { opacity: 0; }
+  45%, 100% { opacity: 1; }
+}
+@keyframes c3-reach {
+  0%, 30.769% { transform: translate(7px, 35px) rotate(18deg); opacity: 0; }
+  33% { opacity: 1; }
+  35.385% { transform: translate(0, 2.6px) rotate(0deg); opacity: 1; }
+  38.462%, 40% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  44%, 100% { transform: translate(7px, 35px) rotate(18deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #c3-peek .glasses, #c3-peek .resting-hand, #c3-peek .adjust-arm { animation: none; }
+  #c3-peek .glasses { transform: none; }
+  #c3-peek .resting-hand { opacity: 1; }
+  #c3-peek .adjust-arm { opacity: 0; }
+}
+</style><path d="M34 109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 Z" fill="#FBF8F1"/><path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none"/><path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#FBF8F1"/><path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/><path d="M78 72 L81 71" fill="none" stroke="#F2B930" stroke-width="3.4"/><g class="glasses"><path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/></g><path d="M6 108 H114 V120 H6 Z" fill="#FFFFFF" stroke="none"/><g transform="rotate(-6 25 108)"><path d="M18 110 L17 105 Q16 100 20 99 Q23 94 27 98 Q33 96 34 102 L33 110 Q32 117 26 117 L23 117 Q18 117 18 110 Z" fill="#FBF8F1"/><path d="M22 102 L23 110 M28 102 V110" fill="none"/></g><g class="resting-hand"><g transform="translate(120 0) scale(-1 1)"><g transform="rotate(-6 25 108)"><path d="M18 110 L17 105 Q16 100 20 99 Q23 94 27 98 Q33 96 34 102 L33 110 Q32 117 26 117 L23 117 Q18 117 18 110 Z" fill="#FBF8F1"/><path d="M22 102 L23 110 M28 102 V110" fill="none"/></g></g></g><g class="adjust-arm"><g><path d="M81 102 L83 81 L76 73 Q71 69 73 66 Q75 63 78 66 L82 69 L81 58 Q81 53 84 53 Q88 52 88 57 L88 67 L94 77 Q101 88 89 105 Z" fill="#FBF8F1"/><path d="M82 69 L86 74 M88 67 L90 72 M82 97 L92 101" fill="none"/></g></g>
+</svg>

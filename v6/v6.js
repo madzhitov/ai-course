@@ -292,42 +292,80 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         <p><a href="https://t.me/artefakty_ai" target="_blank" rel="noopener">Канал Артефактов: @artefakty_ai</a></p></div></section>`;
   }
 
-  // ---------- главная v2, этап 3: обучение (пути, уроки), методы, «Что нового» и компании ----------
-  function learnBlock() {
-    const nLessons = [...LESSONS, ...TRACK_LESSONS].filter((l) => l.content).length;
-    const nTrails = (D.paths.trails || []).length;
-    const big = (img, label, title, text, on) => `<a class="v6-learn-c" href="#" onclick="${on}; return false;"><span class="v6-learn-img"><img src="${artSrc(img)}" alt="" loading="lazy"></span><span class="v6-learn-b"><span class="v6-meta">${label}</span><b>${title}</b><span>${text}</span><span class="v6-learn-go">Идти →</span></span></a>`;
-    const trails = (D.paths.trails || []).map((t) => `<a href="#section-${e(t.id)}" onclick="openSection('${e(t.id)}'); return false;">${e(t.title)}</a>`).join('');
-    return `<section class="v6-sec"><div class="v6-sec-head"><div><span class="v6-eyebrow">Обучение</span><h2 class="v6-h2" style="margin-top:16px !important">Когда захочется глубже</h2></div><p>Задачи дают результат сегодня. Уроки и пути дают навык: от первых промптов до своих приложений на ИИ. Каждый уровень замыкается Вехой, вещью, которую вы собрали сами.</p></div>
-      <div class="v6-learn-facts"><span><b>${nLessons}</b> ${pluralUrok(nLessons)} с практикой</span><span><b>${nTrails}</b> ${plural(nTrails, 'мини-курс', 'мини-курса', 'мини-курсов')} по интересам</span><span><b>Алёша</b> объяснит урок на вашем примере</span>
-        <span class="v6-btns"><button class="v6b is-accent" onclick="openLesson(1)">Начать с урока 1</button><button class="v6b is-soft" onclick="V6.ktab('lessons')">Все уроки</button></span></div>
-      <div class="v6-learn">
-        ${big('main-path', 'Для всех', e(D.paths.main.title), 'Начинается с общей базы ИИ: пять уроков. Дальше четыре уровня, от пользователя до инженера.', "V6.openMainPath('home')")}
-        ${big('seller-path', 'Продажи онлайн', 'От селлера к бренду', 'Паспорт товара, своя база, P&amp;L магазина. Три этапа, три Вехи.', "V6.openSellerPath('home')")}
-      </div>
-      ${trails ? `<p class="v6-roleline" style="margin-top:20px"><span>Мини-курсы рядом с путём:</span>${trails}</p>` : ''}</section>`;
+  // ---------- главная «Спокойная гавань» (03.12.2026, DESIGN.md раздел 0) ----------
+  // Блоки по одному: обещание и живое окно → «С чего мне начать» → решения → Путь → кто собирает.
+  // Первый экран есть и в index.html (#v6-prehero): меняете homeHero() — поменяйте и там (тест в qa/stage2-flow).
+  const BRUSH = '<svg class="v6g-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 40 9, 120 6, 200 7 C 250 8, 285 9, 298 6 C 290 13, 250 16, 200 16 C 130 16, 50 18, 6 20 C 1 20, 0 17, 3 15 Z"/></svg>';
+  function homeHero() {
+    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации · без VPN · по-русски</p><h1 class="v6g-d">Место, где <span class="v6g-mark">спокойно${BRUSH}</span> начать с ИИ</h1><p class="v6g-lead">Готовые решения на 20 минут: сделали и видите результат. А дальше Путь, где вас ведут шаг за шагом.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
   }
-  // Что нового (29.11): блок из трёх последних записей между полосой и «Что нужно сделать?» — виден всем, и новичкам с развёрнутым онбордингом.
-  // Записи старше 30 дней не показываем: старая новость говорит, что сайт стоит. На телефоне только дата обновления и ссылка — видно темп, первый экран не съедается.
-  function newsTop() {
-    const box = document.getElementById('kd-newstop'); if (!box) return;
-    const fresh = (CHANGELOG || []).filter((c) => (Date.now() - new Date(c.date).getTime()) / 864e5 <= 30).slice(0, 3);
-    if (!fresh.length) { box.hidden = true; return; }
-    const it = (c) => `<a class="kd-nt-i" href="${e(c.link || '#changelog')}" data-link="${e(c.link || '')}"><small>${e(fmtDateRu(c.date))}</small><span>${e(stripEmoji(c.title))}</span></a>`;
-    box.innerHTML = `<a class="kd-nt-pulse" href="#changelog"><span>Обновлено ${e(fmtDateRu(fresh[0].date))}</span><b>Что нового →</b></a><div class="kd-nt-head"><span class="kd-nt-k">Что нового</span><a class="kd-nt-all" href="#changelog">Все изменения →</a></div><div class="kd-nt-list">${fresh.map(it).join('')}</div>`;
-    box.querySelectorAll('a').forEach((a) => { a.onclick = (ev) => {
-      const link = a.dataset.link;
-      umTrack('news-top', { link: link || 'changelog' });
-      if (!link) { ev.preventDefault(); openStaticPage('changelog'); }
-    }; });
-    box.hidden = false;
+  // живое окно: шаг задания с промптом, места [в скобках] становятся полями
+  function tryWin(box) {
+    const H = (D.koloda.home || {}).try; const u = H && unitById(H.unit); if (!u || !box) return;
+    const st = (u.steps || []).find((x) => x.prompt && /\[[^\]]+\]/.test(x.prompt)); if (!st) return;
+    const parts = st.prompt.split(/(\[[^\]]+\])/);
+    const label = (i) => { const before = parts[i - 1] || ''; const line = before.split('\n').pop().replace(/[:\s]+$/, '').trim(); return line || before.trim().split('\n').filter(Boolean).pop().replace(/[:\s]+$/, '') || parts[i].slice(1, -1); };
+    const holes = parts.map((p, i) => (/^\[[^\]]+\]$/.test(p) ? i : -1)).filter((i) => i >= 0);
+    const val = (n) => (H.values || [])[n] || '';
+    box.innerHTML = `<div class="v6g-wtop"><h3 class="v6g-wh">${e(u.title)}</h3><span class="v6t">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}</span></div><p class="v6g-wmeta">${e(u.result)}</p>
+      ${holes.map((i, n) => { const long = /черновик/i.test(parts[i]); const id = 'v6g-f' + n; return `<label class="v6g-l" for="${id}">${e(label(i))}</label>${long ? `<textarea id="${id}" rows="2" data-hole="${i}">${e(val(n))}</textarea>` : `<input id="${id}" data-hole="${i}" value="${e(val(n))}">`}`; }).join('')}
+      <div class="v6g-prompt" id="v6g-prompt" aria-live="polite"></div>
+      <div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" id="v6g-copy">Скопировать запрос</button><span class="v6-meta" id="v6g-done">Подойдут: ${e((u.tools || []).slice(0, 2).join(", "))}</span><a class="v6-link" href="#unit-${e(u.id)}" onclick="V6.openUnit('${e(u.id)}','home-try'); return false;">Все шаги</a></div>`;
+    const draw = () => { const out = parts.map((p, i) => { if (!holes.includes(i)) return e(p); const f = box.querySelector(`[data-hole="${i}"]`); return `<mark>${e(f && f.value.trim() ? f.value : p)}</mark>`; }).join(''); box.querySelector('#v6g-prompt').innerHTML = out; };
+    box.querySelectorAll('[data-hole]').forEach((f) => f.addEventListener('input', draw)); draw();
+    let tracked = false;
+    box.querySelector('#v6g-copy').onclick = () => {
+      const t = box.querySelector('#v6g-prompt').textContent; const msg = box.querySelector('#v6g-done');
+      const ok = () => { msg.textContent = 'Скопировано. Вставьте в чат и отправьте'; if (!tracked) { tracked = true; track('home-try-copy', { unit: u.id }); } };
+      try { navigator.clipboard.writeText(t).then(ok, () => { msg.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; }); } catch (_) { msg.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; }
+    };
+  }
+  // «С чего мне начать»: три вопроса → первое решение и шаг Пути
+  function startBlock() {
+    const K = D.koloda, S = (K.home || {}).start || {}; const A = {}; K.audiences.forEach((a) => { A[a.id] = a; });
+    const why = (S.why || []).filter((id) => A[id]); const exp = S.exp || [];
+    const st = { why: why[0], verb: '', exp: (exp[0] || [])[0] };
+    const pick = () => {
+      const a = A[st.why]; let u = unitById(a.first);
+      if (st.verb) { const alt = D.units.filter((x) => hasSteps(x) && !x.review && K.units[x.id] === st.verb && D.tasks[x.task] && a.groups.includes(D.tasks[x.task].group)).sort((x, y) => x.minutes - y.minutes)[0]; if (alt) u = alt; }
+      return u;
+    };
+    const opt = (k, v, t) => `<button type="button" class="v6-pill" data-g-q="${k}" data-v="${e(v)}" aria-pressed="${st[k] === v}">${e(t)}</button>`;
+    const html = () => {
+      const u = pick(); const ex = exp.find((x) => x[0] === st.exp) || exp[0] || []; const l = lessonOf(ex[2] || '1');
+      return `<div class="v6g-qs"><div class="v6g-q"><p>Для чего вам ИИ в первую очередь?</p><div class="v6g-opts">${why.map((id) => opt('why', id, A[id].tab)).join('')}</div></div>
+        <div class="v6g-q"><p>Что хочется сделать на этой неделе?</p><div class="v6g-opts">${opt('verb', '', 'Пока не знаю')}${K.verbs.map((v) => opt('verb', v.id, v.title)).join('')}</div></div>
+        <div class="v6g-q"><p>Пробовали уже чат-ИИ?</p><div class="v6g-opts">${exp.map((x) => opt('exp', x[0], x[1])).join('')}</div></div></div>
+        <div class="v6g-res" aria-live="polite"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><h3 class="v6g-rh">${e(u.title)}</h3><p class="v6g-wmeta">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')} · ${e(u.result)}</p>
+        <ol><li>Сегодня: сделать это решение, первое «я смог».</li>${l ? `<li>Потом: урок ${e(String(l.id))}, «${e(l.title)}».</li>` : ''}<li>Тетрадь запомнит, где вы остановились.</li></ol>
+        <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-start')">Начать <i aria-hidden="true">→</i></button>${l ? `<button type="button" class="v6b is-soft is-sm" onclick="openLesson(${lessonArg(l.id)})">Сначала урок</button>` : ''}</div></div>`;
+    };
+    const wrap = document.createElement('section'); wrap.className = 'v6-sec v6g-sec'; wrap.id = 'start';
+    wrap.innerHTML = `<h2 class="v6g-h2">С чего мне начать</h2><p class="v6g-sub">Три вопроса, честно и без оценок. На выходе ваше первое решение и ваш шаг на Пути.</p><div class="v6g-quiz"></div>`;
+    const q = wrap.querySelector('.v6g-quiz'); q.innerHTML = html();
+    q.addEventListener('click', (ev) => { const b = ev.target.closest('[data-g-q]'); if (!b) return; st[b.dataset.gQ] = b.dataset.v; q.innerHTML = html(); track('home-start-q', { q: b.dataset.gQ, v: b.dataset.v }); });
+    return wrap;
+  }
+  // решения пастелью: первое задание каждой аудитории
+  function solutionsBlock() {
+    const K = D.koloda; const S = (K.home || {}).start || {}; const tints = ['--p1', '--p2', '--p3', '--p4'];
+    const n = D.units.filter((u) => hasSteps(u) && !u.review).length;
+    const cards = (S.why || []).map((id, i) => { const a = K.audiences.find((x) => x.id === id); const u = a && unitById(a.first); if (!u) return '';
+      return `<a class="v6g-card" style="background:var(${tints[i % 4]})" href="#unit-${e(u.id)}" onclick="V6.openUnit('${e(u.id)}','home-cards'); return false;"><span class="v6g-for">${e(a.tab)}</span><h3 class="v6g-ch">${e(u.title)}</h3><span class="v6g-cr">${e(u.result)}</span><span class="v6g-crow"><span class="v6t is-white">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}</span><i aria-hidden="true">→</i></span></a>`; }).join('');
+    return `<section class="v6-sec v6g-sec"><div class="v6-sec-head"><div><h2 class="v6g-h2">Решения под вашу задачу</h2><p class="v6g-sub">На каждой готовая вещь, время и сервис без VPN. Внутри шаги, запрос для ИИ и проверка результата.</p></div><a class="v6-link" href="#tasks" onclick="V6.open('tasks'); return false;">Все ${n} ${plural(n, 'решение', 'решения', 'решений')} →</a></div><div class="v6g-cards">${cards}</div></section>`;
+  }
+  // карта Пути: база и уровни, «вы здесь» — первый незаконченный отрезок
+  function pathBlock() {
+    const P = D.paths.main; const segs = [{ k: '★', t: P.commonStart.title, ids: P.commonStart.lessons, s: 'для всех' }].concat(P.levels.map((l) => ({ k: String(l.n), t: l.title, ids: l.lessons, s: '' })));
+    const now = Math.max(0, segs.findIndex((g) => !g.ids.every((id) => done(id))));
+    return `<section class="v6-sec v6g-sec"><div class="v6g-path"><img class="v6g-sit" src="v6/art/alesha/sit.svg" alt="" width="120" height="160"><h2 class="v6g-h2">Путь: вас ведут шаг за шагом</h2><p class="v6g-sub">От первых запросов до своих инструментов. Видно, где вы сейчас и что дальше.</p>
+      <ol class="v6g-trail">${segs.map((g, i) => `<li class="${i === now ? 'is-now' : ''}${i < now ? ' is-done' : ''}"><span class="v6g-dot">${i < now ? '✓' : g.k}</span><b>${e(g.t)}</b><span>${g.ids.length} ${plural(g.ids.length, 'урок', 'урока', 'уроков')}${g.s ? ', ' + g.s : ''}</span>${i === now ? '<span class="v6g-here">Вы здесь</span>' : ''}</li>`).join('')}</ol>
+      <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openMainPath('home')">Открыть Путь <i aria-hidden="true">→</i></button></div></div></section>`;
   }
   function home() {
     setPage(true, null);
-    // первый экран рисуется сразу, без ожидания данных: быстрее первая отрисовка и нет сдвига вёрстки
-    // Первый заход: первый экран уже нарисован из HTML (#v6-prehero в index.html, та же разметка, что ниже).
+    // Первый заход: первый экран уже нарисован из HTML (#v6-prehero в index.html, та же разметка, что homeHero()).
     // Не пересоздаём его: иначе браузер засчитает заголовок как новую, позднюю отрисовку (LCP на телефоне).
-    // Меняете разметку первого экрана здесь — поменяйте и в index.html.
     const pre = document.getElementById('v6-prehero');
     let el;
     if (pre && pre.parentNode && pre.parentNode.id === 'lesson-content') {
@@ -335,48 +373,28 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       [...el.children].forEach((n) => { if (n !== pre) n.remove(); });
       pre.removeAttribute('id');
       document.documentElement.classList.remove('not-home'); // неизвестный адрес (#что-то) тоже открывает главную
-    } else el = shell(`<div class="v6c" id="v6-home"><div id="v6-strip"></div><section class="kd-onb" id="kd-onb" aria-label="Как тут всё устроено"><div class="kd-onb-full"><h2 class="kd-onb-h">Как тут всё устроено</h2><p class="kd-onb-lead">Бесплатная платформа про ИИ в работе и учёбе. Три раздела: выберите, с чего начать, или вытяните задание ниже.</p><div class="kd-three"><a class="kd-tile" href="#tasks" onclick="V6.open('tasks'); return false;"><span class="kd-tile-k">Сделать</span><b>Решения</b><span class="kd-tile-p">Задания по шагам на ваших данных: письмо, расчёт, план, презентация. Результат за 15–60 минут.</span><span class="kd-tile-n"><span id="kd-n-units">задания по шагам</span></span><span class="kd-tile-go">Найти задание</span></a><a class="kd-tile" href="#paths" onclick="V6.open('paths'); return false;"><span class="kd-tile-k">Научиться</span><b>Обучение</b><span class="kd-tile-p">Путь от первых запросов до своих приложений и короткие мини-курсы по темам.</span><span class="kd-tile-n"><span id="kd-n-lessons">уроки</span><span id="kd-n-minis">мини-курсы</span></span><span class="kd-tile-go">Начать учиться</span></a><a class="kd-tile" href="#knowledge" onclick="V6.open('knowledge'); return false;"><span class="kd-tile-k">Разобраться</span><b>Справочник</b><span class="kd-tile-p">Методы, термины, инструменты и сервисы, которые работают без VPN.</span><span class="kd-tile-n"><span id="kd-n-fw">методы</span><span id="kd-n-terms">термины</span></span><span class="kd-tile-go">Открыть справочник</span></a></div><button type="button" class="kd-onb-close" data-kd-onb="1">Понятно, свернуть</button></div><div class="kd-onb-band"><span><b>Артефакты</b> — бесплатно, на русском, без регистрации:</span><a href="#tasks" onclick="V6.open('tasks'); return false;"><span id="kd-b-units">решения</span></a><a href="#paths" onclick="V6.open('paths'); return false;"><span id="kd-b-lessons">обучение</span></a><a href="#knowledge" onclick="V6.open('knowledge'); return false;"><span id="kd-b-fw">справочник</span></a><a href="/pochitat/">почитать</a><button type="button" data-kd-onb="0">Как тут всё устроено</button></div></section><section class="kd-newstop" id="kd-newstop" aria-label="Что нового" hidden></section><section class="kd-hero" id="kd-hero"><div><h1 class="kd-h1" id="kd-h1">Что нужно сделать?</h1><p class="kd-lead" id="kd-lead">Выберите действие и вытяните карту. На каждой готовая вещь, время и сервис без VPN. На обороте шаги, запрос для ИИ и проверка результата.</p><div class="kd-verbs" id="kd-verbs"></div></div><div class="kd-firstbox"><span class="kd-firsttag">Первая карта</span><div id="kd-first"></div><p class="kd-note" id="kd-note"></p></div></section><div id="v6-home-rest"></div></div>`);
+    } else el = shell(homeHero());
+    el.querySelectorAll('[data-g-go]').forEach((a) => { a.onclick = (ev) => { const t = document.getElementById(a.dataset.gGo); if (!t) return; ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); track('home-go', { to: a.dataset.gGo }); }; });
     load().then(() => {
-      const pn = document.getElementById('v6-pre-n');
       const nReady = D.units.filter((u) => hasSteps(u) && !u.review).length;
-      if (pn) pn.textContent = `${nReady} готовых ${plural(nReady, 'решение', 'решения', 'решений')}`;
+      const nL = [...LESSONS, ...TRACK_LESSONS].filter((l) => l.content).length;
+      const set = (id, v) => { const x = document.getElementById(id); if (x) x.textContent = v; };
+      set('v6-pre-n', `${nReady} ${plural(nReady, 'решение', 'решения', 'решений')}`); set('v6-pre-l', `${nL} ${plural(nL, 'урок', 'урока', 'уроков')}`);
       const st = homeState();
       track('home-state', { state: st });
       const r = resume();
-      const lArg = lessonArg(r.id);
-      // Главная одинакова для всех (решение Руслана 05.10): постоянный блок «что это и чем отличается»,
-      // а «где вы остановились» — тонкой полосой над ним, только у тех, кто уже начинал
+      // тонкая полоса «где вы остановились» — только у тех, кто уже начинал
       let strip = '';
       const bar = (label, title, btn) => `<div class="v6-resume"><span class="v6-resume-t"><span class="v6-meta">${label}</span><b>${title}</b></span><span class="v6-btns">${btn}</span></div>`;
-      if (r.unit) {
-        strip = bar(r.active ? `Продолжить · шаг ${r.step} из ${r.steps.length}` : 'Следующее задание', e(r.title),
-          `<button class="v6b is-accent is-sm" onclick="${resumeAction(r, 'home-resume')}">${r.active ? 'Продолжить задание' : 'Начать'}</button>`);
-      } else if (r.active || st === 'B' || st === 'E') {
-        const awayWeeks = prevVisit ? Math.floor((Date.now() - new Date(prevVisit).getTime()) / 6048e5) : 0;
-        strip = bar(st === 'E' ? `Вас не было ${awayWeeks} ${awayWeeks === 1 ? 'неделю' : awayWeeks < 5 ? 'недели' : 'недель'} · где вы остановились` : 'С возвращением · где вы остановились', e(resumeLabel(r)),
-          `<button class="v6b is-accent is-sm" onclick="openLesson(${lArg})">Продолжить урок</button>`);
-      } else if (st === 'C') {
-        strip = bar('Основы пройдены · уроки 1–5', 'Куда дальше? Дорогу можно сменить в любой момент',
-          `<button class="v6b is-accent is-sm" onclick="V6.fork('creator')">Создаю на ИИ</button><button class="v6b is-soft is-sm" onclick="V6.fork('seller')">Продаю онлайн</button><button class="v6b is-soft is-sm" onclick="V6.fork('other')">Другая роль</button>`);
-      } else if (st === 'D') {
-        const rr = role(ls.get(KEY.role)) || role('creator');
-        if (rr.id === 'seller') {
-          const t = nextSellerTask();
-          strip = t ? bar(`Ваша роль: ${e(rr.title)} · следующая задача${taskMins(t.id) ? ' · ' + taskMins(t.id) : ''}`, e(t.title), `<button class="v6b is-accent is-sm" onclick="V6.openTask('${e(t.id)}','home')">Начать</button><button class="v6b is-soft is-sm" onclick="V6.open('roles')">Все решения</button>`)
-            : bar(`Ваша роль: ${e(rr.title)}`, 'Все готовые задачи роли сделаны', `<button class="v6b is-soft is-sm" onclick="V6.open('notebook')">Тетрадь</button>`);
-        } else {
-          const nl = byNoCode(rr.lessons || []).map(lessonOf).find((l) => l && l.content && !done(l.id));
-          strip = nl ? bar(`Ваша роль: ${e(rr.title)} · следующий шаг`, e(resumeLabel(nl)), `<button class="v6b is-accent is-sm" onclick="openLesson(${lessonArg(nl.id)})">Начать</button><button class="v6b is-soft is-sm" onclick="V6.open('roles')">Все решения</button>`)
-            : bar(`Ваша роль: ${e(rr.title)}`, 'Готовые уроки роли пройдены', `<button class="v6b is-soft is-sm" onclick="V6.open('tasks')">Все решения</button>`);
-        }
-      }
+      if (r.unit) strip = bar(r.active ? `Продолжить · шаг ${r.step} из ${r.steps.length}` : 'Следующее задание', e(r.title), `<button class="v6b is-accent is-sm" onclick="${resumeAction(r, 'home-resume')}">${r.active ? 'Продолжить задание' : 'Начать'}</button>`);
+      else if (r.active || st === 'B' || st === 'E' || st === 'C' || st === 'D') strip = bar('С возвращением · где вы остановились', e(resumeLabel(r)), `<button class="v6b is-accent is-sm" onclick="openLesson(${lessonArg(r.id)})">Продолжить урок</button>`);
       const box = (id) => document.getElementById(id);
       if (!box('v6-home-rest')) return;
       box('v6-strip').innerHTML = strip;
-      box('v6-home-rest').innerHTML = '<div id="kd-rest"></div>' + `<div class="v6x-homedoor">${xDoor('setup', 'Не знаете, с какого сервиса начать?', 'Мой ИИ-сетап за 5 минут: четыре вопроса, два сервиса и три первых задания', 'home')}</div>` + learnBlock()
-        + '<div class="kd-aboutzone"><h2 class="v6-h2">Об Артефактах</h2>' + '<div id="v6-reads-home"></div><div id="kd-about"></div>' + authorBlock() + '</div>';
-      if (window.Koloda) Koloda.mount(D, box('kd-rest'), box('kd-about'));
-      readsHome(); newsTop();
+      tryWin(box('v6g-try'));
+      const rest = box('v6-home-rest'); rest.innerHTML = '';
+      rest.appendChild(startBlock());
+      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + authorBlock());
     }).catch(() => fail('v6-home'));
     return el;
   }
@@ -968,16 +986,6 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     const inner = `<span class="v6-readc-img"><img src="${e(readCover(r))}" alt="" loading="lazy"></span><span class="v6-readc-in"><span class="v6-pcard-label">${label}</span><span class="v6-readc-t">${e(r.title)}</span>${r.lead && !soon ? `<span class="v6-readc-p">${e(r.lead)}</span>` : ''}<span class="v6-readc-m">${meta.map(e).join(' · ')}</span></span>`;
     return soon ? `<div class="v6-readc is-soon">${inner}</div>`
       : `<a class="v6-readc" href="${e(r.url)}" onclick="try { umTrack('read-open', { id: '${e(r.id)}', from: '${from}' }); } catch (_) {}">${inner}</a>`;
-  }
-  // главная, блок «Об Артефактах»: три свежих текста
-  function readsHome() {
-    loadReads().then((list) => {
-      const box = document.getElementById('v6-reads-home');
-      const top = list.filter(readLive).sort(readNewest).slice(0, 3);
-      if (!box) return;
-      if (!top.length) { box.remove(); return; }
-      box.innerHTML = `<section class="v6-sec v6-readshelf"><div class="v6-sec-head is-split"><div><h3 class="v6-h3">Почитать</h3><p>Свежие тексты: гайды, обзоры и серия «Как я работаю с ИИ».</p></div><a class="v6-link" href="/pochitat/">Все ${list.filter(readLive).length} ${plural(list.filter(readLive).length, 'текст', 'текста', 'текстов')} →</a></div><div class="v6-readgrid">${top.map((r) => readCard(r, 'home')).join('')}</div></section>`;
-    }).catch(() => { const box = document.getElementById('v6-reads-home'); if (box) box.remove(); });
   }
 
   // ---------- карточка фреймворка (CardSku.dc.html, CardPrompt.dc.html) ----------
