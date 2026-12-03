@@ -188,6 +188,17 @@
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/mcp-cli.html",
    "cover": "v6/art/fw-card.webp"
+  },
+  {
+   "id": "lichnyj-agent",
+   "title": "Личный ИИ-агент: Hermes, OpenClaw и чат-боты в мессенджере",
+   "lead": "Чем агент отличается от чат-бота, что умеют Hermes Agent и OpenClaw, чем опасны, на каких моделях их можно запустить из России и сколько это стоит в месяц. Проверено на 3 декабря 2026 года.",
+   "minutes": 7,
+   "kind": "guide",
+   "checked": "2026-12-03",
+   "date": "2026-12-03",
+   "url": "/pochitat/gaidy/lichnyj-agent.html",
+   "cover": "v6/art/fw-card.webp"
   }
  ]
 }
