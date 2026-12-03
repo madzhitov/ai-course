@@ -1285,6 +1285,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
         <label><span class="v6-meta">Ссылка на результат, если есть</span><input type="url" name="link" maxlength="500" placeholder="https://"></label>
         <label><span class="v6-meta">Почта или Telegram, чтобы автор мог ответить</span><input type="text" name="contact" maxlength="200" required autocomplete="email" placeholder="name@mail.ru или @name"></label>
         <label class="v6-showf-ok"><input type="checkbox" name="publish"><span>Можно рассказать о результате в канале @artefakty_ai, без вашего контакта</span></label>
+        <label class="v6-showf-ok"><input type="checkbox" name="consent" required><span>Согласен на обработку контакта и текста по <a href="privacy/" target="_blank" rel="noopener">политике обработки данных</a></span></label>
         <label class="v6-showf-hp" aria-hidden="true">Не заполняйте<input type="text" name="hp" tabindex="-1" autocomplete="off"></label>
         <span class="v6-btns"><button class="v6b" type="submit">Отправить</button><a class="v6-quiet" href="https://t.me/madzhitov" target="_blank" rel="noopener">или написать в Telegram</a></span>
         <p class="v6-meta v6-showf-msg" role="status">Контакт нужен только для ответа.</p></form>`;
@@ -1292,7 +1293,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
   }
   function showSend(id, f) {
     const u = unitById(id), msg = f.querySelector('.v6-showf-msg'), b = f.querySelector('button[type=submit]');
-    const body = { unit: id, unitTitle: u ? u.title : '', text: f.text.value, link: f.link.value, contact: f.contact.value, publish: f.publish.checked, hp: f.hp.value };
+    const body = { unit: id, unitTitle: u ? u.title : '', text: f.text.value, link: f.link.value, contact: f.contact.value, publish: f.publish.checked, consent: f.consent.checked, hp: f.hp.value };
     b.disabled = true; msg.textContent = 'Отправляю…';
     fetch(SHOW_API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
       .then((r) => r.json().catch(() => ({})).then((j) => ({ ok: r.ok, j })))
@@ -1613,7 +1614,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
             <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Финмодель и юнит-экономика</h3><p>Финмодель, P&amp;L и юнит-экономика товаров и каналов на ваших данных: видно, что приносит деньги, а что их съедает.</p><a class="v6b is-soft is-sm" href="#unit-u-seller-pnl" onclick="V6.openUnit('u-seller-pnl','companies'); return false;">Сначала сами: P&amp;L магазина</a></div>
             <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Разбор бренда</h3><p>Стадия бренда, слабые места и план на 90 дней. От снимка видимости до сопровождения.</p><a class="v6b is-soft is-sm" href="#co-system" onclick="const d=document.querySelector('#co-system details'); if (d) d.open = true; document.getElementById('co-system').scrollIntoView({ behavior: 'smooth' }); return false;">Пакеты разбора</a></div>
           </div></section>
-        <section class="v6-psec" id="co-personal"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Лично с наставником</h2><p class="v6-meta">Один на один с Русланом Маджитовым, на ваших задачах. Четыре места в месяц.</p></div></div>
+        <section class="v6-psec" id="co-personal"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Лично с наставником</h2><p class="v6-meta">Один на один с Русланом Маджитовым, на ваших задачах. Четыре места в месяц. <a href="oferta/">Условия — в оферте</a>.</p></div></div>
           <div class="v6-grid2" style="margin-top:28px">
             <div class="v6-task"><span class="v6-meta">От 19 000 ₽ · 2 недели</span><h3>Старт с ИИ</h3><p>Три встречи по часу и чат между ними. Разбираем вашу работу и переводим на ИИ три процесса, которые отнимают больше всего времени. В конце они работают без нас.</p><a class="v6b is-soft is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-personal-start' })">Записаться ↗</a></div>
             <div class="v6-task"><span class="v6-meta">От 39 000 ₽ · 4 недели</span><h3>Свой помощник</h3><p>Собираем личного ИИ-агента в Telegram на моделях, доступных в России, на вашем компьютере или своём сервере. Агент разбирает почту, ведёт заметки и напоминает, а вы умеете его настроить.</p><a class="v6b is-soft is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-personal-agent' })">Записаться ↗</a></div>
@@ -1635,7 +1636,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
             <div><span class="v6-meta">Данные</span><p>Сайт не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</p></div>
             <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
           </div>
-          <p class="v6-meta" style="margin-top:16px">Стоимость: от 19 000 ₽ за участника, группа 3–6 человек. Воркшоп на 3 часа для команды до 12 человек: от 49 000 ₽.</p></section>
+          <p class="v6-meta" style="margin-top:16px">Стоимость: от 19 000 ₽ за участника, группа 3–6 человек. Воркшоп на 3 часа для команды до 12 человек: от 49 000 ₽. <a href="oferta/">Условия, перенос и возврат — в оферте</a>.</p></section>
         <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
