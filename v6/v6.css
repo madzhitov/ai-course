@@ -1764,3 +1764,9 @@ html .v6-pathc, html .v6-trail { border-radius:24px !important; }
 .v6-pmap { margin-top:72px; }
 @media (max-width:700px) { .v6-pmap { margin-top:96px; } .v6-pmap .v6-psec-h, .v6-pmap-sub { padding-right:84px; } .v6-pmap-sit { right:4px; top:-92px; width:96px; height:128px; } .v6-pmap-sit img { width:96px; height:128px; } }
 @media (max-width:700px) { html .v6-pmap .v6-psec-h, html .v6-pmap-sub { padding-right:0; } html .v6-pmap { padding-top:52px; } }
+
+/* ===== Этап 4: радиусы «Спокойной гавани» по всему сайту (DESIGN.md 0.3): карточки 24, панели 28 ===== */
+html .v6-fw, html .kd-pre, html .v6-task, html .v6-copk-i, html .v6-learn-s, html .v6-neigh, html .v6-tdoor, html .v6-co-tg, html .v6-pcard, html .v6-readc { border-radius:24px !important; }
+html .v6-pmain, html .v6-card, html .v6-sec.v6-author, html .v6-next, html .v6-dark, html .v6-co-art, html .v6-nbempty, html .v6-leaks, html .v6-companies { border-radius:28px !important; }
+html .kd-pre-img, html .v6-fw-img, html .v6-readc-img { border-radius:18px !important; }
+.v6-pmap-st.is-now .v6-pmap-dot { box-shadow:none; outline:6px solid var(--accent-tint); outline-offset:0; }
