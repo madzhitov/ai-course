@@ -49,11 +49,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markActive); else markActive();
 })();
 
-/* Тема (04.12.2026): кнопка в подвале. Без выбора — системная; выбор хранится в localStorage «art:theme». */
+/* Тема (04.12.2026): по умолчанию светлая, кнопка в подвале включает тёмную; выбор хранится в localStorage «art:theme». */
 (function () {
   'use strict';
   var KEY = 'art:theme', root = document.documentElement;
-  var sys = function () { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
+  var sys = function () { return 'light'; };  // по умолчанию светлая (решение 04.12), тёмная только по кнопке
   var cur = function () { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : sys(); };
   var MOON = '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>';
   var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
@@ -88,6 +88,32 @@
     try { localStorage.setItem(KEY, next); } catch (_) {}
     paint();
   });
-  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+})();
+
+/* Логотип «Своя буква» (04.12.2026): каждая буква становится вещью и собирается в «ф».
+   Сама — один раз за визит при входе на главную (зовёт v6.js); по клику на логотип — каждый раз.
+   SVG в <img> (v6/brand/logo-anim*.svg, исходник — ветка codex/logo-f), потом возвращается обычный логотип. */
+(function () {
+  'use strict';
+  var playing = false, base = (document.querySelector('script[src*="v6/shell.js"]') || {}).getAttribute ? document.querySelector('script[src*="v6/shell.js"]').getAttribute('src').replace(/v6\/shell\.js.*$/, '') : '';
+  function play(force) {
+    if (playing) return;
+    if (!force) { try { if (sessionStorage.getItem('art:logo')) return; } catch (_) {} }
+    try { sessionStorage.setItem('art:logo', '1'); } catch (_) {}
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var svg = document.querySelector('svg.v6h-logo'); if (!svg) return;
+    var t = document.documentElement.getAttribute('data-theme');
+    var dark = t === 'dark';
+    var img = document.createElement('img');
+    img.className = 'v6h-logo'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.src = base + 'v6/brand/logo-anim' + (dark ? '-dark' : '') + '.svg' + (force ? '?r=' + Date.now() : '');
+    playing = true;
+    svg.replaceWith(img);
+    setTimeout(function () { if (img.isConnected) img.replaceWith(svg); playing = false; }, 3400);
+  }
+  window.v6PlayLogo = function () { play(false); };
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.v6h-brand')) play(true);
+  });
 })();

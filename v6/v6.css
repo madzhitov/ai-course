@@ -1653,7 +1653,7 @@ body.v6 { background:var(--ground) !important; }
 @media (max-width:720px) { .v6g-path h2.v6g-h2 { padding-right:84px; } .v6g-sit { width:96px; height:128px; top:-86px; } .v6g-path { margin-top:96px; } }
 @media (max-width:720px) { .v6-page .v6g-path h2.v6g-h2 { padding-right:84px !important; } .v6g-facts { gap:18px; } .v6g-facts b { font-size:20px; } }
 
-/* ===== Тема: светлая / тёмная (04.12.2026). Как в Птичке: без выбора — системная (prefers-color-scheme),
+/* ===== Тема: светлая / тёмная (04.12.2026). По умолчанию светлая (решение Руслана 04.12),
    кнопка в подвале ставит data-theme на <html> и запоминает (localStorage «art:theme»). Подвал чёрный всегда. ===== */
 html[data-theme="dark"] .v6, html[data-theme="dark"] body {
   --ink:#F3F0E8; --accent:#F2B930; --accent-fill:#F2B930; --accent-tint:#3A2F12; --accent-on-tint:#F7D57A; --accent-hover:#F7D57A;
@@ -1664,18 +1664,6 @@ html[data-theme="dark"] .v6, html[data-theme="dark"] body {
   --hvoya-ink:#F3F0E8; --hvoya-muted:#C3C4CB; --hvoya-faint:#A3A4AC;
   --hvoya-accent:#F2B930; --hvoya-accent-soft:#3A2F12; --hvoya-accent-mid:#8A6410;
   color-scheme:dark;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .v6, html:not([data-theme="light"]) body {
-    --ink:#F3F0E8; --accent:#F2B930; --accent-fill:#F2B930; --accent-tint:#3A2F12; --accent-on-tint:#F7D57A; --accent-hover:#F7D57A;
-    --text-2:#C3C4CB; --text-3:#A3A4AC;
-    --line:#2C2C33; --ground:#121215; --surface:#1B1B20; --surface-soft:#222228; --surface-dark:#000000; --surface-dark-2:#26262C; --placeholder:#26262C;
-    --on-dark:#FFFFFF; --on-dark-2:#B9BAC0; --on-ink:#121215; --p1:#1E2636; --p2:#33261C; --p3:#1D2B20; --p4:#2A2236;
-    --hvoya-bg:#121215; --hvoya-panel:#1B1B20; --hvoya-card:#1B1B20; --hvoya-line:#2C2C33;
-    --hvoya-ink:#F3F0E8; --hvoya-muted:#C3C4CB; --hvoya-faint:#A3A4AC;
-    --hvoya-accent:#F2B930; --hvoya-accent-soft:#3A2F12; --hvoya-accent-mid:#8A6410;
-    color-scheme:dark;
-  }
 }
 /* рисунки в линию: в тёмной теме shell.js подставляет копии из v6/art/dark/ (make_dark_art.py), жёлтый остаётся жёлтым */
 
@@ -1691,7 +1679,6 @@ html body.v6 .v6f .v6f-bottom a { color:#B9BAC0 !important; }
 .v6f-theme svg { width:16px; height:16px; }
 .v6f-end { display:inline-flex; align-items:center; gap:16px; flex-wrap:wrap; }
 html[data-theme="dark"] .v6h { background:rgba(18,18,21,.92); }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) .v6h { background:rgba(18,18,21,.92); } }
 /* подвал: отступ снизу внутри чёрного фона, а не полосой цвета страницы под ним */
 .v6f-bottom { margin-bottom:0 !important; padding-bottom:40px !important; }
 /* старые страницы (уроки, «Что это») берут цвета из --hvoya-* на :root: переопределяем на самом <html> */
@@ -1701,11 +1688,5 @@ html[data-theme="dark"] {
   --hvoya-accent:#F2B930; --hvoya-accent-soft:#3A2F12; --hvoya-accent-mid:#8A6410; --accent-hover:#F7D57A;
   --brand-accent:#F3F0E8; --brand-accent-2:#C3C4CB; --text-body:#DCDAD3; color-scheme:dark;
 }
-@media (prefers-color-scheme: dark) { html:not([data-theme="light"]) {
-  --hvoya-bg:#121215; --hvoya-panel:#1B1B20; --hvoya-card:#222228; --hvoya-line:#2C2C33;
-  --hvoya-ink:#F3F0E8; --hvoya-muted:#C3C4CB; --hvoya-faint:#A3A4AC;
-  --hvoya-accent:#F2B930; --hvoya-accent-soft:#3A2F12; --hvoya-accent-mid:#8A6410; --accent-hover:#F7D57A;
-  --brand-accent:#F3F0E8; --brand-accent-2:#C3C4CB; --text-body:#DCDAD3; color-scheme:dark;
-} }
 /* подвал внутри <main> с нижним отступом 64px: снимаем отступ, чтобы под чёрным подвалом не было полосы */
 body.v6 main:has(> #site-footer) { padding-bottom:0 !important; }
