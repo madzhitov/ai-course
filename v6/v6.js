@@ -1339,7 +1339,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       <span><button class="v6b is-sm" onclick="V6.open('notebook')">Открыть тетрадь</button> <button class="v6-quiet" onclick="V6.tgLater(this)">Не сейчас</button></span></div>`;
   }
   // «Показать результат»: форма → alesha-vercel/api/show → почта автора (и Telegram, если настроен)
-  const SHOW_API = (typeof ALESHA_API === 'string' ? ALESHA_API : 'https://alesha-vercel.vercel.app/api/alesha').replace(/\/alesha$/, '/show');
+  const SHOW_API = (typeof ALESHA_API === 'string' ? ALESHA_API : '/api/alesha').replace(/\/alesha$/, '/show');
   function showForm(id, btn) {
     const box = document.getElementById('v6-show'); if (!box) return;
     if (box.innerHTML) { box.innerHTML = ''; return; }
@@ -1530,7 +1530,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       <div class="v6-rub-out" aria-live="polite">${prev.verdict ? rubricOut(prev, key) : prev.text ? '<span class="v6-meta">Сохранено в тетрадь без проверки.</span>' : ''}</div></div>`;
   }
   // Проверка по рубрике с баллами: alesha-vercel /api/check. За критерий 0, 1 или 2; итог и «зачтено» считает сервер.
-  const CHECK_API = (typeof ALESHA_API === 'string' ? ALESHA_API : 'https://alesha-vercel.vercel.app/api/alesha').replace(/\/alesha$/, '/check');
+  const CHECK_API = (typeof ALESHA_API === 'string' ? ALESHA_API : '/api/alesha').replace(/\/alesha$/, '/check');
   function rubricOut(c, key) {
     const date = `<span class="v6-meta">Записано в тетрадь${c.date ? ' · ' + new Date(c.date).toLocaleDateString('ru-RU') : ''}</span>`;
     if (!Array.isArray(c.crit)) return `<span class="v6t${c.verdict === 'зачтено' ? '' : ' is-grey'}">Алёша · ${e(c.verdict)}</span><div class="v6-rub-reply">${aleshaMarkdown(c.reply || '')}</div>${date}`;
