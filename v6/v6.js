@@ -571,6 +571,23 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     }, 'tasks');
   }
 
+  // ---------- Карта главного Пути (DESIGN.md 0.4 «Карта Пути», 04.12.2026) ----------
+  // Панель r28: пунктирная тропа, кружки уровней, текущий залит --accent-fill с ореолом и подписью «Вы здесь».
+  // Текущий — уровень, где урок, на котором человек остановился; не начинал — База. Алёша сидит на углу, клик — чат.
+  function pathMap(m, r) {
+    const id = r && r.id != null ? String(r.id) : null;
+    const stops = [{ n: '★', t: m.commonStart.title || 'База ИИ', s: pn(m.commonStart.lessons.length, 'урок', 'урока', 'уроков') + ', для всех', ls: m.commonStart.lessons }]
+      .concat(m.levels.map((l) => ({ n: String(l.n), t: l.title, s: pn(l.lessons.length, 'урок', 'урока', 'уроков') + (l.milestone ? ' · Веха' : ''), ls: l.lessons })));
+    let now = id ? stops.findIndex((x) => x.ls.includes(id)) : 0;
+    if (now < 0) now = 0;
+    return `<section class="v6-psec"><div class="v6-pmap">
+      <button type="button" class="v6-pmap-sit" onclick="umTrack('alyosha-open', { from: 'path-map' }); aleshaToggle()" aria-label="Спросить Алёшу"><img src="v6/art/alesha/sit.svg" alt="" width="120" height="160"></button>
+      <h2 class="v6-psec-h">Главный путь: вас ведут шаг за шагом</h2>
+      <p class="v6-pmap-sub">От первых запросов до своих инструментов. Видно, где вы сейчас и что дальше, а в конце уровня — вещь, собранная своими руками.</p>
+      <ol class="v6-pmap-trail">${stops.map((x, i) => `<li class="v6-pmap-st${i === now ? ' is-now' : i < now ? ' is-done' : ''}"><a href="#path-main" onclick="V6.openMainPath('paths'); return false;"><span class="v6-pmap-dot" aria-hidden="true">${x.n}</span><b>${e(x.t)}</b><span>${e(x.s)}</span>${i === now ? '<span class="v6-pmap-here">Вы здесь</span>' : ''}</a></li>`).join('')}</ol>
+    </div></section>`;
+  }
+
   // ---------- Пути: все пути равны, у каждого своя страница ----------
   function pathsPage() {
     shell('<div class="v6c" id="v6-paths"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
@@ -586,6 +603,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       const card = (o) => `<a class="v6-pathc" href="#${o.hash}" onclick="${o.on}; return false;">${art(o.art)}<span class="v6-pathc-in"><span class="v6-pcard-label">${o.label}${o.mine ? ' · <b>ваш</b>' : ''}</span><span class="v6-pathc-t">${e(o.title)}</span><span class="v6-pathc-p">${e(o.text)}</span>
         <span class="v6-tags">${o.chips.map((c, i) => `<span class="v6t${i || !o.accentFirst ? ' is-grey' : ''}">${e(c)}</span>`).join('')}</span><span class="v6-pathc-go">Открыть путь ${CHEV}</span></span></a>`;
       document.getElementById('v6-paths').innerHTML = `<section class="v6-phero"><div class="v6-phero-text"><span class="v6-eyebrow">Обучение · пути</span><h1 class="v6-d">Всё, что идёт по порядку</h1><p class="v6-phero-lead">Путь — порядок шагов к результату. Главный ведёт к своим ИИ-приложениям, пути ролей — к результату в работе. Выберите тот, что про вас; пройденное засчитывается везде.</p></div>${art('paths-hero', 'v6-phero-art')}</section>
+        ${pathMap(m, started ? r : null)}
         <section class="v6-psec"><div class="v6-pathgrid">
           ${card({ hash: 'path-main', on: "V6.openMainPath('paths')", art: 'main-path', label: 'Для всех', title: m.title, text: `Основы из ${m.commonStart.lessons.length} уроков и уровни: от первых промптов к своим приложениям.`, chips: [started ? (typeof r.id === 'number' ? 'вы на уроке ' + r.id : 'начат') : 'с нуля', `${m.levels.length} ${plural(m.levels.length, 'уровень', 'уровня', 'уровней')}`, pn(m.levels.filter((l) => l.milestone).length, 'Веха', 'Вехи', 'Вех')], accentFirst: started, mine: mine === 'creator' })}
           ${card({ hash: 'path-seller', on: "V6.openSellerPath('paths')", art: 'seller-path', label: 'Продажи онлайн', title: sp.title, text: `Три этапа по деньгам: ${sp.stages.map((x) => x.promise).join(', ')}.`, chips: [pn(sp.stages.length, 'этап', 'этапа', 'этапов'), pn(sp.stages.filter((x) => x.milestone).length, 'Веха', 'Вехи', 'Вех'), pn(D.resources.length, 'полезная вещь', 'полезные вещи', 'полезных вещей')], mine: mine === 'seller' })}

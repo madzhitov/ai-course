@@ -1733,3 +1733,34 @@ html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-s
 @media (max-width:600px) { html .alesha-widget.is-open { max-height:none !important; top:72px !important; } }
 html .v6-ava { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/sticker.svg) center 40%/116% no-repeat !important; border:1px solid var(--line); }
 html[data-theme="dark"] .v6-ava { background-image:url(art/dark/alesha/sticker.svg) !important; }
+
+/* ===== Этап 4, Обучение: карта главного Пути (04.12.2026, DESIGN.md 0.4) ===== */
+.v6-pmap { position:relative; background:var(--surface); border-radius:28px; padding:clamp(24px,4vw,44px); margin-top:96px; }
+.v6-pmap-sub { color:var(--text-2); font-size:17px; max-width:640px; margin:8px 0 0; text-wrap:pretty; }
+.v6-pmap-sit { position:absolute; right:clamp(8px,3vw,32px); top:-104px; width:120px; height:160px; padding:0; border:0; background:none; cursor:pointer; }
+.v6-pmap-sit img { display:block; width:120px; height:160px; }
+html[data-theme="dark"] .v6-pmap-sit img { content:url(art/dark/alesha/sit.svg); }
+.v6-pmap-sit:focus-visible { outline:3px solid var(--ink); outline-offset:4px; border-radius:16px; }
+.v6-pmap-trail { list-style:none; margin:32px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; position:relative; }
+.v6-pmap-trail::before { content:""; position:absolute; left:8%; right:8%; top:23px; border-top:2.5px dashed var(--line); }
+.v6-pmap-st a { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; gap:4px; padding:0 6px 6px; color:var(--ink); text-decoration:none; border-radius:16px; }
+.v6-pmap-st a:hover b { text-decoration:underline; text-underline-offset:3px; }
+.v6-pmap-dot { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; margin-bottom:8px; background:var(--surface); border:2.5px solid var(--line); font-weight:700; font-variant-numeric:tabular-nums; }
+.v6-pmap-st.is-done .v6-pmap-dot { border-color:var(--accent-fill); }
+.v6-pmap-st.is-now .v6-pmap-dot { background:var(--accent-fill); border-color:var(--accent-fill); color:#16161A; box-shadow:0 0 0 6px var(--accent-tint); }
+.v6-pmap-st b { font-size:17px; }
+.v6-pmap-st span:not(.v6-pmap-dot) { font-size:14px; color:var(--text-2); }
+.v6-pmap-st .v6-pmap-here { margin-top:6px; font-size:13px; font-weight:600; color:var(--accent-text, #8A6410); }
+@media (max-width:700px) {
+  .v6-pmap { margin-top:110px; }
+  .v6-pmap-trail { grid-template-columns:1fr; gap:14px; }
+  .v6-pmap-trail::before { left:23px; right:auto; top:12px; bottom:12px; border-top:0; border-left:2.5px dashed var(--line); }
+  .v6-pmap-st a { display:grid; grid-template-columns:48px 1fr; column-gap:14px; row-gap:2px; align-items:center; text-align:left; padding:0; }
+  .v6-pmap-dot { grid-row:1/4; margin:0; }
+}
+/* новые радиусы карточек путей и мини-курсов */
+html .v6-pathc, html .v6-trail { border-radius:24px !important; }
+.v6-pmap-st .v6-pmap-here { color:var(--accent) !important; }
+.v6-pmap { margin-top:72px; }
+@media (max-width:700px) { .v6-pmap { margin-top:96px; } .v6-pmap .v6-psec-h, .v6-pmap-sub { padding-right:84px; } .v6-pmap-sit { right:4px; top:-92px; width:96px; height:128px; } .v6-pmap-sit img { width:96px; height:128px; } }
+@media (max-width:700px) { html .v6-pmap .v6-psec-h, html .v6-pmap-sub { padding-right:0; } html .v6-pmap { padding-top:52px; } }
