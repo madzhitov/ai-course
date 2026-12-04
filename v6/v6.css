@@ -1770,3 +1770,14 @@ html .v6-fw, html .kd-pre, html .v6-task, html .v6-copk-i, html .v6-learn-s, htm
 html .v6-pmain, html .v6-card, html .v6-sec.v6-author, html .v6-next, html .v6-dark, html .v6-co-art, html .v6-nbempty, html .v6-leaks, html .v6-companies { border-radius:28px !important; }
 html .kd-pre-img, html .v6-fw-img, html .v6-readc-img { border-radius:18px !important; }
 .v6-pmap-st.is-now .v6-pmap-dot { box-shadow:none; outline:6px solid var(--accent-tint); outline-offset:0; }
+
+/* ===== Этап 4, задание: шаг — «живое окно» (DESIGN.md 0.4): r24, мягкая тень, время-метка, шаги полосками ===== */
+html .v6-ucard { border-radius:24px; }
+html .v6-ucard.is-live { box-shadow:0 24px 60px -30px rgba(40,30,10,.25); }
+.v6-ucard-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.v6-ucard-min { display:inline-flex; align-items:center; min-height:32px; padding:0 14px; border-radius:999px; background:var(--accent-tint); color:var(--accent); font-size:14px; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.v6-ubars { display:flex; gap:6px; margin-top:-6px; }
+.v6-ubars i { flex:1; height:6px; border-radius:999px; background:var(--line); }
+.v6-ubars i.is-done, .v6-ubars i.is-now { background:var(--accent-fill); }
+.v6-ubars i.is-now { opacity:.55; }
+@media (max-width:900px) { html .v6-ucard { border-radius:24px; } }
