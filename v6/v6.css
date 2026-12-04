@@ -1690,3 +1690,7 @@ html[data-theme="dark"] {
 }
 /* подвал внутри <main> с нижним отступом 64px: снимаем отступ, чтобы под чёрным подвалом не было полосы */
 body.v6 main:has(> #site-footer) { padding-bottom:0 !important; }
+/* крупная анимация логотипа в начале «Что это» (клик — заново) */
+.v6-logo-stage { display:block; width:100%; max-width:760px; margin:8px 0 40px; padding:clamp(24px,4vw,48px); border:0; border-radius:18px; background:var(--surface); cursor:pointer; box-sizing:border-box; }
+.v6-logo-stage img { display:block; width:100%; height:auto; }
+.v6-logo-stage:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }

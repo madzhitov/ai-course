@@ -38326,7 +38326,9 @@ function renderAbout() {
   const total = all.length;
   const written = all.filter(l => l.content).length;
   const trackN = (id) => TRACK_LESSONS.filter(l => l.track === id && l.content).length;
+  const logoDark = document.documentElement.getAttribute('data-theme') === 'dark';
   document.getElementById('lesson-content').innerHTML = `
+    <button type="button" class="v6-logo-stage" aria-label="Проиграть анимацию логотипа ещё раз"><img src="v6/brand/logo-anim${logoDark ? '-dark' : ''}.svg" alt="Логотип Артефактов: каждая буква становится вещью и собирается в «ф»" width="5408" height="940"></button>
     <h1>Что это</h1>
 
     <p class="sub-lead">«Артефакты»: бесплатная платформа про ИИ в работе, на русском. Вы приходите с задачей и уходите с готовой вещью: таблицей, текстом, ботом, планом.</p>

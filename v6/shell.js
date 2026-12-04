@@ -91,29 +91,11 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
 })();
 
-/* Логотип «Своя буква» (04.12.2026): каждая буква становится вещью и собирается в «ф».
-   Сама — один раз за визит при входе на главную (зовёт v6.js); по клику на логотип — каждый раз.
-   SVG в <img> (v6/brand/logo-anim*.svg, исходник — ветка codex/logo-f), потом возвращается обычный логотип. */
-(function () {
-  'use strict';
-  var playing = false, base = (document.querySelector('script[src*="v6/shell.js"]') || {}).getAttribute ? document.querySelector('script[src*="v6/shell.js"]').getAttribute('src').replace(/v6\/shell\.js.*$/, '') : '';
-  function play(force) {
-    if (playing) return;
-    if (!force) { try { if (sessionStorage.getItem('art:logo')) return; } catch (_) {} }
-    try { sessionStorage.setItem('art:logo', '1'); } catch (_) {}
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    var svg = document.querySelector('svg.v6h-logo'); if (!svg) return;
-    var t = document.documentElement.getAttribute('data-theme');
-    var dark = t === 'dark';
-    var img = document.createElement('img');
-    img.className = 'v6h-logo'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
-    img.src = base + 'v6/brand/logo-anim' + (dark ? '-dark' : '') + '.svg' + (force ? '?r=' + Date.now() : '');
-    playing = true;
-    svg.replaceWith(img);
-    setTimeout(function () { if (img.isConnected) img.replaceWith(svg); playing = false; }, 3400);
-  }
-  window.v6PlayLogo = function () { play(false); };
-  document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('.v6h-brand')) play(true);
-  });
-})();
+/* Анимация логотипа «Своя буква» (04.12.2026): крупно в начале «Что это», клик проигрывает заново.
+   В шапке не играет: в мелком размере не читается (решение Руслана 04.12). SVG — v6/brand/logo-anim*.svg, исходник — ветка codex/logo-f. */
+document.addEventListener('click', function (e) {
+  var b = e.target.closest && e.target.closest('.v6-logo-stage'); if (!b) return;
+  var img = b.querySelector('img'); if (!img) return;
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  img.src = img.getAttribute('src').replace(/logo-anim(-dark)?\.svg.*$/, 'logo-anim' + (dark ? '-dark' : '') + '.svg?r=' + Date.now());
+});

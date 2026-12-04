@@ -2001,9 +2001,6 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
 
   function install() {
     entryHash = location.hash;
-    if (!entryHash || entryHash === '#home') {  // анимация логотипа живёт в shell.js (общая шапка)
-      if (window.v6PlayLogo) window.v6PlayLogo(); else document.addEventListener('DOMContentLoaded', () => window.v6PlayLogo && window.v6PlayLogo());
-    }
     prevVisit = ls.get(KEY.last);
     ls.set(KEY.last, new Date().toISOString());
     // уход на урок, раздел, глоссарий, квиз — снять оболочку v6
