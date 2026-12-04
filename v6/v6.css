@@ -1694,3 +1694,42 @@ body.v6 main:has(> #site-footer) { padding-bottom:0 !important; }
 .v6-logo-stage { display:block; width:100%; max-width:760px; margin:8px 0 40px; padding:0; border:0; border-radius:12px; background:none; cursor:pointer; box-sizing:border-box; }
 .v6-logo-stage img { display:block; width:100%; height:auto; }
 .v6-logo-stage:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+
+/* ===== Этап 3: чат Алёши в новом виде (04.12.2026, DESIGN.md 0.5) =====
+   Справа внизу, r24, мягкая тень; Алёша-наклейка вместо буквы «А»; поле ввода прижато к низу. */
+html .alesha-logo, html .alesha-msg .alesha-logo.sm { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/sticker.svg) center/88% no-repeat !important; border:1px solid var(--line); border-radius:50% !important; }
+html .alesha-header .alesha-logo { width:40px !important; height:40px !important; flex:0 0 40px; }
+html .alesha-widget.is-lesson { background:var(--surface) !important; border:1px solid var(--line) !important; box-shadow:0 24px 60px -30px rgba(40,30,10,.45) !important; width:64px; height:64px; }
+html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background:url(art/alesha/sticker.svg) center/84% no-repeat; border-radius:50%; }
+html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon::before { content:''; }
+html .alesha-widget.is-lesson:not(.is-open):hover .alesha-collapse-icon { transform:scale(1.06); transition:transform .2s ease; }
+html .alesha-widget.is-open { width:calc(100vw - 32px); max-width:420px; height:min(640px, calc(100dvh - 112px)); background:var(--surface) !important; border:1px solid var(--line) !important; border-radius:24px !important; box-shadow:0 24px 60px -30px rgba(40,30,10,.45), 0 2px 8px rgba(40,30,10,.06) !important; flex-direction:column; }
+html .alesha-widget.is-open .alesha-collapse-icon { top:14px; right:14px; width:44px; height:44px; background:var(--surface-soft, #F6F3EA); color:var(--ink); }
+html .alesha-widget.is-open .alesha-collapse-icon:hover { background:var(--line); }
+html .alesha-header { padding:16px 68px 16px 18px !important; border-bottom:1px solid var(--line) !important; flex:0 0 auto; }
+html .alesha-header-title { font-size:16px !important; color:var(--ink); }
+html .alesha-header-sub { font-size:14px; color:var(--text-2); }
+html .alesha-chat { flex:1 1 auto; max-height:none; min-height:0; padding:18px; gap:12px; }
+html .alesha-msg .alesha-logo.sm { width:28px; height:28px; flex:0 0 28px; }
+html .alesha-msg .alesha-msg-body { font-size:15px; line-height:1.55; border-radius:18px; color:var(--ink); }
+html .alesha-msg.bot .alesha-msg-body { background:var(--surface-soft, #F6F3EA) !important; border-bottom-left-radius:6px; }
+html .alesha-msg.user .alesha-msg-body { background:var(--ink) !important; color:var(--on-ink, #fff) !important; border-bottom-right-radius:6px; }
+html .alesha-suggestions { padding:0 18px 14px; gap:8px; flex:0 0 auto; }
+html .alesha-suggestion { min-height:44px; padding:0 16px; border-radius:999px !important; background:var(--surface) !important; border:1px solid var(--line) !important; color:var(--ink) !important; font-size:14px; }
+html .alesha-suggestion:hover { border-color:var(--ink) !important; }
+html .alesha-input { padding:12px 14px 14px; gap:8px; border-top:1px solid var(--line) !important; flex:0 0 auto; align-items:flex-end; }
+html .alesha-input textarea { min-height:44px; padding:11px 16px; border-radius:22px; border:1px solid var(--line); background:var(--surface-soft, #F6F3EA); color:var(--ink); font-size:15px; }
+html .alesha-input textarea:focus { border-color:var(--ink); }
+html .alesha-input button { width:44px; height:44px; flex:0 0 44px; border-radius:50% !important; background:var(--ink) !important; color:var(--on-ink, #fff) !important; }
+@media (max-width:600px) {
+  html .alesha-widget.is-open { right:8px !important; bottom:8px !important; width:calc(100vw - 16px); height:calc(100dvh - 88px); }
+}
+@media (prefers-reduced-motion:reduce) { html .alesha-widget.is-lesson:not(.is-open):hover .alesha-collapse-icon { transform:none; } }
+html[data-theme="dark"] .alesha-logo, html[data-theme="dark"] .alesha-msg .alesha-logo.sm { background-image:url(art/dark/alesha/sticker.svg) !important; }
+html[data-theme="dark"] .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-image:url(art/dark/alesha/sticker.svg); }
+html .alesha-logo, html .alesha-msg .alesha-logo.sm { background-size:116% !important; background-position:center 40% !important; }
+html .alesha-widget.is-open .alesha-collapse-icon::before { color:var(--ink) !important; }
+html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-size:112%; background-position:center 40%; }
+@media (max-width:600px) { html .alesha-widget.is-open { max-height:none !important; top:72px !important; } }
+html .v6-ava { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/sticker.svg) center 40%/116% no-repeat !important; border:1px solid var(--line); }
+html[data-theme="dark"] .v6-ava { background-image:url(art/dark/alesha/sticker.svg) !important; }
