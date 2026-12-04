@@ -1314,10 +1314,7 @@ body.v6 .lesson-content .v6-page .v6-author-t a { color:var(--accent); font-weig
 /* Иллюстрации без коробки (25.11): у картинок свой светлый фон с шумом, на фоне страницы он читался прямоугольником.
    В шапках разделов плашку убираем, края картинки растворяются маской. Карточки путей и ролей остаются в рамке. */
 .v6-art.v6-phero-art, .v6-art.v6-icon-art, .v6-art.v6-sec-art { background:transparent; border-radius:0; }
-.v6-art.v6-phero-art img, .v6-art.v6-icon-art img, .v6-art.v6-sec-art img {
-  -webkit-mask-image:radial-gradient(ellipse 58% 58% at 50% 52%, #000 58%, transparent 100%);
-  mask-image:radial-gradient(ellipse 58% 58% at 50% 52%, #000 58%, transparent 100%);
-}
+.v6-art.v6-phero-art img, .v6-art.v6-icon-art img, .v6-art.v6-sec-art img { object-fit:contain; } /* линейные SVG (04.12): маска для 3D-фона больше не нужна */
 .v6-art.v6-icon-art { width:300px; height:300px; }
 .v6-art.v6-icon-art img { transform:none; object-fit:contain; }
 @media (max-width:720px) { .v6-art.v6-icon-art { width:200px; height:200px; } }
@@ -1408,7 +1405,7 @@ body.v6 .lesson-content .v6-page .v6-tdoor a { color:var(--accent); }
 .v6-readgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap:24px; align-items:stretch; }
 body.v6 .lesson-content .v6-page .v6-readc { background:var(--surface); border-radius:16px; padding:12px; display:flex; flex-direction:column; color:var(--ink); text-decoration:none; min-width:0; }
 .v6-readc-img { display:block; aspect-ratio:3 / 2; border-radius:12px; background:#FBF8F1; overflow:hidden; }
-.v6-readc-img img { width:100%; height:100%; object-fit:cover; display:block; }
+.v6-readc-img img { width:100%; height:100%; object-fit:contain; display:block; }
 .v6-readc-in { display:flex; flex-direction:column; gap:10px; padding:18px 12px 12px; flex:1; }
 .v6-readc-t { font-family:var(--font-display); font-size:22px; font-weight:800; letter-spacing:-0.015em; line-height:1.15; }
 .v6-readc-p { font-size:16px; line-height:1.5; color:var(--text-2); }
@@ -1493,8 +1490,9 @@ body.v6 .lesson-content .v6-page .v6-readc.is-soon { background:transparent; bor
   #v6-co > .v6-sec { margin-bottom:48px; }
 }
 
-/* тёмная панель: чёрный фон иллюстрации растворяется в панели и свечении, без видимого прямоугольника */
-.v6-co-art img { mix-blend-mode:lighten; }
+/* тёмная панель: линейный рисунок (тёмные линии) стоит на кремовой карточке, иначе линии теряются в панели */
+.v6-co-art { background:#FBF8F1; border-radius:18px; padding:16px; }
+.v6-co-art img { display:block; width:100%; height:auto; }
 
 /* ===== Система 29.11 — общий слой для всего приложения (DESIGN.md §6). Скругления: 10 мелкое, 12 карточки, 18 панели ===== */
 .v6-learn-c, .v6-art, .v6-fw, .v6-pathc, .v6-readc, .v6-trail, .v6-neigh, .v6-tdoor, .v6-pcard, .v6-task { border-radius:12px !important; }

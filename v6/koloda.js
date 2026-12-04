@@ -110,8 +110,8 @@
     if (!k) return '';
     const all = CARDS.filter((c) => !c.gap && inAud(c)).length;
     const others = K.verbs.filter((v) => v.id !== verb && CARDS.some((c) => c.v === v.id && !c.gap && inAud(c))).map((v) => v.title);
-    const one = `<div><a class="kd-cb" href="#tasks" data-kd-all="${esc(aud)}"><b>${aud === 'all' ? 'Весь каталог' : 'Вся колода: ' + esc(a.tab.toLowerCase())}</b><img src="v6/art/${BACK_ART[aud] || 'home-deck'}.webp" alt="" loading="lazy"><span>${all} ${plural(all, 'задание', 'задания', 'заданий')}</span></a></div>`;
-    const two = others.length ? `<div><button type="button" class="kd-cb" data-kd-pick="1"><b>Другое действие</b><img src="v6/art/home-deck.webp" alt="" loading="lazy"><span>${esc(others.slice(0, 4).join(' · '))}</span></button></div>` : '';
+    const one = `<div><a class="kd-cb" href="#tasks" data-kd-all="${esc(aud)}"><b>${aud === 'all' ? 'Весь каталог' : 'Вся колода: ' + esc(a.tab.toLowerCase())}</b><img src="v6/art/${BACK_ART[aud] || 'home-deck'}.svg" alt="" loading="lazy"><span>${all} ${plural(all, 'задание', 'задания', 'заданий')}</span></a></div>`;
+    const two = others.length ? `<div><button type="button" class="kd-cb" data-kd-pick="1"><b>Другое действие</b><img src="v6/art/home-deck.svg" alt="" loading="lazy"><span>${esc(others.slice(0, 4).join(' · '))}</span></button></div>` : '';
     return k >= 2 ? one + two : one;
   }
   function render() { renderHero(); renderDeck(); }
@@ -209,7 +209,7 @@
   const presetCount = (p) => CARDS.filter((c) => !c.gap && inPreset(c, p)).length;
   function presetTiles(on) {
     return ((K && K.presets) || []).map((p) => { const n = presetCount(p); if (!n) return '';
-      return `<a class="kd-pre${on === p.id ? ' is-on' : ''}" href="#tasks" data-kd-preset="${esc(p.id)}" aria-pressed="${on === p.id}"><span class="kd-pre-img"><img src="v6/art/${esc(p.art)}.webp" alt="" loading="lazy"></span><span class="kd-pre-b"><span class="kd-pre-n">${n} ${pl(n, 'задание', 'задания', 'заданий')}</span><b>${esc(p.title)}</b><span class="kd-pre-l">${esc(p.lead)}</span></span></a>`; }).join('');
+      return `<a class="kd-pre${on === p.id ? ' is-on' : ''}" href="#tasks" data-kd-preset="${esc(p.id)}" aria-pressed="${on === p.id}"><span class="kd-pre-img"><img src="v6/art/${esc(p.art)}.svg" alt="" loading="lazy"></span><span class="kd-pre-b"><span class="kd-pre-n">${n} ${pl(n, 'задание', 'задания', 'заданий')}</span><b>${esc(p.title)}</b><span class="kd-pre-l">${esc(p.lead)}</span></span></a>`; }).join('');
   }
   function applyPreset(id) {
     const p = PRESET(id); CAT.a = 'all'; CAT.w = 'all'; CAT.v = 'all'; CAT.l = 'all'; CAT.q = ''; CAT.p = p && CAT.p !== id ? id : '';

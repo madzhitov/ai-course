@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-memory-title reads-memory-desc">
+  <title id="reads-memory-title">Память между сессиями: как агент не начинает с нуля</title>
+  <desc id="reads-memory-desc">Картотека хранит страницы нескольких сессий. Четыре разделителя выглядывают из коробки, один жёлтый язычок отмечает страницу, с которой продолжить.</desc>
+  <path d="M61 198 H300 M77 198 V213 M284 198 V213" fill="none"/>
+  <rect x="144" y="44" width="67" height="110" rx="4" fill="#FBF8F1"/>
+  <rect x="108" y="85" width="54" height="93" rx="4" fill="#FBF8F1"/>
+  <rect x="207" y="85" width="54" height="93" rx="4" fill="#FBF8F1"/>
+  <rect x="126" y="65" width="112" height="111" rx="5" fill="#FFFFFF"/>
+  <rect x="156" y="55" width="42" height="12" rx="3" fill="#F2B930"/>
+  <path d="M143 88 H218 M143 102 H209 M143 116 H219" fill="none"/>
+  <path d="M91 125 H273 L265 198 H99 Z" fill="#FBF8F1"/>
+  <path d="M91 125 L115 112 H126 M273 125 L253 112 H238" fill="none"/>
+  <rect x="153" y="154" width="58" height="25" rx="4" fill="#FFFFFF"/>
+  <path d="M166 166 H198 M111 185 H126" fill="none"/>
+</svg>

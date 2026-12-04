@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-git-packages-keys-spec-title reads-git-packages-keys-spec-desc">
+  <title id="reads-git-packages-keys-spec-title">Git, пакеты, ключи и ТЗ: на чём держится любой проект</title>
+  <desc id="reads-git-packages-keys-spec-desc">В рабочем ящике стоят история версий, список задания и пакет зависимостей. Жёлтый ключ висит на закреплённом на коробке крючке.</desc>
+  <path d="M58 198 H305 M74 198 V213 M289 198 V213" fill="none"/>
+  <rect x="85" y="62" width="93" height="121" rx="5" fill="#FBF8F1"/>
+  <path d="M107 154 V91 M107 119 C107 108 146 117 146 99" fill="none"/>
+  <circle cx="107" cy="86" r="5" fill="#FFFFFF"/>
+  <circle cx="146" cy="94" r="5" fill="#FFFFFF"/>
+  <circle cx="107" cy="159" r="5" fill="#FFFFFF"/>
+  <rect x="153" y="86" width="81" height="104" rx="5" fill="#FFFFFF"/>
+  <path d="M166 105 H177 V116 H166 Z M185 109 H219 M166 129 H177 V140 H166 Z M185 133 H216 M166 157 H214" fill="none"/>
+  <rect x="225" y="139" width="61" height="59" rx="4" fill="#FBF8F1"/>
+  <path d="M225 154 H286 M254 139 V158 H265 V139" fill="none"/>
+  <path d="M269 132 V120 Q269 114 275 114 Q281 114 281 120 V127" fill="none"/>
+  <path d="M279 141.165 A10 10 0 1 0 271 141.165 V166 H282 V161 H279 V156 H282 V151 H279 Z" fill="#F2B930"/>
+  <circle cx="275" cy="132" r="3" fill="#FFFFFF"/>
+  <path d="M76 177 H224 V198 H76 Z" fill="#FFFFFF"/>
+</svg>

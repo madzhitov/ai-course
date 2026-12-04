@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="solutions-title solutions-desc">
+  <title id="solutions-title">Решения. Карточка готового результата</title>
+  <desc id="solutions-desc">Алёша выглядывает из-за белого листа и держит его двумя руками. Лист опирается на стол, на нём одна жёлтая отметка с галочкой: маленькое дело уже получилось.</desc>
+
+<!-- Голова, очки, вихры и руки из concept-3, без изменения характера. -->
+<g transform="translate(80 16)">
+  <path d="M34 109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 Z" fill="#FBF8F1" />
+<path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none" />
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#FBF8F1" />
+<path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none" />
+<g class="glasses"><path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none" /></g>
+</g>
+<!-- Лист стоит на столе; прямые края и одинаковые скругления. -->
+<path d="M57 247 H241"/>
+<rect x="76" y="125" width="146" height="122" rx="8" fill="#FFFFFF"/>
+<path d="M96 149 H139 M96 175 H128 M96 187 H146 M96 221 H169"/>
+<circle cx="184" cy="174" r="16" fill="#F2B930"/>
+<path d="M177 174 L182 179 L191 168"/>
+<g transform="translate(80 16)">
+ <g transform="rotate(-6 25 108)">
+  <path d="M18 110 L17 105 Q16 100 20 99 Q23 94 27 98 Q33 96 34 102 L33 110 Q32 117 26 117 L23 117 Q18 117 18 110 Z" fill="#FBF8F1"/>
+  <path d="M22 102 L23 110 M28 102 V110"/>
+</g>
+ <g transform="translate(120 0) scale(-1 1)"><g transform="rotate(-6 25 108)">
+  <path d="M18 110 L17 105 Q16 100 20 99 Q23 94 27 98 Q33 96 34 102 L33 110 Q32 117 26 117 L23 117 Q18 117 18 110 Z" fill="#FBF8F1"/>
+  <path d="M22 102 L23 110 M28 102 V110"/>
+</g></g>
+</g>
+
+</svg>

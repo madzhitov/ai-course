@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" height="100%" preserveAspectRatio="xMidYMid meet"><defs>
-<radialGradient id="vs" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#D9E1F2"/><stop offset="0.45" stop-color="#5A6F9E"/><stop offset="1" stop-color="#1F2F5C"/></radialGradient>
-<radialGradient id="vw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#E4E5EA"/><stop offset="1" stop-color="#A9ABB4"/></radialGradient>
-<linearGradient id="vl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9CBD3"/></linearGradient>
-<linearGradient id="vo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FA2D1"/><stop offset="1" stop-color="#2C3E73"/></linearGradient>
-<radialGradient id="sh" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#16161A" stop-opacity="0.18"/><stop offset="1" stop-color="#16161A" stop-opacity="0"/></radialGradient>
-</defs><ellipse cx="200" cy="224" rx="130" ry="15" fill="url(#sh)"/><rect x="104" y="80" width="192" height="136" rx="16" fill="url(#vl)"/><rect x="104" y="80" width="26" height="136" rx="10" fill="url(#vo)"/><rect x="150" y="112" width="110" height="10" rx="5" fill="#D4D6DD"/><rect x="150" y="136" width="84" height="10" rx="5" fill="#D4D6DD"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="trail-everyday-title trail-everyday-desc">
+  <title id="trail-everyday-title">ИИ каждый день. Время на маленькое дело</title>
+  <desc id="trail-everyday-desc">Тёплая кружка стоит на блюдце. Над ней два свободных завитка пара, на нитке висит жёлтая чайная бирка. Спокойный повседневный предмет, как в мастерской Алёши.</desc>
+
+<!-- Два несовпадающих завитка вместо графической спирали-логотипа. -->
+<path d="M157 82 C146 72 168 70 158 57 C148 44 157 37 162 31 M184 80 C194 69 179 59 185 48"/>
+<!-- Ручка за корпусом: белая плоская заливка. -->
+<path d="M217 117 C241 108 254 120 253 133 C252 150 233 160 214 153 L215 142 C228 147 240 140 241 132 C242 124 232 120 216 127 Z" fill="#FFFFFF"/>
+<!-- Общая ось чашки и блюдца; задний край блюдца скрыт корпусом. -->
+<ellipse cx="171" cy="185" rx="72" ry="13" fill="#FFFFFF"/>
+<path d="M124 110 A47 8 0 0 1 218 110 L213 164 C211 187 131 187 129 164 Z" fill="#FFFFFF"/>
+<path d="M124 110 A47 8 0 0 0 218 110"/>
+<!-- Нить и бирка: единственная капля цвета. -->
+<path d="M194 117 C203 126 204 134 201 143"/>
+<path d="M197 143 H205 L208 146 V160 H194 V146 Z" fill="#F2B930"/>
+
+</svg>

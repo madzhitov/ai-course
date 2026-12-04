@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="role-student-title role-student-desc">
+  <title id="role-student-title">Учёба</title>
+  <desc id="role-student-desc">Академическая шапочка лежит на трёх книгах, стопка стоит на столе. Жёлтая кисточка свисает с закреплённого шнура.</desc>
+  <path d="M68 195 H295 M84 195 V210 M279 195 V210" fill="none"/>
+  <rect x="100" y="174" width="158" height="21" rx="4" fill="#FBF8F1"/>
+  <path d="M112 174 V195 M121 188 H249" fill="none"/>
+  <rect x="109" y="151" width="153" height="23" rx="4" fill="#FFFFFF"/>
+  <path d="M121 151 V174 M130 167 H253" fill="none"/>
+  <rect x="99" y="128" width="155" height="23" rx="4" fill="#FBF8F1"/>
+  <path d="M111 128 V151 M120 144 H245" fill="none"/>
+  <path d="M143 97 V124 Q181 143 219 124 V97 Z" fill="#FFFFFF"/>
+  <path d="M113 88 L181 60 L249 88 L181 116 Z" fill="#FBF8F1"/>
+  <path d="M181 88 L238 99 V144" fill="none"/>
+  <circle cx="181" cy="88" r="3" fill="#FFFFFF"/>
+  <path d="M238 142 Q245 142 246 149 L248 161 H229 L231 149 Q232 142 238 142 Z" fill="#F2B930"/>
+</svg>

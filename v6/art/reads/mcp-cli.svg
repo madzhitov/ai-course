@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-mcp-cli-title reads-mcp-cli-desc">
+  <title id="reads-mcp-cli-title">MCP и CLI: как ИИ работает с вашими файлами и сервисами</title>
+  <desc id="reads-mcp-cli-desc">Терминал на ноутбуке соединён настоящим проводом с файловым ящиком. Жёлтая вилка входит в разъём, оба инструмента стоят на общем столе.</desc>
+  <path d="M57 199 H307 M73 199 V214 M291 199 V214" fill="none"/>
+  <rect x="66" y="105" width="129" height="84" rx="6" fill="#FFFFFF"/>
+  <path d="M74 115 H187 V177 H74 Z" fill="#FBF8F1"/>
+  <path d="M56 189 H205 L199 199 H62 Z" fill="#FFFFFF"/>
+  <path d="M85 130 L94 137 L85 144 M105 145 H126 M85 161 H149" fill="none"/>
+  <path d="M240 129 V118 H264 L271 125 H295 V199 H236 V129 Z" fill="#FBF8F1"/>
+  <path d="M247 140 H284 M247 153 H277 M247 184 H284" fill="none"/>
+  <rect x="230" y="161" width="13" height="18" rx="3" fill="#F2B930"/>
+  <path d="M243 166 H250 M243 173 H250" fill="none"/>
+  <path d="M195 155 C214 155 211 170 230 170" fill="none"/>
+</svg>

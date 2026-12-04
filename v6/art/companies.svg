@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="companies-title companies-desc">
+  <title id="companies-title">Вместе обсудить задачу</title>
+  <desc id="companies-desc">Три человека сидят вокруг рабочего стола. На столешнице лежат листы и одна жёлтая карточка; видимые ножки стола и стульев стоят на общей опоре.</desc>
+  <path d="M71 160 V209 M102 161 V209 M253 160 V209 M285 160 V209" fill="none"/>
+  <rect x="64" y="126" width="41" height="57" rx="8" fill="#FFFFFF"/>
+  <rect x="253" y="126" width="41" height="57" rx="8" fill="#FFFFFF"/>
+  <path d="M84 122 Q70 123 67 144 L68 178 H112 L106 142 Q102 125 94 122 Z" fill="#FBF8F1"/>
+  <path d="M66 102 Q63 80 81 76 Q100 73 104 94 L102 109 Q95 127 83 127 Q70 123 66 102 Z" fill="#FFFFFF"/>
+  <path d="M66 95 Q77 84 84 90 Q94 95 103 94 M76 103 V104 M93 103 V104 M79 115 Q86 120 93 114" fill="none"/>
+  <path d="M268 122 Q254 124 250 142 L245 178 H289 L290 144 Q287 125 277 122 Z" fill="#FBF8F1"/>
+  <path d="M251 95 Q249 76 270 76 Q291 76 292 97 L289 112 Q282 126 271 127 Q255 125 251 109 Z" fill="#FFFFFF"/>
+  <path d="M251 95 Q261 91 266 84 Q278 94 292 95 M260 103 V104 M280 103 V104 M264 115 Q271 120 278 114" fill="none"/>
+  <g transform="translate(115 11)"><path d="M34 155 V109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 V155 Z" fill="#FBF8F1"/>
+  <path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none"/>
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#FBF8F1"/>
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/>
+  <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/>
+  </g><path d="M86 147 L120 164 L115 174 L82 159 Z M270 147 L237 164 L242 174 L278 159 Z" fill="#FBF8F1"/>
+  <rect x="87" y="165" width="184" height="13" rx="4" fill="#FFFFFF"/>
+  <path d="M105 178 V209 M253 178 V209" fill="none"/>
+  <path d="M130 154 H166 L176 165 H140 Z" fill="#FFFFFF"/>
+  <path d="M199 154 H225 L239 165 H211 Z" fill="#F2B930"/>
+  <path d="M54 209 H306" fill="none"/>
+</svg>

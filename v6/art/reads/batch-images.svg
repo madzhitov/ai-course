@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-batch-images-title reads-batch-images-desc">
+  <title id="reads-batch-images-title">32 иллюстрации за ночь: пакетная генерация через Codex</title>
+  <desc id="reads-batch-images-desc">Алёша отбирает изображения на листе с шестью пробами. Лист стоит на столе, одна рамка жёлтая. Небольшие сюжеты нарисованы линиями внутри рамок.</desc>
+  <g transform="translate(42 14)"><path d="M34 181 V109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 V181 Z" fill="#FBF8F1"/>
+  <path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none"/>
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#FBF8F1"/>
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/>
+  <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/>
+  </g><path d="M61 195 H303 M77 195 V210 M287 195 V210" fill="none"/>
+  <rect x="153" y="54" width="133" height="141" rx="7" fill="#FFFFFF"/>
+  <rect x="166" y="70" width="48" height="31" rx="3" fill="#FBF8F1"/>
+  <rect x="225" y="70" width="48" height="31" rx="3" fill="#FFFFFF"/>
+  <rect x="166" y="110" width="48" height="31" rx="3" fill="#FFFFFF"/>
+  <rect x="225" y="110" width="48" height="31" rx="3" fill="#F2B930"/>
+  <rect x="166" y="150" width="48" height="31" rx="3" fill="#FBF8F1"/>
+  <rect x="225" y="150" width="48" height="31" rx="3" fill="#FFFFFF"/>
+  <path d="M172 94 L184 80 L191 89 L197 84 L209 95 M238 79 H258 V92 H238 Z M258 82 Q267 80 265 86 Q264 91 258 89 M174 130 L190 117 L206 130 M179 126 V136 H201 V126 M240 134 V119 L258 126 Z M177 158 H202 V175 H177 Z M181 162 H198 M238 170 Q249 152 261 170 M243 168 V174 H255 V168" fill="none"/>
+  <g transform="translate(144 144)"><path d="M0 5 Q-1 0 3 0 Q7 -4 10 0 Q15 -2 16 4 L16 12 Q15 18 9 18 H6 Q1 18 1 12 Z" fill="#FBF8F1"/>
+  <path d="M5 4 V11 M11 4 V11" fill="none"/>
+  </g>
+</svg>

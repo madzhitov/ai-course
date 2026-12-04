@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="main-path-title main-path-desc">
+  <title id="main-path-title">Главный Путь. Можно начать с одной ступени</title>
+  <desc id="main-path-desc">Алёша спокойно сидит на первой ступени, опираясь на руки. Четыре ступени ведут к окну собственного приложения. Маленькая жёлтая точка отмечает ближайший шаг.</desc>
+
+<!-- Один подъём без пьедестала и флага: результатом станет своё приложение. -->
+<path d="M45 216 V155 H133 V130 H190 V104 H244 V77 H303 V216 Z" fill="#FBF8F1"/>
+<!-- Окно приложения простое и не содержит технических терминов. -->
+<rect x="251" y="29" width="50" height="48" rx="7" fill="#FFFFFF"/>
+<path d="M251 43 H301 M259 36 H264 M260 53 H279 M260 62 H289"/>
+<circle cx="158.5" cy="130" r="7.5" fill="#F2B930"/>
+<!-- Сидящая поза дословно из concept-3-sit, без старой белой карточки. -->
+<g transform="translate(34 47)">
+<g class="arms" fill="#FBF8F1">
+  <path d="M40 74 Q36 83 34 92 L29 103 L36 106 L43 94 L48 80 Z" />
+  <path d="M75 75 L82 79 L86 92 L91 103 L84 106 L78 95 L72 82 Z" />
+</g>
+
+
+
+<path d="M46 99 Q59 102 73 99 L78 105 Q76 109 69 110 H49 Q43 108 46 99 Z" fill="#FBF8F1" />
+
+<g class="shin shin-b">
+  <path d="M71 119 Q76 114 81 119 L80 142 L71 142 Z" fill="#FBF8F1" />
+  <path d="M71 141 H80 L82 146 L90 147 Q94 148 94 151 Q93 153 89 153 L71 151 Q68 150 70 146 Z" fill="#FFFFFF" />
+</g>
+
+<g class="thigh thigh-b">
+  <path d="M61 102 Q67 101 73 107 L80 115 Q83 120 79 123 L71 123 L65 116 L57 111 Z" fill="#FBF8F1" />
+</g>
+
+<g class="shin shin-f">
+  <path d="M48 121 Q53 116 58 121 L54 144 L45 143 Z" fill="#FBF8F1" />
+  <path d="M45 142 L54 143 L54 148 L61 151 Q64 153 62 155 Q61 157 57 156 L41 153 Q38 152 40 148 Z" fill="#FFFFFF" />
+</g>
+
+<g class="thigh thigh-f">
+  <path d="M46 102 Q51 100 57 104 L60 113 Q61 119 57 124 L49 124 L44 114 Q41 107 46 102 Z" fill="#FBF8F1" />
+</g>
+
+
+
+<path d="M52 64 Q60 68 69 64 Q78 67 82 77 L75 82 L74 101 Q61 106 45 102 L44 82 L38 78 Q41 68 52 64 Z" fill="#FBF8F1" />
+
+<path d="M52 66 Q60 76 69 66 M40 77 L45 79 M75 78 L80 76 M49 97 Q60 99 70 97" fill="none" />
+
+
+
+<g class="hands" fill="#FBF8F1">
+  <path d="M30 101 L36 103 L37 105 L40 106 Q42 107 40 109 L35 107 L32 111 Q30 113 27 112 L20 110 Q18 109 20 107 L26 104 Z" />
+  <path d="M25 107 L23 110 M29 108 L27 111 M32 108 L31 110" fill="none" />
+  <path d="M90 101 L84 103 L83 105 L80 106 Q78 107 80 109 L85 107 L88 111 Q90 113 93 112 L100 110 Q102 109 100 107 L94 104 Z" />
+  <path d="M95 107 L97 110 M91 108 L93 111 M88 108 L89 110" fill="none" />
+</g>
+
+
+
+<g class="head" transform="translate(16 0) scale(.7)" stroke-width="3.142857142857143">
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#FBF8F1" />
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none" />
+  <g class="glasses">
+    <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none" />
+  </g>
+</g>
+
+</g>
+
+</svg>

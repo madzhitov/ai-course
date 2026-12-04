@@ -12,7 +12,7 @@
    "checked": "2026-11-13",
    "date": "2026-11-21",
    "url": "/pochitat/kak-ya-rabotayu/ai-setup.html",
-   "cover": "v6/art/trail-claude.webp"
+   "cover": "v6/art/reads/ai-setup.svg"
   },
   {
    "id": "agent-roles",
@@ -25,7 +25,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/kak-ya-rabotayu/agent-roles.html",
-   "cover": "v6/art/role-owner.webp"
+   "cover": "v6/art/reads/agent-roles.svg"
   },
   {
    "id": "subagents",
@@ -38,7 +38,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/kak-ya-rabotayu/subagents.html",
-   "cover": "v6/art/role-project.webp"
+   "cover": "v6/art/reads/subagents.svg"
   },
   {
    "id": "memory",
@@ -51,7 +51,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/kak-ya-rabotayu/memory.html",
-   "cover": "v6/art/notebook.webp"
+   "cover": "v6/art/reads/memory.svg"
   },
   {
    "id": "batch-images",
@@ -64,7 +64,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/kak-ya-rabotayu/batch-images.html",
-   "cover": "v6/art/home-deck.webp"
+   "cover": "v6/art/reads/batch-images.svg"
   },
   {
    "id": "safety",
@@ -77,7 +77,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/kak-ya-rabotayu/safety.html",
-   "cover": "v6/art/role-specialist.webp"
+   "cover": "v6/art/reads/safety.svg"
   },
   {
    "id": "ai-law",
@@ -88,7 +88,7 @@
    "checked": "2026-11-21",
    "date": "2026-11-21",
    "url": "/pochitat/gaidy/ai-law.html",
-   "cover": "v6/art/knowledge.webp"
+   "cover": "v6/art/reads/ai-law.svg"
   },
   {
    "id": "kabinet-ai",
@@ -99,7 +99,7 @@
    "checked": "2026-11-21",
    "date": "2026-11-21",
    "url": "/pochitat/obzory/kabinet-ai.html",
-   "cover": "v6/art/seller-path.webp"
+   "cover": "v6/art/reads/kabinet-ai.svg"
   },
   {
    "id": "izmeneniya",
@@ -110,7 +110,7 @@
    "checked": "2026-11-21",
    "date": "2026-11-21",
    "url": "/pochitat/izmeneniya/",
-   "cover": "v6/art/task.webp"
+   "cover": "v6/art/reads/izmeneniya.svg"
   },
   {
    "id": "creative-stack-2026",
@@ -121,7 +121,7 @@
    "checked": "2026-11-27",
    "date": "2026-11-27",
    "url": "/pochitat/gaidy/creative-stack-2026.html",
-   "cover": "v6/art/trail-projects.webp"
+   "cover": "v6/art/reads/creative-stack-2026.svg"
   },
   {
    "id": "how-the-web-works",
@@ -132,7 +132,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/how-the-web-works.html",
-   "cover": "v6/art/lesson.webp"
+   "cover": "v6/art/reads/how-the-web-works.svg"
   },
   {
    "id": "data-api-login",
@@ -143,7 +143,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/data-api-login.html",
-   "cover": "v6/art/knowledge.webp"
+   "cover": "v6/art/reads/data-api-login.svg"
   },
   {
    "id": "git-packages-keys-spec",
@@ -154,7 +154,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/git-packages-keys-spec.html",
-   "cover": "v6/art/role-creator.webp"
+   "cover": "v6/art/reads/git-packages-keys-spec.svg"
   },
   {
    "id": "code-to-product",
@@ -165,7 +165,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/code-to-product.html",
-   "cover": "v6/art/icon-puti.webp"
+   "cover": "v6/art/reads/code-to-product.svg"
   },
   {
    "id": "prototype-to-product",
@@ -176,7 +176,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/prototype-to-product.html",
-   "cover": "v6/art/role-specialist.webp"
+   "cover": "v6/art/reads/prototype-to-product.svg"
   },
   {
    "id": "mcp-cli",
@@ -187,7 +187,7 @@
    "checked": "2026-11-29",
    "date": "2026-11-29",
    "url": "/pochitat/gaidy/mcp-cli.html",
-   "cover": "v6/art/fw-card.webp"
+   "cover": "v6/art/reads/mcp-cli.svg"
   }
  ]
 }
