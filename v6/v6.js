@@ -281,6 +281,35 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       <button class="v6b" type="submit">Подобрать</button>
     </form><div class="v6-results" hidden aria-live="polite"></div>`;
   // ---------- главная: «Кто это собирает» (тексты из CONTENT.md ТЗ) ----------
+  // ---------- Главная: «Как это выглядит на деле» и сообщество (04.12.2026) ----------
+  // Примеры — учебные, из шагов заданий (v6/data/home-examples.json, у файла своя честная пометка note).
+  // Сообщество — только то, что есть: канал и приглашение показать свой результат. Без выдуманных отзывов и чисел.
+  function examplesBlock(X) {
+    if (!X || !(X.tabs || []).length) return '';
+    const tab = (t) => {
+      const u = unitById(t.unit);
+      const res = t.type === 'bars'
+        ? `<div class="v6x-bars">${t.rows.map((r) => `<div class="v6x-bar${r.negative ? ' is-neg' : ''}"><span class="v6x-bn">${e(r.name)}</span><span class="v6x-bt"><i style="width:${Math.max(4, Math.min(100, r.pct))}%"></i></span><b>${e(r.value)}</b></div>`).join('')}</div>${t.calc ? `<p class="v6x-calc">${e(t.calc)}</p>` : ''}`
+        : `<div class="v6x-doc"><b>${e(t.name || '')}</b>${t.role ? `<span class="v6-meta">${e(t.role)}</span>` : ''}<ul>${(t.points || []).map((x) => `<li>${e(x)}</li>`).join('')}</ul>${t.note ? `<p class="v6x-calc">${e(t.note)}</p>` : ''}</div>`;
+      return `<div class="v6x-pane" role="tabpanel" id="v6x-${e(t.id)}" aria-labelledby="v6x-t-${e(t.id)}"${t === X.tabs[0] ? '' : ' hidden'}>
+        <div class="v6x-in"><p class="v6x-take">${e(t.take || '')}</p>
+          <p class="v6x-h">На входе</p><ul class="v6x-list">${(t.input || []).map((x) => `<li>${e(x)}</li>`).join('')}</ul>
+          ${t.process ? `<p class="v6x-h">Что делали</p><p class="v6x-p">${e(t.process)}</p>` : ''}
+          ${u ? `<button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-example')">Сделать на своих данных <i aria-hidden="true">→</i></button>` : ''}</div>
+        <div class="v6x-out"><span class="v6x-tag">Результат${u ? ` · ${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}` : ''}</span>${res}${t.alesha ? `<p class="v6x-al"><img src="v6/art/alesha/sticker.svg" alt="" width="40" height="40"><span>${e(t.alesha)}</span></p>` : ''}</div></div>`;
+    };
+    return `<section class="v6-sec v6x" id="v6-examples"><div class="v6-sec-head"><h2 class="v6-h2">Как это выглядит на деле</h2><p>Что человек приносит, что делает за 15–30 минут и что получает на выходе.</p></div>
+      <div class="v6x-tabs" role="tablist">${X.tabs.map((t, i) => `<button type="button" role="tab" class="v6-pill" id="v6x-t-${e(t.id)}" aria-controls="v6x-${e(t.id)}" aria-selected="${!i}" aria-pressed="${!i}" data-x="${e(t.id)}">${e(t.label)}</button>`).join('')}</div>
+      <div class="v6x-panel">${X.tabs.map(tab).join('')}</div>
+      <p class="v6-meta v6x-note">${e(X.note || '')}</p></section>`;
+  }
+  function communityBlock() {
+    return `<section class="v6-sec v6-comm"><div class="v6-comm-t"><h2 class="v6-h2">Делитесь сделанным</h2>
+        <p>В канале «Артефакты, а не сертификаты» выходят новые задания, рабочие запросы и разборы. Сделали задание — покажите результат через форму в конце задания: с вашего согласия расскажем о нём в канале, без вашего контакта.</p>
+        <div class="v6-btns"><a class="v6g-go" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" data-track="tg-click">Канал в Telegram <i aria-hidden="true">→</i></a><button type="button" class="v6b is-soft" onclick="V6.open('tasks')">Выбрать задание</button></div></div>
+      <img class="v6-comm-art" src="v6/art/alesha/adjust.svg" alt="" width="120" height="120" loading="lazy"></section>`;
+  }
+
   function authorBlock() {
     return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
       <div class="v6-author-t"><h2 class="v6-h2">Кто это собирает</h2>
@@ -372,7 +401,11 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       pre.removeAttribute('id');
       document.documentElement.classList.remove('not-home'); // неизвестный адрес (#что-то) тоже открывает главную
     } else el = shell(homeHero());
-    el.querySelectorAll('[data-g-go]').forEach((a) => { a.onclick = (ev) => { const t = document.getElementById(a.dataset.gGo); if (!t) return; ev.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); track('home-go', { to: a.dataset.gGo }); }; });
+    el.querySelectorAll('[data-g-go]').forEach((a) => { a.onclick = (ev) => { const t = document.getElementById(a.dataset.gGo); if (!t) return; ev.preventDefault(); const win = t.querySelector('.v6g-win') || t, r = win.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight * 0.5) scrollTo({ top: scrollY + r.top - 100, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      // «Попробовать сейчас»: окно часто уже на экране — ставим курсор в первое поле и коротко подсвечиваем окно, чтобы было видно, куда смотреть
+      const f = t.querySelector('input, textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 350);
+      const w = t.querySelector('.v6g-win') || t; w.classList.remove('is-ping'); void w.offsetWidth; w.classList.add('is-ping'); setTimeout(() => w.classList.remove('is-ping'), 1400);
+      track('home-go', { to: a.dataset.gGo }); }; });
     load().then(() => {
       const nReady = D.units.filter((u) => hasSteps(u) && !u.review).length;
       const nL = [...LESSONS, ...TRACK_LESSONS].filter((l) => l.content).length;
@@ -392,7 +425,16 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       tryWin(box('v6g-try'));
       const rest = box('v6-home-rest'); rest.innerHTML = '';
       rest.appendChild(startBlock());
-      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + authorBlock());
+      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
+      fetch(dataUrl('home-examples.json')).then((x) => x.ok ? x.json() : null).then((X) => {
+        const slot = document.getElementById('v6-examples-slot'); if (!slot) return;
+        slot.outerHTML = examplesBlock(X);
+        const sec = document.getElementById('v6-examples'); if (!sec) return;
+        sec.addEventListener('click', (ev) => { const b = ev.target.closest('[data-x]'); if (!b) return;
+          sec.querySelectorAll('[data-x]').forEach((x) => { const on = x === b; x.setAttribute('aria-selected', on); x.setAttribute('aria-pressed', on); });
+          sec.querySelectorAll('.v6x-pane').forEach((p) => { p.hidden = p.id !== 'v6x-' + b.dataset.x; });
+          track('home-example', { tab: b.dataset.x }); });
+      }).catch(() => { const slot = document.getElementById('v6-examples-slot'); if (slot) slot.remove(); });
     }).catch(() => fail('v6-home'));
     return el;
   }
