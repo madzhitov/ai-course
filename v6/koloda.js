@@ -6,6 +6,8 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const plural = (n, one, few, many) => { const x = n % 10, y = n % 100; return x === 1 && y !== 11 ? one : x >= 2 && x <= 4 && (y < 12 || y > 14) ? few : many; };
   const track = (n, d) => { try { umTrack(n, d); } catch (_) {} };
+  // пастель карты по аудитории (DESIGN.md 0.3: --p1 голубой, --p2 персик, --p3 мята, --p4 лаванда)
+  const TINT = { ai: '--p1', self: '--p3', seller: '--p2', marketing: '--p2', product: '--p4', teacher: '--p3', student: '--p4', pro: '--p1' };
   const ROLE = { ai: 'Для всех', self: 'Для себя', seller: 'Продажи онлайн', marketing: 'Маркетинг', product: 'Продукт и проекты', teacher: 'Учителю', student: 'Учёба', pro: 'Продвинутым' };
   const WORKROLES = [['all', 'Вся работа'], ['seller', 'Продажи онлайн'], ['marketing', 'Маркетинг'], ['product', 'Продукт и проекты']];
   // Масти действий: линия 2.2 в цвет текста, сетка 32 (направление Б концепта иллюстраций, 25.11)
@@ -60,10 +62,9 @@
   }
   // плашки карты: в ряду колоды одна, самая нужная (черновик → аудитория → без VPN); на большой карте все
   function chips(c, big, cat) {
-    const audChip = cat || aud === 'all' || (aud === 'work' && wrole === 'all') || c.grp === 'ai';
     // в каталоге (29.11) на карте ещё и уровень, если задание не «с нуля»: по нему фильтруют
     const lvChip = cat && c.lv && c.lv !== 'с нуля' && `<span class="kd-chip">${esc(c.lv)}</span>`;
-    const list = [c.review && '<span class="kd-chip is-o">черновик</span>', lvChip, audChip && `<span class="kd-chip is-o">${esc(ROLE[c.grp] || '')}</span>`, !cat && c.nv && '<span class="kd-chip">без VPN</span>'].filter(Boolean);
+    const list = [c.review && '<span class="kd-chip is-o">черновик</span>', lvChip, !cat && c.nv && '<span class="kd-chip">без VPN</span>'].filter(Boolean);
     return (big ? list : list.slice(0, cat ? 2 : 1)).join('');
   }
   function card(c, big, cat) {
@@ -72,10 +73,10 @@
       <div class="kd-t">${esc(c.t)}</div><div class="kd-r">${esc(c.r)}</div>
       <div class="kd-foot"><span>${esc(c.w || '')}</span><span>${esc(ROLE[c.grp] || '')}</span></div></div></div></div>`;
     return `<div class="kd-card${big ? ' is-big' : ''}" data-kd-card="${esc(c.id)}" role="button" tabindex="0" aria-label="${esc(c.t)}, ${c.m} ${plural(c.m, 'минута', 'минуты', 'минут')}. Перевернуть карту">
-      <div class="kd-in"><div class="kd-face kd-front">
-        <div class="kd-row"><span class="kd-min"><i class="kd-pip">${svg(c.v)}</i>${c.m}<small>мин</small></span><span class="kd-chips">${chips(c, big, cat)}</span></div>
+      <div class="kd-in"><div class="kd-face kd-front${c.t.length > 46 ? ' is-long' : ''}" style="--kd-tint:var(${TINT[c.grp] || '--p1'})">
+        <div class="kd-row"><span class="kd-for">${esc(ROLE[c.grp] || '')}</span><span class="kd-chips">${chips(c, big, cat)}</span></div>
         <div class="kd-t">${esc(c.t)}</div><div class="kd-r">${esc(c.r)}</div>
-        <div class="kd-foot"><span class="kd-hint">↻ Что внутри</span><a class="kd-go" href="#unit-${esc(c.id)}" data-kd-open="${esc(c.id)}">Открыть →</a></div>
+        <div class="kd-foot"><span class="kd-time">${c.m} ${plural(c.m, 'минута', 'минуты', 'минут')}</span><span class="kd-hint">↻ Что внутри</span><a class="kd-go" href="#unit-${esc(c.id)}" data-kd-open="${esc(c.id)}" aria-label="Открыть: ${esc(c.t)}">→</a></div>
       </div><div class="kd-face kd-back">${back(c)}</div></div></div>`;
   }
 

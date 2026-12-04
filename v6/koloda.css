@@ -357,3 +357,32 @@ body.v6 .lesson-content .v6-page .kd-aboutzone .kd-work h2{font-size:clamp(24px,
 .kd-cat-grid .kd-front .kd-r{-webkit-line-clamp:5}
 @media (max-width:760px){.kd-cat-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kd-cat-grid .kd-card{height:300px}}
 @media (max-width:400px){.kd-cat-grid{grid-template-columns:minmax(0,1fr)}.kd-cat-grid .kd-card{height:230px}}
+
+/* ===== Этап 4, Решения: карта по прототипу (04.12.2026, DESIGN.md 0.4 «Карточка решения») =====
+   Пастель по аудитории, сверху для кого, заголовок 24, вещь-результат, внизу время белой капсулой и кружок со стрелкой. */
+html .kd-card .kd-face { border-radius:24px !important; padding:22px !important; }
+html .kd-card .kd-front { background:var(--kd-tint, var(--p1)) !important; border:0 !important; box-shadow:none !important; transition:transform .2s ease; }
+html .kd-card:hover .kd-front { transform:translateY(-2px); }
+html .kd-front .kd-row { min-height:24px; }
+html .kd-for { font-size:14px; color:var(--text-2); font-weight:500; }
+html .kd-front .kd-chip { background:rgba(255,255,255,.7); border:0; color:var(--ink); }
+html .kd-front .kd-t { font:700 24px/1.12 var(--font-body, "Golos Text"), sans-serif; letter-spacing:-.03em; text-wrap:balance; margin-top:14px; color:var(--ink); }
+html .kd-front .kd-r { font-size:15px; color:var(--text-2); -webkit-line-clamp:5; }
+html .kd-front .kd-foot { border-top:0 !important; padding-top:0; margin-top:auto; gap:10px; font-size:14px; }
+html .kd-time { display:inline-flex; align-items:center; min-height:32px; padding:0 14px; border-radius:999px; background:var(--surface); color:var(--ink); font-weight:500; white-space:nowrap; font-variant-numeric:tabular-nums; }
+html .kd-front .kd-hint { margin-right:auto; color:var(--text-2); font-size:13px; }
+html .kd-front .kd-go { display:grid; place-items:center; width:44px; height:44px; margin:0; padding:0; border-radius:50%; background:var(--surface); color:var(--ink); font-weight:500; font-size:18px; }
+html .kd-front .kd-go:hover { background:var(--ink); color:var(--on-ink); }
+html .kd-card .kd-back { border-radius:24px !important; }
+@media (prefers-reduced-motion:reduce) { html .kd-card:hover .kd-front { transform:none; } }
+html[data-theme="dark"] .kd-front .kd-chip { background:rgba(0,0,0,.25); }
+html .kd-front .kd-hint { white-space:nowrap; }
+html .kd-front .kd-r { -webkit-line-clamp:4 !important; margin-bottom:12px; }
+html .kd-front .kd-go { color:var(--ink) !important; }
+@media (max-width:600px) { html .kd-front .kd-r { -webkit-line-clamp:2 !important; } html .kd-front .kd-t { font-size:22px; } }
+html .kd-front .kd-r, html .kd-front .kd-t, html .kd-front .kd-row { flex-shrink:0; }
+@media (max-width:600px) { html .kd-cat-grid .kd-card { height:270px; } }
+@media (min-width:601px) { html .kd-front .kd-r { -webkit-line-clamp:3 !important; } html .kd-cat-grid .kd-card { height:340px; } }
+html .kd-front.is-long .kd-r { -webkit-line-clamp:2 !important; }
+/* тёмная тема: обратная сторона карты остаётся тёмной панелью — возвращаем ей светлые значения токенов */
+html[data-theme="dark"] .kd-back { --ink:#16161A; --on-ink:#FFFFFF; --accent:#8A6410; --accent-fill:#F2B930; --accent-tint:#FFF1C9; --text-2:#55565E; --text-3:#6E6F78; --line:#E9E4D8; --surface:#FFFFFF; --surface-soft:#F6F3EA; border:1px solid #2E2E35; }
