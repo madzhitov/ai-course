@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="role-seller-title role-seller-desc">
+  <title id="role-seller-title">Продавцу</title>
+  <desc id="role-seller-desc">Алёша за прилавком, рядом пакет с ручками и чек. Пакет полностью стоит на столе, на нём маленькая жёлтая этикетка.</desc>
+  <g transform="translate(55 20)"><path d="M34 171 V109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 V171 Z" fill="#1B1B20"/>
+  <path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none"/>
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#1B1B20"/>
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/>
+  <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/>
+  </g><path d="M205 102 H266 L271 191 H200 Z" fill="#26262C"/>
+  <path d="M217 102 V89 Q217 73 235 73 Q254 73 254 89 V102" fill="none"/>
+  <rect x="222" y="133" width="26" height="21" rx="3" fill="#F2B930"/>
+  <path d="M228 143 H242" fill="none"/>
+  <path d="M163 146 H188 V191 L182 187 L176 191 L170 187 L163 191 Z" fill="#1B1B20"/>
+  <path d="M169 156 H182 M169 164 H180" fill="none"/>
+  <path d="M61 191 H297 M77 191 V206 M281 191 V206" fill="none"/>
+</svg>

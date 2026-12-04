@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="icon-puti-title icon-puti-desc">
+  <title id="icon-puti-title">Движение по шагам</title>
+  <desc id="icon-puti-desc">Четыре ровные ступени стоят на общем основании. На верхней закреплён флаг с единственным жёлтым полотнищем.</desc>
+  <path d="M48 250 V202 H96 V169 H145 V135 H194 V101 H250 V250 Z" fill="#1B1B20"/>
+  <path d="M217 101 V49" fill="none"/>
+  <path d="M217 51 Q231 45 245 51 Q257 57 270 51 V78 Q257 84 245 78 Q231 72 217 78 Z" fill="#F2B930"/>
+  <path d="M62 250 H268" fill="none"/>
+</svg>

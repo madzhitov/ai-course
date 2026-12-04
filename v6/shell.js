@@ -48,3 +48,46 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markActive); else markActive();
 })();
+
+/* Тема (04.12.2026): кнопка в подвале. Без выбора — системная; выбор хранится в localStorage «art:theme». */
+(function () {
+  'use strict';
+  var KEY = 'art:theme', root = document.documentElement;
+  var sys = function () { return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; };
+  var cur = function () { var t = root.getAttribute('data-theme'); return t === 'dark' || t === 'light' ? t : sys(); };
+  var MOON = '<path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>';
+  var SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  // рисунки в линию: тёмные копии лежат в v6/art/dark/ с теми же именами (make_dark_art.py)
+  var ART = /(^|\/)v6\/art\/(?!dark\/)([^?#]+\.svg)/, DARKART = /(^|\/)v6\/art\/dark\/([^?#]+\.svg)/;
+  function swap(img, dark) {
+    var s = img.getAttribute('src'); if (!s) return;
+    var n = dark ? s.replace(ART, '$1v6/art/dark/$2') : s.replace(DARKART, '$1v6/art/$2');
+    if (n !== s) img.setAttribute('src', n);
+  }
+  function swapAll(root) {
+    var dark = cur() === 'dark', list = (root || document).querySelectorAll ? (root || document).querySelectorAll('img[src*="v6/art/"]') : [];
+    for (var i = 0; i < list.length; i++) swap(list[i], dark);
+    if (root && root.tagName === 'IMG') swap(root, dark);
+  }
+  new MutationObserver(function (ms) {
+    if (cur() !== 'dark') return;
+    for (var i = 0; i < ms.length; i++) for (var j = 0; j < ms[i].addedNodes.length; j++) { var nd = ms[i].addedNodes[j]; if (nd.nodeType === 1) swapAll(nd); }
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  function paint() {
+    swapAll();
+    var b = document.getElementById('v6-theme'); if (!b) return;
+    var dark = cur() === 'dark', label = dark ? 'Светлая тема' : 'Тёмная тема';
+    b.setAttribute('aria-label', label);
+    b.querySelector('svg').innerHTML = dark ? SUN : MOON;
+    b.querySelector('span').textContent = label;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#v6-theme'); if (!b) return;
+    var next = cur() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (_) {}
+    paint();
+  });
+  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint); else paint();
+})();

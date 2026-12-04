@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-kabinet-ai-title reads-kabinet-ai-desc">
+  <title id="reads-kabinet-ai-title">Что уже умеет кабинет</title>
+  <desc id="reads-kabinet-ai-desc">На настольном экране карточка товара и список возможностей кабинета. Рядом стоит бумажный пакет с жёлтой этикеткой, ручки соединены с корпусом.</desc>
+  <path d="M55 199 H315 M71 199 V214 M299 199 V214" fill="none"/>
+  <path d="M143 173 V188 M165 173 V188" fill="none"/>
+  <path d="M129 199 L136 188 H172 L179 199 Z" fill="#1B1B20"/>
+  <rect x="64" y="57" width="180" height="116" rx="7" fill="#26262C"/>
+  <path d="M64 77 H244 M74 67 H90 M98 67 H104" fill="none"/>
+  <rect x="78" y="91" width="67" height="65" rx="4" fill="#1B1B20"/>
+  <path d="M93 112 H129 V143 H93 Z M102 112 V106 Q111 95 120 106 V112 M159 101 H224 M159 117 H209 M159 133 H223 M159 149 H212" fill="none"/>
+  <path d="M260 132 H302 L306 199 H256 Z" fill="#26262C"/>
+  <path d="M269 132 V121 Q269 109 281 109 Q293 109 293 121 V132" fill="none"/>
+  <rect x="269" y="154" width="24" height="20" rx="3" fill="#F2B930"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-how-the-web-works-title reads-how-the-web-works-desc">
+  <title id="reads-how-the-web-works-title">Как устроен веб: карта для тех, кто не пишет код</title>
+  <desc id="reads-how-the-web-works-desc">Окно браузера соединено проводом с серверным шкафом. Оба стоят на столе; жёлтая строка адреса показывает, с чего начинается запрос страницы.</desc>
+  <path d="M55 199 H310 M71 199 V214 M294 199 V214" fill="none"/>
+  <path d="M134 172 V189 M154 172 V189" fill="none"/>
+  <path d="M117 199 L126 189 H163 L172 199 Z" fill="#1B1B20"/>
+  <rect x="65" y="62" width="159" height="110" rx="7" fill="#26262C"/>
+  <path d="M65 88 H224" fill="none"/>
+  <rect x="94" y="71" width="112" height="9" rx="4" fill="#F2B930"/>
+  <path d="M81 72 H84" fill="none"/>
+  <path d="M81 102 H206 V155 H81 Z" fill="#1B1B20"/>
+  <path d="M93 114 H140 M93 126 H128 M153 114 H195 V143 H153 Z" fill="none"/>
+  <path d="M224 145 C245 145 222 208 247 208 Q263 208 263 199" fill="none"/>
+  <rect x="252" y="92" width="44" height="107" rx="5" fill="#1B1B20"/>
+  <rect x="260" y="105" width="28" height="21" rx="3" fill="#26262C"/>
+  <rect x="260" y="137" width="28" height="21" rx="3" fill="#26262C"/>
+  <path d="M261 181 H285 M267 115 H280 M267 147 H280" fill="none"/>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-data-api-login-title reads-data-api-login-desc">
+  <title id="reads-data-api-login-title">Где живут данные и как программы договариваются: базы, API и вход</title>
+  <desc id="reads-data-api-login-desc">Хранилище данных соединено с блоком обмена и замком. Провода входят в разъёмы, предметы стоят на столе. Одна жёлтая накладка отмечает замок доступа.</desc>
+  <path d="M59 198 H304 M75 198 V213 M288 198 V213" fill="none"/>
+  <path d="M79 111 V183 C79 203 151 203 151 183 V111 Z" fill="#1B1B20"/>
+  <ellipse cx="115" cy="111" rx="36" ry="12" fill="#26262C"/>
+  <path d="M79 137 C79 153 151 153 151 137 M79 163 C79 179 151 179 151 163" fill="none"/>
+  <path d="M151 169 H173 M222 169 H246" fill="none"/>
+  <rect x="173" y="138" width="49" height="60" rx="5" fill="#26262C"/>
+  <path d="M183 155 H212 M183 167 H199 M183 184 H212" fill="none"/>
+  <path d="M253 153 V133 Q253 113 273 113 Q293 113 293 133 V153 H284 V133 Q284 123 273 123 Q262 123 262 133 V153 Z" fill="#26262C"/>
+  <rect x="246" y="153" width="54" height="45" rx="7" fill="#F2B930"/>
+  <circle cx="273" cy="171" r="5" fill="none"/>
+  <path d="M273 176 V184" fill="none"/>
+</svg>

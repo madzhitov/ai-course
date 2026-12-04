@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="marketing-path-title marketing-path-desc">
+  <title id="marketing-path-title">Путь маркетолога</title>
+  <desc id="marketing-path-desc">Мегафон лежит на столе, опираясь на нижний край раструба и ручку. Одна жёлтая полоса выделяет его корпус.</desc>
+  <path d="M66 190 H297 M82 190 V205 M281 190 V205" fill="none"/>
+  <path d="M157 144 L181 148 L174 190 H158 Z" fill="#1B1B20"/>
+  <rect x="97" y="116" width="29" height="25" rx="5" fill="#26262C"/>
+  <path d="M120 111 L241 73 L241 187 L120 148 Z" fill="#1B1B20"/>
+  <path d="M150 101.58 L167 96.24 V162.41 L150 156.93 Z" fill="#F2B930"/>
+  <ellipse cx="241" cy="130" rx="17" ry="60" fill="#26262C"/>
+  <ellipse cx="241" cy="130" rx="8" ry="43" fill="none"/>
+  <path d="M127 122 V137 M159 178 H174" fill="none"/>
+</svg>

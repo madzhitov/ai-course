@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="role-self-title role-self-desc">
+  <title id="role-self-title">Для себя</title>
+  <desc id="role-self-desc">Небольшой дом стоит на общей линии земли. Есть дверь, ступенька и цветок в горшке. Одно окно наполнено жёлтым.</desc>
+  <path d="M61 199 H300" fill="none"/>
+  <path d="M230 90 V50 H247 V103 Z" fill="#26262C"/>
+  <path d="M98 103 L181 48 L265 103 V199 H98 Z" fill="#1B1B20"/>
+  <path d="M98 103 L83 113 M265 103 L279 113" fill="none"/>
+  <rect x="164" y="132" width="37" height="67" rx="3" fill="#26262C"/>
+  <circle cx="191" cy="168" r="2" fill="none"/>
+  <rect x="115" y="127" width="30" height="35" rx="3" fill="#26262C"/>
+  <path d="M130 127 V162 M115 144 H145" fill="none"/>
+  <rect x="220" y="127" width="29" height="35" rx="3" fill="#F2B930"/>
+  <path d="M234.5 127 V162 M220 144 H249" fill="none"/>
+  <path d="M155 199 V206 H211 V199 Z" fill="#26262C"/>
+  <path d="M72 176 Q68 158 75 146" fill="none"/>
+  <path d="M75 159 Q60 156 59 146 Q72 143 75 159 Z M74 156 Q86 154 88 143 Q76 141 74 156 Z" fill="#1B1B20"/>
+  <path d="M60 176 H85 L81 199 H64 Z" fill="#26262C"/>
+</svg>

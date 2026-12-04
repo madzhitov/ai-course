@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="seller-path-title seller-path-desc">
+  <title id="seller-path-title">От товара к своему бренду</title>
+  <desc id="seller-path-desc">Посылка, карточка товара и фирменный пакет стоят на трёх последовательных ступенях. На пакете одна жёлтая бирка.</desc>
+  <path d="M54 209 V185 H132 V157 H210 V129 H304 V209 Z" fill="#1B1B20"/>
+  <rect x="71" y="138" width="48" height="47" rx="3" fill="#26262C"/>
+  <path d="M95 138 V185 M72 151 H118" fill="none"/>
+  <rect x="150" y="91" width="44" height="66" rx="5" fill="#26262C"/>
+  <rect x="159" y="101" width="26" height="27" rx="3" fill="#1B1B20"/>
+  <path d="M159 139 H185 M159 147 H176" fill="none"/>
+  <path d="M233 61 H282 L286 129 H229 Z" fill="#26262C"/>
+  <path d="M242 61 V51 Q242 33 257 33 Q273 33 273 51 V61" fill="none"/>
+  <path d="M264 63 L269 80" fill="none"/>
+  <path d="M264 79 H276 V98 H260 V83 Z" fill="#F2B930"/>
+  <circle cx="268" cy="85" r="1.8" fill="none"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="reads-izmeneniya-title reads-izmeneniya-desc">
+  <title id="reads-izmeneniya-title">Что изменилось</title>
+  <desc id="reads-izmeneniya-desc">Перекидной настольный календарь стоит рядом со сложенной газетой. Одна жёлтая дата отмечает изменение; видны кольца и опора календаря.</desc>
+  <path d="M61 198 H302 M77 198 V213 M286 198 V213" fill="none"/>
+  <path d="M234 72 L267 198 H247 L222 96 Z" fill="#1B1B20"/>
+  <rect x="88" y="69" width="151" height="129" rx="6" fill="#26262C"/>
+  <path d="M88 102 H239" fill="none"/>
+  <rect x="115" y="59" width="9" height="24" rx="4" fill="#1B1B20"/>
+  <rect x="203" y="59" width="9" height="24" rx="4" fill="#1B1B20"/>
+  <rect x="107" y="116" width="27" height="24" rx="3" fill="#1B1B20"/>
+  <rect x="150" y="116" width="27" height="24" rx="3" fill="#F2B930"/>
+  <rect x="193" y="116" width="27" height="24" rx="3" fill="#1B1B20"/>
+  <rect x="107" y="154" width="27" height="24" rx="3" fill="#1B1B20"/>
+  <rect x="150" y="154" width="27" height="24" rx="3" fill="#1B1B20"/>
+  <rect x="193" y="154" width="27" height="24" rx="3" fill="#1B1B20"/>
+  <path d="M226 156 H284 L291 198 H232 Z" fill="#26262C"/>
+  <path d="M239 166 H275 M241 176 H278 M242 186 H262" fill="none"/>
+</svg>

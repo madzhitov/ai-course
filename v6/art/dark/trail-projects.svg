@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="trail-projects-title trail-projects-desc">
+  <title id="trail-projects-title">Мини-проекты за один час</title>
+  <desc id="trail-projects-desc">Песочные часы стоят на деревянном основании. Жёлтая горка песка лежит на дне нижней колбы; тонкая струйка доходит до неё.</desc>
+  <path d="M88 198 H273" fill="none"/>
+  <rect x="121" y="61" width="117" height="13" rx="5" fill="#1B1B20"/>
+  <rect x="120" y="184" width="119" height="14" rx="5" fill="#1B1B20"/>
+  <path d="M129 74 V184 M230 74 V184" fill="none"/>
+  <path d="M141 74 H218 C218 101 201 107 186 123 C201 137 218 150 218 184 H141 C141 150 158 137 173 123 C158 107 141 101 141 74 Z" fill="#26262C"/>
+  <path d="M151 174 Q170 173 179 158 Q190 173 209 174 V184 H151 Z" fill="#F2B930"/>
+  <path d="M179 125 V155 M151 87 Q179 94 208 87" fill="none"/>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="trail-vibe-title trail-vibe-desc">
+  <title id="trail-vibe-title">Приложение как подарок</title>
+  <desc id="trail-vibe-desc">Закрытая подарочная коробка стоит на столе. Бант прикреплён к крышке, жёлтая лента проходит от крышки до дна.</desc>
+  <path d="M67 196 H298 M83 196 V211 M282 196 V211" fill="none"/>
+  <rect x="109" y="109" width="142" height="87" rx="5" fill="#26262C"/>
+  <rect x="173" y="109" width="14" height="87" rx="0" fill="#F2B930"/>
+  <path d="M180 96 C149 95 129 79 141 66 C154 54 177 74 180 96 Z" fill="#1B1B20"/>
+  <path d="M180 96 C209 94 231 78 220 65 C207 52 183 74 180 96 Z" fill="#1B1B20"/>
+  <rect x="103" y="96" width="154" height="19" rx="5" fill="#26262C"/>
+  <rect x="174" y="89" width="13" height="14" rx="4" fill="#1B1B20"/>
+</svg>

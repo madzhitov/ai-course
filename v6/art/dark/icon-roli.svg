@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="icon-roli-title icon-roli-desc">
+  <title id="icon-roli-title">Выбрать свою роль</title>
+  <desc id="icon-roli-desc">Три портретные карточки стоят на полке. У людей разные причёски и занятия; в средней карточке Алёша. Жёлтая метка выделяет один выбор.</desc>
+  <path d="M24 236 H280" fill="none"/>
+  <rect x="30" y="84" width="72" height="152" rx="8" fill="#1B1B20"/>
+  <path d="M44 219 V188 Q48 174 65 174 Q82 174 88 188 V219 Z" fill="#26262C"/>
+  <path d="M45 132 Q43 106 66 106 Q88 109 85 134 V151 Q81 173 65 174 Q47 170 45 151 Z" fill="#26262C"/>
+  <path d="M45 132 Q61 131 68 117 Q73 130 85 134 M55 144 V145 M76 144 V145 M59 159 Q66 164 72 158 M54 188 L65 200 L77 188" fill="none"/>
+  <rect x="199" y="92" width="72" height="144" rx="8" fill="#1B1B20"/>
+  <path d="M212 218 V188 Q217 175 235 175 Q251 175 258 188 V218 Z" fill="#26262C"/>
+  <path d="M214 135 Q210 111 235 111 Q260 112 257 141 L252 160 Q246 176 233 175 Q218 173 214 155 Z" fill="#26262C"/>
+  <path d="M214 137 Q222 119 232 130 Q246 120 257 139 M224 145 V146 M245 145 V146 M228 161 Q235 166 242 159 M225 185 V197 H245 V185" fill="none"/>
+  <rect x="109" y="49" width="82" height="187" rx="8" fill="#26262C"/>
+  <g transform="translate(86 45)"><path d="M34 173 V109 Q38 98 51 93 L63 98 L75 91 Q88 94 94 109 V173 Z" fill="#1B1B20"/>
+  <path d="M51 93 Q60 105 75 92 M38 102 L45 104 M85 100 L90 103" fill="none"/>
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#1B1B20"/>
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/>
+  <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/>
+  </g><rect x="136" y="220" width="28" height="8" rx="3" fill="#F2B930"/>
+</svg>

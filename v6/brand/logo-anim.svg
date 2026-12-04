@@ -1,0 +1,314 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="5408" height="940" viewBox="0 -720 5408 940" role="img" aria-labelledby="sbl-letters-title" class="is-playing">
+  <title id="sbl-letters-title">Артефакты. Каждая буква становится вещью, девять вещей собираются в свою «ф», знак возвращается в слово. 3,2 секунды.</title>
+  <style>
+/* One 3200 ms pass. Every letter has its own object from the early prototype.
+   The same final master path is used for the initial, central and settled ф.
+   At 1.04× its 900-unit height fits the original 940-unit word viewBox. */
+.sbl-glyph { opacity: 1; }
+.sbl-object { opacity: 0; }
+.sbl-cell, .sbl-glyph, .sbl-object { transform-origin: 0 0; }
+.is-playing .sbl-cell, .is-playing .sbl-glyph, .is-playing .sbl-object {
+  animation-duration: 3.2s;
+  animation-timing-function: cubic-bezier(.22,.75,.2,1);
+  animation-iteration-count: 1;
+  animation-fill-mode: both;
+}
+.is-playing .sbl-cell-0 { animation-name: sbl-cell-0; }
+.is-playing .sbl-glyph-0 { animation-name: sbl-glyph-0; }
+.is-playing .sbl-object-0 { animation-name: sbl-object-0; }
+@keyframes sbl-cell-0 {
+  0%, 8.125% { transform: translate(0, 0); }
+  15.625% { transform: translate(-26px, 0); }
+  43.75% { transform: translate(-26px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.0625%, 67.1875% { transform: translate(2414px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-0 {
+  0%, 8.125% { opacity: 1; transform: translate(0, 0) translate(290px, -250px) scale(1) translate(-290px, 250px); }
+  13.125% { opacity: 0; transform: translate(0, 0) translate(290px, -250px) scale(.65) translate(-290px, 250px); }
+  67.5%, 84.6875% { opacity: 0; transform: translate(0, 50px) translate(290px, -250px) scale(.9) translate(-290px, 250px); }
+  95.9375%, 100% { opacity: 1; transform: translate(0, 0) translate(290px, -250px) scale(1) translate(-290px, 250px); }
+}
+@keyframes sbl-object-0 {
+  0%, 9.53125% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  15.625% { opacity: 1; transform: translate(0, 30px) rotate(-9deg) scale(1); }
+  43.75% { opacity: 1; transform: translate(0, 30px) rotate(-9deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.0625%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-1 { animation-name: sbl-cell-1; }
+.is-playing .sbl-glyph-1 { animation-name: sbl-glyph-1; }
+.is-playing .sbl-object-1 { animation-name: sbl-object-1; }
+@keyframes sbl-cell-1 {
+  0%, 9.9375% { transform: translate(0, 0); }
+  17.4375% { transform: translate(8px, 0); }
+  44.0625% { transform: translate(8px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.2812%, 67.1875% { transform: translate(1838px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-1 {
+  0%, 9.9375% { opacity: 1; transform: translate(0, 0) translate(310px, -250px) scale(1) translate(-310px, 250px); }
+  14.9375% { opacity: 0; transform: translate(0, 0) translate(310px, -250px) scale(.65) translate(-310px, 250px); }
+  67.5%, 83.9062% { opacity: 0; transform: translate(0, 50px) translate(310px, -250px) scale(.9) translate(-310px, 250px); }
+  95.1562%, 100% { opacity: 1; transform: translate(0, 0) translate(310px, -250px) scale(1) translate(-310px, 250px); }
+}
+@keyframes sbl-object-1 {
+  0%, 11.3438% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  17.4375% { opacity: 1; transform: translate(0, -20px) rotate(5deg) scale(1); }
+  44.0625% { opacity: 1; transform: translate(0, -20px) rotate(5deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.2812%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-2 { animation-name: sbl-cell-2; }
+.is-playing .sbl-glyph-2 { animation-name: sbl-glyph-2; }
+.is-playing .sbl-object-2 { animation-name: sbl-object-2; }
+@keyframes sbl-cell-2 {
+  0%, 11.75% { transform: translate(0, 0); }
+  19.25% { transform: translate(77px, 0); }
+  44.375% { transform: translate(77px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.5%, 67.1875% { transform: translate(1297px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-2 {
+  0%, 11.75% { opacity: 1; transform: translate(0, 0) translate(265px, -250px) scale(1) translate(-265px, 250px); }
+  16.75% { opacity: 0; transform: translate(0, 0) translate(265px, -250px) scale(.65) translate(-265px, 250px); }
+  67.5%, 83.125% { opacity: 0; transform: translate(0, 50px) translate(265px, -250px) scale(.9) translate(-265px, 250px); }
+  94.375%, 100% { opacity: 1; transform: translate(0, 0) translate(265px, -250px) scale(1) translate(-265px, 250px); }
+}
+@keyframes sbl-object-2 {
+  0%, 13.1562% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  19.25% { opacity: 1; transform: translate(0, 8px) rotate(-6deg) scale(1); }
+  44.375% { opacity: 1; transform: translate(0, 8px) rotate(-6deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.5%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-3 { animation-name: sbl-cell-3; }
+.is-playing .sbl-glyph-3 { animation-name: sbl-glyph-3; }
+.is-playing .sbl-object-3 { animation-name: sbl-object-3; }
+@keyframes sbl-cell-3 {
+  0%, 13.5625% { transform: translate(0, 0); }
+  21.0625% { transform: translate(158.5px, 0); }
+  44.6875% { transform: translate(158.5px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.7188%, 67.1875% { transform: translate(768.5px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-3 {
+  0%, 13.5625% { opacity: 1; transform: translate(0, 0) translate(297.5px, -250px) scale(1) translate(-297.5px, 250px); }
+  18.5625% { opacity: 0; transform: translate(0, 0) translate(297.5px, -250px) scale(.65) translate(-297.5px, 250px); }
+  67.5%, 82.3438% { opacity: 0; transform: translate(0, 50px) translate(297.5px, -250px) scale(.9) translate(-297.5px, 250px); }
+  93.5938%, 100% { opacity: 1; transform: translate(0, 0) translate(297.5px, -250px) scale(1) translate(-297.5px, 250px); }
+}
+@keyframes sbl-object-3 {
+  0%, 14.9688% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  21.0625% { opacity: 1; transform: translate(0, -24px) rotate(8deg) scale(1); }
+  44.6875% { opacity: 1; transform: translate(0, -24px) rotate(8deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.7188%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-4 { animation-name: sbl-cell-4; }
+.is-playing .sbl-glyph-4 { animation-name: sbl-glyph-4; }
+.is-playing .sbl-object-4 { animation-name: sbl-object-4; }
+@keyframes sbl-cell-4 {
+  0%, 15.375% { transform: translate(0, 0); }
+  22.875% { transform: translate(93px, 0); }
+  45% { transform: translate(93px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.9375%, 71.875% { transform: translate(93px, 0); }
+  82.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-4 {
+  0%, 15.375% { opacity: 1; transform: translate(0, 0) translate(395px, -250px) scale(1) translate(-395px, 250px); }
+  20.375% { opacity: 0; transform: translate(0, 0) translate(395px, -250px) scale(.65) translate(-395px, 250px); }
+  52.5% { opacity: 0; transform: translate(0, 0) translate(395px, -250px) scale(.12) translate(-395px, 250px); }
+  61.875%, 71.875% { opacity: 1; transform: translate(0, 0) translate(395px, -250px) scale(1.04) translate(-395px, 250px); }
+  82.5%, 100% { opacity: 1; transform: translate(0, 0) translate(395px, -250px) scale(1) translate(-395px, 250px); }
+}
+@keyframes sbl-object-4 {
+  0%, 16.7812% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  22.875% { opacity: 1; transform: translate(0, 4px) rotate(-4deg) scale(1); }
+  45% { opacity: 1; transform: translate(0, 4px) rotate(-4deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  54.9375%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-5 { animation-name: sbl-cell-5; }
+.is-playing .sbl-glyph-5 { animation-name: sbl-glyph-5; }
+.is-playing .sbl-object-5 { animation-name: sbl-object-5; }
+@keyframes sbl-cell-5 {
+  0%, 17.1875% { transform: translate(0, 0); }
+  24.6875% { transform: translate(35px, 0); }
+  45.3125% { transform: translate(35px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.1562%, 67.1875% { transform: translate(-575px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-5 {
+  0%, 17.1875% { opacity: 1; transform: translate(0, 0) translate(290px, -250px) scale(1) translate(-290px, 250px); }
+  22.1875% { opacity: 0; transform: translate(0, 0) translate(290px, -250px) scale(.65) translate(-290px, 250px); }
+  67.5%, 82.3438% { opacity: 0; transform: translate(0, 50px) translate(290px, -250px) scale(.9) translate(-290px, 250px); }
+  93.5938%, 100% { opacity: 1; transform: translate(0, 0) translate(290px, -250px) scale(1) translate(-290px, 250px); }
+}
+@keyframes sbl-object-5 {
+  0%, 18.5938% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  24.6875% { opacity: 1; transform: translate(0, 22px) rotate(7deg) scale(1); }
+  45.3125% { opacity: 1; transform: translate(0, 22px) rotate(7deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.1562%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-6 { animation-name: sbl-cell-6; }
+.is-playing .sbl-glyph-6 { animation-name: sbl-glyph-6; }
+.is-playing .sbl-object-6 { animation-name: sbl-object-6; }
+@keyframes sbl-cell-6 {
+  0%, 19% { transform: translate(0, 0); }
+  26.5% { transform: translate(82.5px, 0); }
+  45.625% { transform: translate(82.5px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.375%, 67.1875% { transform: translate(-1137.5px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-6 {
+  0%, 19% { opacity: 1; transform: translate(0, 0) translate(296.5px, -250px) scale(1) translate(-296.5px, 250px); }
+  24% { opacity: 0; transform: translate(0, 0) translate(296.5px, -250px) scale(.65) translate(-296.5px, 250px); }
+  67.5%, 83.125% { opacity: 0; transform: translate(0, 50px) translate(296.5px, -250px) scale(.9) translate(-296.5px, 250px); }
+  94.375%, 100% { opacity: 1; transform: translate(0, 0) translate(296.5px, -250px) scale(1) translate(-296.5px, 250px); }
+}
+@keyframes sbl-object-6 {
+  0%, 20.4062% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  26.5% { opacity: 1; transform: translate(0, -10px) rotate(-8deg) scale(1); }
+  45.625% { opacity: 1; transform: translate(0, -10px) rotate(-8deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.375%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-7 { animation-name: sbl-cell-7; }
+.is-playing .sbl-glyph-7 { animation-name: sbl-glyph-7; }
+.is-playing .sbl-object-7 { animation-name: sbl-object-7; }
+@keyframes sbl-cell-7 {
+  0%, 20.8125% { transform: translate(0, 0); }
+  28.3125% { transform: translate(155px, 0); }
+  45.9375% { transform: translate(155px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.5938%, 67.1875% { transform: translate(-1675px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-7 {
+  0%, 20.8125% { opacity: 1; transform: translate(0, 0) translate(265px, -250px) scale(1) translate(-265px, 250px); }
+  25.8125% { opacity: 0; transform: translate(0, 0) translate(265px, -250px) scale(.65) translate(-265px, 250px); }
+  67.5%, 83.9062% { opacity: 0; transform: translate(0, 50px) translate(265px, -250px) scale(.9) translate(-265px, 250px); }
+  95.1562%, 100% { opacity: 1; transform: translate(0, 0) translate(265px, -250px) scale(1) translate(-265px, 250px); }
+}
+@keyframes sbl-object-7 {
+  0%, 22.2188% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  28.3125% { opacity: 1; transform: translate(0, 20px) rotate(5deg) scale(1); }
+  45.9375% { opacity: 1; transform: translate(0, 20px) rotate(5deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.5938%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+.is-playing .sbl-cell-8 { animation-name: sbl-cell-8; }
+.is-playing .sbl-glyph-8 { animation-name: sbl-glyph-8; }
+.is-playing .sbl-object-8 { animation-name: sbl-object-8; }
+@keyframes sbl-cell-8 {
+  0%, 22.625% { transform: translate(0, 0); }
+  30.125% { transform: translate(130px, 0); }
+  46.25% { transform: translate(130px, 0); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.8125%, 67.1875% { transform: translate(-2310px, 0); }
+  67.5%, 100% { transform: translate(0, 0); }
+}
+@keyframes sbl-glyph-8 {
+  0%, 22.625% { opacity: 1; transform: translate(0, 0) translate(394px, -250px) scale(1) translate(-394px, 250px); }
+  27.625% { opacity: 0; transform: translate(0, 0) translate(394px, -250px) scale(.65) translate(-394px, 250px); }
+  67.5%, 84.6875% { opacity: 0; transform: translate(0, 50px) translate(394px, -250px) scale(.9) translate(-394px, 250px); }
+  95.9375%, 100% { opacity: 1; transform: translate(0, 0) translate(394px, -250px) scale(1) translate(-394px, 250px); }
+}
+@keyframes sbl-object-8 {
+  0%, 24.0312% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.3); }
+  30.125% { opacity: 1; transform: translate(0, -22px) rotate(-5deg) scale(1); }
+  46.25% { opacity: 1; transform: translate(0, -22px) rotate(-5deg) scale(1); animation-timing-function: cubic-bezier(.55,0,.8,.4); }
+  55.8125%, 100% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .sbl-cell, .is-playing .sbl-glyph, .is-playing .sbl-object {
+    animation: none !important;
+    transform: none !important;
+  }
+  .sbl-glyph { opacity: 1; }
+  .sbl-object { opacity: 0; }
+}
+  </style>
+  <g transform="translate(0 0)">
+    <g class="sbl-cell sbl-cell-0">
+      <g class="sbl-glyph sbl-glyph-0"><path fill="#16161A" fill-rule="evenodd" d="M202.33294761226966 14.083386316910637Q145.4163339291803 14.083386316910637 105.08301755074692 -8.166613683089363Q64.74970117231355 -30.416613683089363 43.74970117231355 -69.04162321997805Q22.749701172313554 -107.66663275686673 22.749701172313554 -155.0Q22.749701172313554 -233.83336724313327 71.29139433076888 -277.79185210918723Q119.8330874892242 -321.75033697524117 222.5 -321.75033697524117H355.249561295359V-340.0Q355.249561295359 -377.1661749784484 338.3331065630016 -391.4576901123944Q321.4166518306441 -405.74920524634047 292.25029882768644 -405.74920524634047Q263.91735121541683 -405.74920524634047 250.66754195707125 -397.0410446383825Q237.41773269872567 -388.33288403042457 234.50108086808157 -370.24970117231356H52.74970117231355Q55.74970117231355 -419.99975839364566 83.16638479388018 -459.29152149057825Q110.58306841544682 -498.58328458751083 164.2915342077234 -521.3333354522107Q218.0 -544.0833863169106 297.25029882768644 -544.0833863169106Q370.08380594777424 -544.0833863169106 425.29227174005086 -522.4583767800219Q480.50073753232743 -500.83336724313324 511.54250062926 -453.2499300615227Q542.5842637261926 -405.6664928799122 542.5842637261926 -324.99961851669116V-135.0Q542.5842637261926 -93.0 544.8759568846478 -61.5Q547.1676500431032 -30.0 551.6676500431032 0.0H373.249561295359Q370.41619405222576 -14.166632756866735 368.1245517584704 -27.208027087635607Q365.83290946471493 -40.24942141840448 365.83290946471493 -61.0826487845832Q345.16621312600313 -29.83294761226965 307.95795714915835 -7.874780647679506Q270.74970117231356 14.083386316910637 202.33294761226966 14.083386316910637ZM269.75029882768644 -119.25059129485996Q295.9166518306441 -119.25059129485996 315.0831765014789 -128.58381866103866Q334.24970117231356 -137.9170460272174 344.7496312338363 -156.33357069805214Q355.249561295359 -174.75009536888686 355.249561295359 -200.0V-216.2496630247588H267.25029882768644Q241.00063580292763 -216.2496630247588 227.62583608147077 -203.20805887855812Q214.25103636001387 -190.16645473235747 214.25103636001387 -169.7501589507319Q214.25103636001387 -146.41696973210793 227.58424465241524 -132.83378051348393Q240.9174529448166 -119.25059129485996 269.75029882768644 -119.25059129485996Z"/></g>
+      <g transform="translate(290 -265)">
+        <g class="sbl-object sbl-object-0" aria-hidden="true" data-object="Письмо">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="28" height="21" rx="2"/><path d="M7 12L20 23L33 12"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(556 0)">
+    <g class="sbl-cell sbl-cell-1">
+      <g class="sbl-glyph sbl-glyph-1"><path fill="#16161A" fill-rule="evenodd" d="M42.49940234462711 200.0V-530.0H215.66733214163943V-463.91735121541683Q234.750438704641 -497.666810781376 273.58358341519727 -520.8750985491433Q312.4167281257536 -544.0833863169106 378.58348804631044 -544.0833863169106Q482.08366607081973 -544.0833863169106 539.666982449253 -477.2083958537993Q597.2502988276865 -410.33340539068803 597.2502988276865 -277.5V-257.5Q597.2502988276865 -166.16663275686673 569.0419729123644 -105.79162321997805Q540.8336469970424 -45.416613683089366 491.4586374601537 -15.666613683089365Q442.083627923265 14.083386316910637 378.58348804631044 14.083386316910637Q333.3339013166611 14.083386316910637 294.3757089216614 -4.916416584802713Q255.41751652666164 -23.916219486516063 229.50073753232743 -61.0826487845832V200.0ZM321.08317014484663 -138.58430187374734Q354.66607324904857 -138.58430187374734 380.04081574917336 -167.41735121541677Q405.4155582492981 -196.25040055708624 405.4155582492981 -257.5V-277.5Q405.4155582492981 -336.9162703473352 381.20751844451735 -364.165984236794Q356.9994786397366 -391.41569812625266 320.58317014484663 -391.41569812625266Q296.0001144426642 -391.41569812625266 275.08364063652937 -380.2491925291953Q254.1671668303946 -369.08268693213796 241.833952181361 -345.9578554197585Q229.50073753232743 -322.83302390737913 229.50073753232743 -287.74970117231356V-247.25029882768644Q229.50073753232743 -211.2503624095315 242.16726855979437 -186.8338377386968Q254.8337995872613 -162.41731306786204 275.87526385650744 -150.5008074708047Q296.9167281257536 -138.58430187374734 321.08317014484663 -138.58430187374734Z"/></g>
+      <g transform="translate(310 -265)">
+        <g class="sbl-object sbl-object-1" aria-hidden="true" data-object="Таблица">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="6" width="26" height="28" rx="2"/><path d="M7 15H33M7 24H33M17 6V34"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(1142 0)">
+    <g class="sbl-cell sbl-cell-2">
+      <g class="sbl-glyph sbl-glyph-2"><path fill="#16161A" fill-rule="evenodd" d="M171.33294761226966 0.0V-378.8323499568968H20.0V-530H510.00059765537287V-378.8323499568968H358.6676500431032V0.0Z"/></g>
+      <g transform="translate(265 -265)">
+        <g class="sbl-object sbl-object-2" aria-hidden="true" data-object="График">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 32H34M9 30V22M19 30V14M29 30V6" stroke-width="4"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(1638 0)">
+    <g class="sbl-cell sbl-cell-3">
+      <g class="sbl-glyph sbl-glyph-3"><path fill="#16161A" fill-rule="evenodd" d="M307.5 14.083386316910637Q225.2498410492681 14.083386316910637 160.87478064767953 -15.791623219978048Q96.49972024609093 -45.66663275686673 59.62471070920224 -106.08331637843337Q22.749701172313554 -166.5 22.749701172313554 -257.5V-277.5Q22.749701172313554 -366.5 57.87471070920224 -425.3750095368887Q92.99972024609093 -484.25001907377737 155.58310656300156 -514.1667026953439Q218.1664928799122 -544.0833863169106 297.5 -544.0833863169106Q436.16691251077583 -544.0833863169106 504.20860566923113 -475.5Q572.2502988276865 -406.91661368308934 572.2502988276865 -275.24970117231356V-217.24970117231356H212.91780899383514Q215.4178471413899 -186.2501589507319 227.3759759584253 -165.75038783994108Q239.3341047754607 -145.25061672915027 259.8754800324522 -135.75070574140491Q280.4168552894437 -126.25079475365955 307.5 -126.25079475365955Q343.416372076735 -126.25079475365955 362.74952314780427 -137.83397125513838Q382.08267421887354 -149.4171477566172 389.082597923764 -167.25029882768644H564.7502988276865Q549.2502988276865 -75.16677263382127 483.5836152061198 -30.541693158455317Q417.9169315845532 14.083386316910637 307.5 14.083386316910637ZM302.5 -403.74920524634047Q277.33364699704237 -403.74920524634047 257.8338949600289 -395.04103828175033Q238.33414292301543 -386.3328713171602 227.12599503220267 -369.4164356585801Q215.9178471413899 -352.5 213.91780899383514 -325.75029882768644H388.1656027573658Q387.1656027573658 -353.5 376.12408762341977 -370.6247615739021Q365.0825724894737 -387.74952314780427 346.5828204524603 -395.7493641970724Q328.0830684154468 -403.74920524634047 302.5 -403.74920524634047Z"/></g>
+      <g transform="translate(297.5 -265)">
+        <g class="sbl-object sbl-object-3" aria-hidden="true" data-object="Список">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12L10 16L16 9M6 26L10 30L16 23M23 13H33M23 27H33"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(2216 0)">
+    <g class="sbl-cell sbl-cell-4">
+      <g class="sbl-glyph sbl-glyph-4"><path fill="#16161A" fill-rule="evenodd" d="M302 -700L488 -670.5405L488 -544C675 -544 766 -478 766 -318L766 -212C766 -52 675 14 488 14L488 200L302 170.5405L302 14C115 14 24 -52 24 -212L24 -318C24 -478 115 -544 302 -544ZM302 -395L291 -395C232 -395 208 -364 208 -300L208 -230C208 -166 232 -135 291 -135L302 -135ZM488 -395L499 -395C558 -395 582 -364 582 -300L582 -230C582 -166 558 -135 499 -135L488 -135Z"/></g>
+      <g transform="translate(395 -265)">
+        <g class="sbl-object sbl-object-4" aria-hidden="true" data-object="Робот">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect fill="#F2B930" x="7" y="12" width="26" height="21" rx="6"/><path d="M20 6V12M3 19V26M37 19V26M16 28H24"/><path d="M14 20V21M26 20V21" stroke-width="4"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(2989 0)">
+    <g class="sbl-cell sbl-cell-5">
+      <g class="sbl-glyph sbl-glyph-5"><path fill="#16161A" fill-rule="evenodd" d="M202.33294761226966 14.083386316910637Q145.4163339291803 14.083386316910637 105.08301755074692 -8.166613683089363Q64.74970117231355 -30.416613683089363 43.74970117231355 -69.04162321997805Q22.749701172313554 -107.66663275686673 22.749701172313554 -155.0Q22.749701172313554 -233.83336724313327 71.29139433076888 -277.79185210918723Q119.8330874892242 -321.75033697524117 222.5 -321.75033697524117H355.249561295359V-340.0Q355.249561295359 -377.1661749784484 338.3331065630016 -391.4576901123944Q321.4166518306441 -405.74920524634047 292.25029882768644 -405.74920524634047Q263.91735121541683 -405.74920524634047 250.66754195707125 -397.0410446383825Q237.41773269872567 -388.33288403042457 234.50108086808157 -370.24970117231356H52.74970117231355Q55.74970117231355 -419.99975839364566 83.16638479388018 -459.29152149057825Q110.58306841544682 -498.58328458751083 164.2915342077234 -521.3333354522107Q218.0 -544.0833863169106 297.25029882768644 -544.0833863169106Q370.08380594777424 -544.0833863169106 425.29227174005086 -522.4583767800219Q480.50073753232743 -500.83336724313324 511.54250062926 -453.2499300615227Q542.5842637261926 -405.6664928799122 542.5842637261926 -324.99961851669116V-135.0Q542.5842637261926 -93.0 544.8759568846478 -61.5Q547.1676500431032 -30.0 551.6676500431032 0.0H373.249561295359Q370.41619405222576 -14.166632756866735 368.1245517584704 -27.208027087635607Q365.83290946471493 -40.24942141840448 365.83290946471493 -61.0826487845832Q345.16621312600313 -29.83294761226965 307.95795714915835 -7.874780647679506Q270.74970117231356 14.083386316910637 202.33294761226966 14.083386316910637ZM269.75029882768644 -119.25059129485996Q295.9166518306441 -119.25059129485996 315.0831765014789 -128.58381866103866Q334.24970117231356 -137.9170460272174 344.7496312338363 -156.33357069805214Q355.249561295359 -174.75009536888686 355.249561295359 -200.0V-216.2496630247588H267.25029882768644Q241.00063580292763 -216.2496630247588 227.62583608147077 -203.20805887855812Q214.25103636001387 -190.16645473235747 214.25103636001387 -169.7501589507319Q214.25103636001387 -146.41696973210793 227.58424465241524 -132.83378051348393Q240.9174529448166 -119.25059129485996 269.75029882768644 -119.25059129485996Z"/></g>
+      <g transform="translate(290 -265)">
+        <g class="sbl-object sbl-object-5" aria-hidden="true" data-object="Картинка">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="28" height="28" rx="3"/><path d="M7 30L17 19L25 27L29 23L33 28"/><circle cx="27" cy="13" r="2" fill="#16161A" stroke="none"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(3545 0)">
+    <g class="sbl-cell sbl-cell-6">
+      <g class="sbl-glyph sbl-glyph-6"><path fill="#16161A" fill-rule="evenodd" d="M42.49940234462711 0.0V-530.0H229.50073753232743V-339.750438704641H259.66677263382127L377.4989954270279 -530.0H577.5002924671735L416.9179361575253 -286.4167535600439L587.5002924671735 0.0H372.49885555007336L259.66677263382127 -200.249561295359H229.50073753232743V0.0Z"/></g>
+      <g transform="translate(296.5 -265)">
+        <g class="sbl-object sbl-object-6" aria-hidden="true" data-object="Документ">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6H29L34 11V34H6V6ZM12 15H27M12 22H27M12 29H21"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(4114 0)">
+    <g class="sbl-cell sbl-cell-7">
+      <g class="sbl-glyph sbl-glyph-7"><path fill="#16161A" fill-rule="evenodd" d="M171.33294761226966 0.0V-378.8323499568968H20.0V-530H510.00059765537287V-378.8323499568968H358.6676500431032V0.0Z"/></g>
+      <g transform="translate(265 -265)">
+        <g class="sbl-object sbl-object-7" aria-hidden="true" data-object="Календарь">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="9" width="26" height="25" rx="2"/><path d="M7 17H33M14 5V12M26 5V12M14 24H15M24 24H25M14 29H15"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(4620 0)">
+    <g class="sbl-cell sbl-cell-8">
+      <g class="sbl-glyph sbl-glyph-8"><path fill="#16161A" fill-rule="evenodd" d="M42.49940234462711 0.0V-530.0H229.50073753232743V-363.0006739504824H299.75029882768644Q404.9170714615077 -363.0006739504824 461.2088345584403 -320.70899986580446Q517.5005976553729 -278.41732578112646 517.5005976553729 -184.00035604901856Q517.5005976553729 -131.7946570504534 496.50059765537287 -89.93907254838192Q475.50059765537287 -48.083488046310435 427.66721133846227 -24.041744023155218Q379.8338250215516 0.0 299.75029882768644 0.0ZM229.50073753232743 -135.8341810705702H272.0457351964227Q302.249561295359 -135.8341810705702 316.3744118815158 -147.9317540362092Q330.49926246767257 -160.02932700184823 330.49926246767257 -183.7503369752412Q330.49926246767257 -209.47134694863414 316.25237452312365 -220.81891991427318Q302.0054865785748 -232.1664928799122 271.5 -232.1664928799122H229.50073753232743ZM550.3332273661787 0.0V-530.0H737.3345625538791V0.0Z"/></g>
+      <g transform="translate(394 -265)">
+        <g class="sbl-object sbl-object-8" aria-hidden="true" data-object="Презентация">
+          <g transform="translate(-210 -210) scale(10.5)"><g fill="none" stroke="#16161A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7H35V28H5ZM20 28V35M13 35H27M11 21L18 14L24 18L30 11"/></g></g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

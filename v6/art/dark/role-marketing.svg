@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="role-marketing-title role-marketing-desc">
+  <title id="role-marketing-title">Коммуникация и маркетинг</title>
+  <desc id="role-marketing-desc">Настольная карточка стоит на складной опоре. На ней напечатано облачко сообщения с одной жёлтой строкой.</desc>
+  <path d="M65 197 H298 M81 197 V212 M282 197 V212" fill="none"/>
+  <path d="M248 68 L285 197 H263 L237 91 Z" fill="#1B1B20"/>
+  <rect x="82" y="58" width="171" height="139" rx="7" fill="#26262C"/>
+  <path d="M113 88 H225 Q231 88 231 94 V143 Q231 149 225 149 H162 L146 165 V149 H113 Q107 149 107 143 V94 Q107 88 113 88 Z" fill="#1B1B20"/>
+  <rect x="123" y="105" width="66" height="8" rx="3" fill="#F2B930"/>
+  <path d="M123 127 H209" fill="none"/>
+</svg>

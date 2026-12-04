@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="home-deck-title home-deck-desc">
+  <title id="home-deck-title">Новое. Ещё одна карточка, с которой можно начать</title>
+  <desc id="home-deck-desc">Три белые карточки раскрыты веером. На передней из маленького горшка растёт новый побег с одним жёлтым листом. Алёши в этой сцене нет: это предметы его мира.</desc>
+
+<!-- Ровные края карт; живость сохраняется в наклонах веера и листьях. -->
+<g transform="rotate(-14 165 130)">
+  <rect x="112" y="55" width="101" height="147" rx="9" fill="#1B1B20"/>
+  <path d="M128 75 L157 75"/>
+</g>
+<g transform="rotate(11 207 124)">
+  <rect x="158" y="48" width="97" height="147" rx="9" fill="#26262C"/>
+  <path d="M175 68 L203 68"/>
+</g>
+<g transform="rotate(-3 181 150)">
+  <rect x="131" y="81" width="102" height="136" rx="9" fill="#26262C"/>
+  <path d="M149 103 H177 M149 193 H213"/>
+  <!-- Новый лист: акцент на появлении, а не на срочности. -->
+  <path d="M181 151 Q181 134 187 126"/>
+  <path d="M181 140 C167 142 161 132 163 125 C174 123 182 129 181 140 Z" fill="#1B1B20"/>
+  <path d="M184 132 C181 118 191 111 203 113 C203 125 195 134 184 132 Z" fill="#F2B930"/>
+  <path d="M166 151 H196 L192 172 Q181 176 170 172 Z" fill="#1B1B20"/>
+</g>
+
+</svg>

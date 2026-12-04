@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="task-title task-desc">
+  <title id="task-title">Задание с готовым результатом</title>
+  <desc id="task-desc">Лист с тремя пунктами закреплён на планшете, который стоит на столе. Одна жёлтая печать с галочкой отмечает готовый результат. Карандаш лежит рядом.</desc>
+  <path d="M63 197 H299 M79 197 V212 M283 197 V212" fill="none"/>
+  <rect x="103" y="46" width="144" height="151" rx="8" fill="#1B1B20"/>
+  <rect x="115" y="59" width="120" height="126" rx="4" fill="#26262C"/>
+  <rect x="152" y="39" width="45" height="18" rx="5" fill="#26262C"/>
+  <path d="M130 88 H175 M130 111 H184 M130 134 H167 M130 164 H188" fill="none"/>
+  <circle cx="209" cy="143" r="15" fill="#F2B930"/>
+  <path d="M201 143 L207 149 L218 137" fill="none"/>
+  <path d="M256 197 L276 123 L280 115 L282 124 L262 197 Z" fill="#26262C"/>
+  <path d="M276 123 L282 124" fill="none"/>
+</svg>

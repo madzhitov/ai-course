@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="240" viewBox="0 0 360 240" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-labelledby="trail-claude-title trail-claude-desc">
+  <title id="trail-claude-title">Разобраться глубже</title>
+  <desc id="trail-claude-desc">Лупа опирается ободом на стопку книг, концом ручки на стол. Единственная жёлтая закладка выходит из верхней книги.</desc>
+  <path d="M61 194 H302 M77 194 V209 M286 194 V209" fill="none"/>
+  <rect x="82" y="174" width="128" height="20" rx="4" fill="#1B1B20"/>
+  <path d="M94 174 V194 M103 187 H201" fill="none"/>
+  <rect x="91" y="153" width="123" height="21" rx="4" fill="#26262C"/>
+  <path d="M103 153 V174 M112 167 H205" fill="none"/>
+  <rect x="81" y="132" width="128" height="21" rx="4" fill="#1B1B20"/>
+  <path d="M93 132 V153 M102 146 H200" fill="none"/>
+  <path d="M199 119 L210 109 L278 182 Q283 188 276 193 Q270 196 265 190 Z" fill="#26262C"/>
+  <circle cx="180" cy="92" r="40" fill="#26262C"/>
+  <circle cx="180" cy="92" r="32" fill="none"/>
+  <path d="M166 78 Q174 70 185 72" fill="none"/>
+  <path d="M112 132 H125 V163 L118 158 L112 163 Z" fill="#F2B930"/>
+</svg>

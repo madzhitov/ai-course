@@ -1999,9 +1999,24 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     box.appendChild(wrap);
   }
 
+  // Логотип «Своя буква»: один раз за визит на главную каждая буква становится вещью и собирается в «ф» (04.12.2026).
+  // Анимация — SVG в <img> (v6/brand/logo-anim*.svg, исходник — ветка codex/logo-f), потом возвращается обычный логотип.
+  function playLogo() {
+    try { if (sessionStorage.getItem('art:logo')) return; sessionStorage.setItem('art:logo', '1'); } catch (_) {}
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const svg = document.querySelector('.v6h-logo'); if (!svg) return;
+    const t = document.documentElement.getAttribute('data-theme');
+    const dark = t === 'dark' || (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    const img = document.createElement('img');
+    img.className = 'v6h-logo'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.src = 'v6/brand/logo-anim' + (dark ? '-dark' : '') + '.svg';
+    svg.replaceWith(img);
+    setTimeout(() => { if (img.isConnected) img.replaceWith(svg); }, 3400);
+  }
+
   function install() {
     entryHash = location.hash;
-    if (!entryHash || entryHash === '#home') { const h = document.querySelector('.v6h'); if (h) h.classList.add('is-logo-anim'); }
+    if (!entryHash || entryHash === '#home') playLogo();
     prevVisit = ls.get(KEY.last);
     ls.set(KEY.last, new Date().toISOString());
     // уход на урок, раздел, глоссарий, квиз — снять оболочку v6
