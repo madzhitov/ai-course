@@ -282,7 +282,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
     </form><div class="v6-results" hidden aria-live="polite"></div>`;
   // ---------- главная: «Кто это собирает» (тексты из CONTENT.md ТЗ) ----------
   function authorBlock() {
-    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
+    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
       <div class="v6-author-t"><h2 class="v6-h2">Кто это собирает</h2>
         <p>Меня зовут <a href="https://madzhitov.ru" target="_blank" rel="noopener">Руслан Маджитов</a>. Предприниматель и руководитель в ритейле и e-commerce, больше двадцати лет запускаю бизнесы, развиваю продажи и собираю команды, последние годы вместе с ИИ. Артефакты: то, что я сам делаю каждую неделю, разложенное по шагам так, чтобы получилось и у вас.</p>
         <h3>Почему бесплатно</h3>
@@ -1642,7 +1642,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
             <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
           </div>
           <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
-        <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/home-author.png" alt="Руслан Маджитов, портрет из точек" loading="lazy" width="520" height="520">
+        <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
         <section class="v6-psec"><h2 class="v6-psec-h">Для каких отделов</h2>
