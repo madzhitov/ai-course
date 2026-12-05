@@ -219,7 +219,13 @@
   "u-ai-script": "delegate",
   "u-ai-bot": "delegate",
   "u-ai-site": "show",
-  "u-ai-handoff": "decide"
+  "u-ai-handoff": "decide",
+  "u-self-gift-ideas": "invent",
+  "u-teacher-hook": "invent",
+  "u-work-process-scheme": "show",
+  "u-study-lab-table": "count",
+  "u-teacher-assistant": "delegate",
+  "u-study-talk-slides": "show"
  },
  "soon": [],
  "presets": [
@@ -229,6 +235,12 @@
    "lead": "Что вышло за последние две недели",
    "art": "home-deck",
    "ids": [
+    "u-self-gift-ideas",
+    "u-teacher-hook",
+    "u-work-process-scheme",
+    "u-study-lab-table",
+    "u-teacher-assistant",
+    "u-study-talk-slides",
     "u-pro-project-rules",
     "u-pro-session-log",
     "u-pro-subagent-brief",

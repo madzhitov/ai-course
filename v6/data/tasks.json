@@ -424,6 +424,10 @@
       {
        "id": "product.manage.premortem",
        "title": "Представить провал заранее"
+      },
+      {
+       "id": "product.manage.process-map",
+       "title": "Показать сложный процесс на одном слайде"
       }
      ]
     }
@@ -556,6 +560,16 @@
        "title": "Разобрать договор перед подписью"
       }
      ]
+    },
+    {
+     "id": "self.life",
+     "title": "Жизнь и близкие",
+     "tasks": [
+      {
+       "id": "self.life.gift",
+       "title": "Придумать подарок или праздник для близкого человека"
+      }
+     ]
     }
    ]
   },
@@ -587,6 +601,10 @@
       {
        "id": "teacher.lesson.adapt",
        "title": "Упростить или расширить текст под класс"
+      },
+      {
+       "id": "teacher.lesson.hook",
+       "title": "Придумать начало урока, которое цепляет"
       }
      ]
     },
@@ -607,6 +625,10 @@
       {
        "id": "teacher.communication.parents",
        "title": "Написать сообщение родителям"
+      },
+      {
+       "id": "teacher.communication.assistant",
+       "title": "Настроить помощника для сообщений родителям"
       }
      ]
     },
@@ -660,6 +682,16 @@
      ]
     },
     {
+     "id": "student.count",
+     "title": "Считать",
+     "tasks": [
+      {
+       "id": "student.count.lab",
+       "title": "Посчитать лабораторную в таблице"
+      }
+     ]
+    },
+    {
      "id": "student.write",
      "title": "Писать",
      "tasks": [
@@ -700,6 +732,10 @@
       {
        "id": "student.defend.rehearsal",
        "title": "Подготовиться к защите"
+      },
+      {
+       "id": "student.defend.slides",
+       "title": "Сделать слайды к своему выступлению"
       }
      ]
     },
