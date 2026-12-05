@@ -4163,7 +4163,7 @@ footer.site-footer { background:transparent; border:none; padding:0; margin:56px
 <script id="v6-js" src="v6/v6.js?v=a0b32481"></script>
 
 <!-- Alesha — persistent AI tutor widget -->
-<div class="alesha-widget" id="alesha-widget" data-lesson-title="" data-lesson-id="">
+<div class="alesha-widget" id="alesha-widget" role="dialog" aria-label="Чат с Алёшей" data-lesson-title="" data-lesson-id="">
   <div class="alesha-collapse-icon" onclick="aleshaToggle()"></div>
   <div class="alesha-header">
     <span class="alesha-logo">А</span>
@@ -34425,6 +34425,7 @@ function aleshaToggle() {
   // фокус: при открытии — в поле, при закрытии — туда, откуда открыли; Esc закрывает (DESIGN.md 0.5)
   if (w.classList.contains('is-open')) {
     aleshaReturnFocus = document.activeElement;
+    if (!aleshaReturnFocus || aleshaReturnFocus === document.body || (aleshaReturnFocus.closest && aleshaReturnFocus.closest('.v6-menu'))) aleshaReturnFocus = document.querySelector('.v6h-burger, [aria-controls="v6-menu"]') || aleshaReturnFocus;
     umTrack('aly-ask', { from: currentLessonId || 'home' });
     setTimeout(() => { const i = document.getElementById('alesha-input'); if (i) i.focus({ preventScroll: true }); }, 50);
   } else if (aleshaReturnFocus && aleshaReturnFocus.isConnected) { aleshaReturnFocus.focus({ preventScroll: true }); aleshaReturnFocus = null; }
@@ -34590,7 +34591,7 @@ async function aleshaSend() {
 
     trackEvent('alesha-question', `Asked Alesha (lesson ${widget?.dataset.lessonId})`);
   } catch (err) {
-    botBody.innerHTML = aleshaMarkdown('⚠️ Не получилось связаться с Алёшей. Проверьте интернет.');
+    botBody.innerHTML = aleshaMarkdown('Алёша сейчас не отвечает. Попробуйте ещё раз через минуту, а если не выйдет, проверьте интернет.');
   } finally {
     aleshaBusy = false;
     document.getElementById('alesha-send').disabled = false;

@@ -230,7 +230,8 @@
   }
 
 
-const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<span class="v6-role-thumb" aria-hidden="true"><img src="${artSrc(n)}" alt="" loading="lazy"></span>` : '<span class="v6-role-thumb is-empty" aria-hidden="true"></span>'; };
+const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project', 'self', 'seller', 'specialist', 'student', 'teacher']); // есть role-<id> (svg или резервный webp)
+  const roleThumb = (id) => { const n = 'role-' + id; return ROLE_ART.has(id) ? `<span class="v6-role-thumb" aria-hidden="true"><img src="${artSrc(n)}" alt="" loading="lazy"></span>` : '<span class="v6-role-thumb is-empty" aria-hidden="true"></span>'; };
 
   // ---------- состояния главной (ia/states.md) ----------
   let prevVisit = null;
@@ -401,7 +402,7 @@ const roleThumb = (id) => { const n = 'role-' + id; return ART_WEBP.has(n) ? `<s
       pre.removeAttribute('id');
       document.documentElement.classList.remove('not-home'); // неизвестный адрес (#что-то) тоже открывает главную
     } else el = shell(homeHero());
-    el.querySelectorAll('[data-g-go]').forEach((a) => { a.onclick = (ev) => { const t = document.getElementById(a.dataset.gGo); if (!t) return; ev.preventDefault(); const win = t.querySelector('.v6g-win') || t, r = win.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight * 0.5) scrollTo({ top: scrollY + r.top - 100, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    el.querySelectorAll('[data-g-go]').forEach((a) => { a.onclick = (ev) => { const t = document.getElementById(a.dataset.gGo); if (!t) return; ev.preventDefault(); const win = t.querySelector('.v6g-win') || t, r = win.getBoundingClientRect(); const off = 96 + ((t.querySelector('.v6g-peek, .v6g-al') || {}).offsetHeight || 0); if (r.top < off || r.top > innerHeight * 0.5) scrollTo({ top: scrollY + r.top - off, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       // «Попробовать сейчас»: окно часто уже на экране — ставим курсор в первое поле и коротко подсвечиваем окно, чтобы было видно, куда смотреть
       const f = t.querySelector('input, textarea'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 350);
       const w = t.querySelector('.v6g-win') || t; w.classList.remove('is-ping'); void w.offsetWidth; w.classList.add('is-ping'); setTimeout(() => w.classList.remove('is-ping'), 1400);

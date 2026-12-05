@@ -1825,3 +1825,11 @@ html[data-theme="dark"] .v6-comm-art { content:url(art/dark/alesha/adjust.svg); 
   .v6-comm { grid-template-columns:1fr; } .v6-comm-art { display:none; }
 }
 .v6-comm-t p { margin:12px 0 24px; }
+
+/* ===== Тёмная тема: места, найденные тестировщиком 05.12 ===== */
+html[data-theme="dark"] .v6, html[data-theme="dark"] body { --text-1: var(--ink); }  /* --text-1 нигде не задан, падал на #16161A */
+html[data-theme="dark"] .v6b.is-white { color:#16161A !important; }                 /* «Скачать как файл» в Тетради */
+html[data-theme="dark"] .v6-dark .v6b.is-accent { color:#16161A !important; }       /* «Написать в Telegram» на тёмной панели «Для бизнеса» */
+html[data-theme="dark"] th { background:var(--surface-soft) !important; color:var(--ink) !important; }  /* таблицы оферты и «Нейросети без VPN» */
+html[data-theme="dark"] td { background-color:transparent; }
+html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-theme="dark"] body.v6 .lesson-content .v6-companies a.v6b.is-accent { color:#16161A !important; }
