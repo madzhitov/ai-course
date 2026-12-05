@@ -309,7 +309,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     return `<section class="v6-sec v6-comm"><div class="v6-comm-t"><h2 class="v6-h2">Делитесь сделанным</h2>
         <p>В канале «Артефакты, а не сертификаты» выходят новые задания, рабочие запросы и разборы. Сделали задание — покажите результат через форму в конце задания: с вашего согласия расскажем о нём в канале, без вашего контакта.</p>
         <div class="v6-btns"><a class="v6g-go" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" data-track="tg-click">Канал в Telegram <i aria-hidden="true">→</i></a><button type="button" class="v6b is-soft" onclick="V6.open('tasks')">Выбрать задание</button></div></div>
-      <img class="v6-comm-art" src="v6/art/alesha/adjust.svg" alt="" width="120" height="120" loading="lazy"></section>`;
+      <img class="v6-comm-art" src="v6/art/alesha/show.svg" alt="" width="120" height="132" loading="lazy"></section>`;
   }
 
   function authorBlock() {

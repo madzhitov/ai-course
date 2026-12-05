@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="c3-show" width="120" height="132" viewBox="0 0 120 132" role="img" aria-labelledby="c3-show-title c3-show-desc" fill="none" stroke="#F3F0E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+<title id="c3-show-title">Любопытный мастер. Показывает листок</title>
+<desc id="c3-show-desc">Алёша по пояс, нижний край обрезает плашка. Правой рукой поднимает листок со своей работой: заголовок жёлтой линией и три строки. Голова и очки повторяют основную позу.</desc>
+<style>
+#c3-show .sheet { transform-box: view-box; transform-origin: 96px 54px; animation: wave 7s ease-in-out infinite; }
+@keyframes wave { 0%,70%,100% { transform: rotate(0); } 76% { transform: rotate(-6deg); } 82% { transform: rotate(4deg); } 88% { transform: rotate(-2deg); } 94% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { #c3-show .sheet { animation: none; } }
+</style>
+
+<!-- Корпус уходит ниже кадра: Алёша стоит за краем плашки. -->
+<path d="M52 64 Q60 68 69 64 Q78 67 82 77 L90 132 H30 L38 78 Q41 68 52 64 Z" fill="#1B1B20"/>
+<path d="M52 66 Q60 76 69 66 M40 77 L45 79 M42 104 L41 132 M77 84 L79 96" fill="none"/>
+
+<!-- Поднятая рука с листком; листок качается вокруг ладони. -->
+<path d="M75 78 Q81 74 86 79 L99 61 L92 55 Z" fill="#1B1B20"/>
+<g class="sheet">
+  <path d="M86 12 L115 16 Q118 17 117 20 L112 59 Q112 62 109 61 L82 57 Q79 56 80 53 L84 15 Q84 12 86 12 Z" fill="#26262C"/>
+  <path d="M90 23 L108 25.5" stroke="#F2B930" stroke-width="3.4"/>
+  <path d="M89 32 L107 34.5 M88 39 L106 41.5 M87.5 46 L99 47.5" fill="none"/>
+  <path d="M89 50 Q90 44 97 45 Q103 47 101 53 Q99 58 93 57 Q88 56 89 50 Z" fill="#1B1B20"/>
+  <path d="M92 47 L91 51 M96 46.5 L95 50.5" fill="none"/>
+</g>
+
+<!-- Геометрия головы дословно из concept-3.svg, как в позе «сидит». -->
+<g class="head" transform="translate(16 0) scale(.7)" stroke-width="3.142857142857143">
+  <path d="M38 50 C32 40 37 29 48 27 L43 22 Q50 19 57 25 Q57 17 64 16 Q62 25 69 27 C81 22 89 35 86 50 C95 48 96 62 87 65 C86 80 78 92 67 93 C53 94 43 83 41 67 C33 68 31 54 38 52 Z" fill="#1B1B20"/>
+  <path d="M39 43 Q46 43 51 34 Q59 41 68 34 Q76 40 84 37 M36 58 L40 61 M90 56 L87 59 M44 44 L51 41 M73 41 Q78 39 82 42 M63 57 L68 68 L62 70 M60 80 Q69 87 77 77 M49 57 V57.7 M77 55 V55.7" fill="none"/>
+  <path d="M78 72 L81 71" fill="none" stroke="#F2B930" stroke-width="3.4"/>
+  <g class="glasses">
+    <path d="M42 51 L56 49 Q59 49 59 52 L61 61 Q61 65 57 66 L46 68 Q42 69 42 65 L40 55 Q39 52 42 51 Z M71 48 L84 49 Q88 49 87 53 L86 62 Q86 66 82 66 L72 65 Q68 65 68 61 L67 52 Q67 48 71 48 Z M59 54 Q64 51 68 53 M40 55 L36 53 M87 52 L91 51" fill="none"/>
+  </g>
+</g>
+</svg>
