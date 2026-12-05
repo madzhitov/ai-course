@@ -157,7 +157,8 @@
     // страница не перезагружается: ссылка шапки или меню остаётся в фокусе и рисует рамку — снимаем
     const fa = document.activeElement;
     if (fa && fa.closest && fa.closest('.v6h, #v6-menu')) fa.blur();
-    history.replaceState(null, '', '#' + hash);
+    // новый экран — новая запись истории, чтобы «Назад» возвращал на предыдущий экран сайта (ревью Codex 05.12); тот же адрес — без записи
+    if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash); else history.replaceState(null, '', '#' + hash);
     keepScroll = render === lastRender; lastRender = render;
     render();
   }
