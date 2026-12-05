@@ -100,23 +100,16 @@ document.addEventListener('click', function (e) {
   img.src = img.getAttribute('src').replace(/logo-anim(-dark)?\.svg.*$/, 'logo-anim' + (dark ? '-dark' : '') + '.svg?r=' + Date.now());
 });
 
-/* Логотип в подвале и в загрузке (05.12.2026, прототип):
-   подвал — анимация играет один раз, когда подвал появился на экране (всегда тёмная версия: подвал тёмный);
-   загрузка — слово собирается в «ф» и обратно по кругу, пока раздел грузится. При «меньше движения» SVG сам стоит. */
+/* Логотип в подвале (05.12.2026): анимация «Своя буква» играет один раз, когда подвал появился на экране.
+   Всегда тёмная версия: подвал тёмный. При «меньше движения» SVG сам стоит. */
 (function () {
-  var base = function (img) { return img.getAttribute('src').replace(/\?.*$/, ''); };
-  var play = function (img, file) { img.src = base(img).replace(/logo-anim(-dark)?\.svg$/, file) + '?r=' + Date.now(); };
   function footer() {
     var img = document.querySelector('.v6f-logo'); if (!img || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); play(img, 'logo-anim-dark.svg'); } }, { threshold: 0.9 });
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect(); img.src = img.getAttribute('src').replace(/\?.*$/, '') + '?r=' + Date.now();
+    }, { threshold: 0.9 });
     io.observe(img);
   }
-  setInterval(function () {
-    var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('.v6-load-logo').forEach(function (img) {
-      var t = +img.dataset.t || 0; if (Date.now() - t < 3500) return;
-      img.dataset.t = Date.now(); play(img, dark ? 'logo-anim-dark.svg' : 'logo-anim.svg');
-    });
-  }, 250);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footer); else footer();
 })();
