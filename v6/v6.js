@@ -2066,7 +2066,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   // ---------- фичи-модули: v6/setup-quiz.js (#setup), v6/fake-hunt.js (#fake) ----------
   // Модуль грузится по требованию и регистрирует себя через V6.ext(name, { render(box, ctx) }).
-  const EXT = {}, EXT_FILE = { setup: 'setup-quiz', fake: 'fake-hunt' };
+  const EXT = {}, EXT_FILE = { setup: 'setup-quiz', fake: 'fake-hunt', group: 'group' };
   const ext = (name, mod) => { EXT[name] = mod; };
   const extJs = (name) => EXT[name] ? Promise.resolve() : new Promise((ok, no) => {
     const s = document.createElement('script'); s.src = `v6/${EXT_FILE[name]}.js${VQ ? '?v=' + VQ : ''}`; s.onload = ok; s.onerror = no; document.head.appendChild(s);
@@ -2078,7 +2078,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       shell('<div class="v6c" id="v6-x"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
       Promise.all([load(), extJs(name)]).then(() => EXT[name].render(document.getElementById('v6-x'), { D, arg: arg || '', from: from || 'link', dataUrl, track, esc: e, plural }))
         .catch(() => fail('v6-x'));
-    }, 'knowledge');
+    }, name === 'group' ? '' : 'knowledge'); // группа — не раздел Справочника, в шапке ничего не подсвечиваем
   }
   const xDoor = (name, title, text, from) => `<a class="v6-learn-s is-ready" href="#${name}" onclick="V6.openX('${name}','','${from}'); return false;"><span><b>${title}</b><span class="v6-meta">${text}</span></span><span class="v6-meta">открыть →</span></a>`;
   const PAGES = { roles: rolesPage, tasks: tasksPage, paths: pathsPage, knowledge: knowledgePage, notebook: notebookPage, companies: companiesPage, 'companies-sample': companiesSamplePage, 'co-audit': coAuditPage, 'brand-stages': brandStagesPage };
@@ -2108,6 +2108,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     m = hash.match(/^veha-seller-(\d)$/); if (m) { openVeha(m[1], 'link'); return true; }
     m = hash.match(/^res-([a-z0-9-]+)$/); if (m) { openRes(m[1], 'link'); return true; }
     m = hash.match(/^(setup|fake)(?:-([a-z0-9]+))?$/); if (m) { openX(m[1], m[2], 'link'); return true; }
+    m = hash.match(/^group(?:-([A-Za-z0-9._-]+))?$/); if (m) { openX('group', m[1], 'link'); return true; } // группа: #group, #group-<код>, #group-t.<код>.<ключ>
     return false;
   }
 
