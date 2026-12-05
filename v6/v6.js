@@ -10,6 +10,8 @@
   const jset = (k, v) => ls.set(k, JSON.stringify(v));
   const LONG_AWAY_DAYS = 21;
   // ?v=<хеш> из собственного src (ставит stamp_assets.sh): тот же ключ сбрасывает кеш данных
+  // Загрузка раздела: слово-логотип собирается в «ф» и обратно, по кругу (shell.js), с 05.12.2026
+  const LOAD = '<div class="v6-load" role="status"><img class="v6-load-logo" src="v6/brand/logo-anim.svg" alt="" width="240" height="42"><span class="v6-sr">Загружается…</span></div>';
   const VQ = ((document.currentScript && document.currentScript.src.match(/[?&]v=([0-9a-f]+)/)) || [])[1];
   // на проде (DATA_JS из index.html) — сжимаемые копии *.json.js, см. split_lessons.js
   const dataUrl = (f) => 'v6/data/' + f + (typeof DATA_JS !== 'undefined' && DATA_JS ? '.js' : '') + (VQ ? '?v=' + VQ : '');
@@ -532,7 +534,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     else open('roles');
   }
   function rolesPage() {
-    shell('<div class="v6c" id="v6-roles"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-roles">' + LOAD + '</div>');
     load().then(() => {
       document.getElementById('v6-roles').innerHTML = `<div class="v6-sechero"><div><h1 class="v6-d">Кто вы?</h1>
           <p class="v6-lead">Выберите роль — покажем задачи и путь под неё. Сменить можно в любой момент.</p></div>${art('icon-roli', 'v6-icon-art')}</div>
@@ -550,7 +552,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   const WORK_SUBS = [['seller', 'Продажи онлайн'], ['marketing', 'Маркетинг'], ['product', 'Продукт и проекты']];
   function openWork(subId, from) {
     go('role-work', () => {
-      shell('<div class="v6c" id="v6-role"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-role">' + LOAD + '</div>');
       load().then(() => {
         const r = role('work'), mine = ls.get(KEY.role);
         const sp = D.paths.rolePaths.find((x) => x.role === 'seller');
@@ -581,7 +583,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     if (ALIAS[id] === 'main') { openMainPath(from); return; }
     if (id === 'work' || ALIAS[id] === 'work') { openWork(id === 'work' ? null : (id === 'project' ? 'product' : (WORK_SUBS.some((x) => x[0] === id) ? id : null)), from); return; }
     go('role-' + id, () => {
-      shell('<div class="v6c" id="v6-role"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-role">' + LOAD + '</div>');
       load().then(() => {
         const r = role(id);
         if (!r) { document.getElementById('v6-role').innerHTML = '<h1 class="v6-d" style="padding-top:56px">Такой роли нет</h1>'; return; }
@@ -641,7 +643,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
 
   // ---------- задачи ----------
   function tasksPage() {
-    shell('<div class="v6c" id="v6-tasks"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-tasks">' + LOAD + '</div>');
     load().then(() => {
       document.getElementById('v6-tasks').innerHTML = `<div class="v6-sechero"><div><h1 class="v6-d">Решения</h1><p class="v6-lead">${(() => { const n = D.units.filter((u) => (u.steps || []).length).length; return `${n} ${plural(n, 'задание', 'задания', 'заданий')}`; })()} по шагам на ваших данных, с готовым запросом для ИИ и проверкой. Выберите подборку, фильтр или опишите задачу.</p>${askForm('v6-ask-t')}</div>${art('icon-zadachi', 'v6-icon-art')}</div>
         <section class="v6-sec" id="kd-cat"></section>`;
@@ -654,7 +656,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function openTask(id, from) {
     go('task-' + id, () => {
-      shell('<div class="v6c" id="v6-task"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-task">' + LOAD + '</div>');
       load().then(() => {
         const t = D.tasks[id];
         const box = document.getElementById('v6-task');
@@ -712,7 +714,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
 
   // ---------- Пути: все пути равны, у каждого своя страница ----------
   function pathsPage() {
-    shell('<div class="v6c" id="v6-paths"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-paths">' + LOAD + '</div>');
     load().then(() => {
       const r = resume(true);
       const m = D.paths.main;
@@ -740,7 +742,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // ---------- главный путь (Path.dc.html: уровни и главы) ----------
   function openMainPath(from) {
     go('path-main', () => {
-      shell('<div class="v6c" id="v6-pm"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-pm">' + LOAD + '</div>');
       load().then(() => {
         track('path-open', { path: 'main', from: from || 'link' });
         const r = resume(true);
@@ -807,7 +809,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function openDataPath(key, from) {
     go('path-' + key, () => {
-      shell('<div class="v6c" id="v6-pp"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-pp">' + LOAD + '</div>');
       load().then(() => {
         track('path-open', { path: key, from: from || 'link' });
         const pp = dataPath(key);
@@ -836,7 +838,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // ---------- путь продавца (SellerPath.dc.html; ресурсы и Вехи без действия до этапа 2) ----------
   function openSellerPath(from) {
     go('path-seller', () => {
-      shell('<div class="v6c" id="v6-sp"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-sp">' + LOAD + '</div>');
       load().then(() => {
         track('path-open', { path: 'seller', from: from || 'link' });
         const sp = D.paths.rolePaths.find((p) => p.role === 'seller');
@@ -1066,7 +1068,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     box.innerHTML = groups.length ? groups.map((g) => `<section class="v6-toolg"><h3 class="v6-h3">${e(g.title)} <span class="v6-meta">${g.items.length}</span></h3><div class="v6-tools">${g.items.map(card).join('')}</div></section>`).join('') : '<p class="v6-meta">Ничего не нашлось. Попробуйте другое слово.</p>';
   }
   function knowledgePage() {
-    shell('<div class="v6c" id="v6-kn"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-kn">' + LOAD + '</div>');
     Promise.all([load(), loadDict()]).then(() => {
       const start = fwById('four-part-request');
       const roles = ['seller', 'marketing', 'product'];
@@ -1194,7 +1196,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function openFw(id, from) {
     go('fw-' + id, () => {
-      shell('<div class="v6c" id="v6-fwp"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-fwp">' + LOAD + '</div>');
       load().then(() => {
         const c = fwById(id);
         const box = document.getElementById('v6-fwp');
@@ -1503,7 +1505,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function openUnit(id, from) {
     go('unit-' + id, () => {
-      shell('<div class="v6c" id="v6-unit"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-unit">' + LOAD + '</div>');
       load().then(() => {
         const u = unitById(id);
         if (!hasSteps(u)) { const b = document.getElementById('v6-unit'); b.innerHTML = '<h1 class="v6-d" style="padding-top:56px">Задание готовится</h1>'; return; }
@@ -1584,7 +1586,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     location.reload();
   }
   function notebookPage() {
-    shell('<div class="v6c" id="v6-nb"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-nb">' + LOAD + '</div>');
     load().then(() => {
       const r = resume();
       const pill = (f, t) => `<button type="button" class="v6-pill" data-nbf="${f}" aria-pressed="${NB.f === f}" onclick="V6.nbFilter('${f}', this)">${t}</button>`;
@@ -1651,7 +1653,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // Веха пути продавца: #veha-seller-<n>
   function openVeha(n, from) {
     go('veha-seller-' + n, () => {
-      shell('<div class="v6c" id="v6-veha"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-veha">' + LOAD + '</div>');
       load().then(() => {
         const sp = D.paths.rolePaths.find((p) => p.role === 'seller'); const st = sp.stages.find((x) => String(x.n) === String(n));
         if (!st || !st.milestone) { document.getElementById('v6-veha').innerHTML = '<h1 class="v6-d" style="padding-top:56px">Такой Вехи нет</h1>'; return; }
@@ -1686,7 +1688,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function openRes(id, from) {
     go('res-' + id, () => {
-      shell('<div class="v6c" id="v6-res"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-res">' + LOAD + '</div>');
       load().then(() => {
         const r = resById(id), box = document.getElementById('v6-res');
         if (!r) { box.innerHTML = '<h1 class="v6-d" style="padding-top:56px">Такой вещи нет</h1>'; return; }
@@ -1748,7 +1750,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function coTrack(n, from) { track(n, { from }); }
   function companiesPage() {
-    shell('<div class="v6c" id="v6-co"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-co">' + LOAD + '</div>');
     Promise.all([load(), loadBS()]).then(() => {
       const l3 = lessonOf(3);
       const sp = (D.paths.rolePaths || []).find((x) => x.id === 'seller');
@@ -1867,7 +1869,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   };
   const smpSt = (s) => `<span class="v6-smp-st is-${s}">${s === 'ok' ? 'подтверждено' : 'проверить'}</span>`;
   function companiesSamplePage() {
-    shell('<div class="v6c" id="v6-smp"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-smp">' + LOAD + '</div>');
     load().then(() => {
       track('co-sample-open', {});
       document.getElementById('v6-smp').innerHTML = `<nav class="v6-crumbs" aria-label="Где вы"><a onclick="V6.open('companies')">Для бизнеса</a><span>/</span><span>Образец разбора</span></nav>
@@ -1922,7 +1924,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // ---------- ИИ-аудит отдела маркетплейсов (g8): всё в браузере, без контактов и без сохранения ----------
   let CA = { on: {}, h: {} };
   function coAuditPage() {
-    shell('<div class="v6c" id="v6-ca"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-ca">' + LOAD + '</div>');
     load().then(() => {
       track('co-audit-open', {});
       const units = D.units.filter((u) => u.id.startsWith('u-seller-') && hasSteps(u) && !u.review);
@@ -2039,7 +2041,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   function bsBack() { if (BSC.i > 0) BSC.i--; else BSC.rev = null; bsCheck(); }
   function bsReset() { BSC = { rev: null, i: 0, ans: [] }; bsCheck(); }
   function brandStagesPage() {
-    shell('<div class="v6c" id="v6-bs"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+    shell('<div class="v6c" id="v6-bs">' + LOAD + '</div>');
     Promise.all([load(), loadBS()]).then(() => {
       const saved = jget(KEY.brandStage);
       BSC = saved && saved.rev != null && Array.isArray(saved.ans) && saved.ans.length === BS.check.questions.length ? { rev: saved.rev, i: saved.ans.length, ans: saved.ans } : { rev: null, i: 0, ans: [] };
@@ -2075,7 +2077,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     if (!EXT_FILE[name]) return;
     if (!document.getElementById('v6x-css')) { const l = document.createElement('link'); l.id = 'v6x-css'; l.rel = 'stylesheet'; l.href = 'v6/features.css' + (VQ ? '?v=' + VQ : ''); document.head.appendChild(l); }
     go(name + (arg ? '-' + arg : ''), () => {
-      shell('<div class="v6c" id="v6-x"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
+      shell('<div class="v6c" id="v6-x">' + LOAD + '</div>');
       Promise.all([load(), extJs(name)]).then(() => EXT[name].render(document.getElementById('v6-x'), { D, arg: arg || '', from: from || 'link', dataUrl, track, esc: e, plural }))
         .catch(() => fail('v6-x'));
     }, name === 'group' ? '' : 'knowledge'); // группа — не раздел Справочника, в шапке ничего не подсвечиваем

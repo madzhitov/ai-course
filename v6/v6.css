@@ -1872,3 +1872,8 @@ html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-the
 .v6g-quiz .v6-pill:not([aria-pressed="true"]), .v6g-tabs .v6-pill:not([aria-pressed="true"]) { background:var(--surface-soft); }
 .v6g-quiz .v6-pill:not([aria-pressed="true"]):hover, .v6g-tabs .v6-pill:not([aria-pressed="true"]):hover { background:var(--accent-tint); }
 .v6g-sh:focus:not(:focus-visible) { outline:none; }
+
+/* ===== Логотип в подвале и загрузке (05.12.2026, прототип). DESIGN.md → «Логотип: подвал и загрузка» ===== */
+.v6f-logo { display:block; width:min(100%, 300px); height:auto; margin:0 0 10px; }
+.v6-load { display:flex; justify-content:center; align-items:center; min-height:50vh; padding:56px 0; }
+.v6-load-logo { width:240px; height:auto; }
