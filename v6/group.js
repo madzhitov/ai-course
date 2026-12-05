@@ -38,7 +38,7 @@
   function landing() {
     const mine = Object.entries(jget(KS, {})), taught = jget(KT, []);
     const cat = catalog(); const groups = [...new Set(cat.map((t) => t.group))];
-    box.innerHTML = head('Для команды и учебной группы · бесплатно', 'Группа', 'Соберите группу из заданий с критериями. Участники входят по коду, без регистрации, и сдают работы. Алёша проверяет каждую по критериям, вы видите всё в одной таблице и решаете сами.') + `
+    box.innerHTML = head('Для команды · бесплатно', 'Группа', 'Соберите группу из заданий с критериями. Участники входят по коду, без регистрации, и сдают работы. Алёша проверяет каждую по критериям, вы видите всё в одной таблице и решаете сами.') + `
       ${mine.length || taught.length ? `<section class="v6-sec v6gr-mine"><h2 class="v6-h2">Ваши группы</h2><div class="v6gr-list">
         ${taught.map((t) => `<a class="v6gr-row" href="#group-t.${e(t.code)}"><b>${e(t.name)}</b><span class="v6-meta">вы преподаватель · код ${e(t.code)}</span></a>`).join('')}
         ${mine.map(([code, m]) => `<a class="v6gr-row" href="#group-${e(code)}"><b>${e(m.name || 'Группа ' + code)}</b><span class="v6-meta">вы участник · ${e(m.nick)}</span></a>`).join('')}</div></section>` : ''}
