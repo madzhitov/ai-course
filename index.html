@@ -16,8 +16,8 @@
 <meta property="og:description" content="Разберитесь в ИИ, научитесь применять и создайте своё. Бесплатные знания, уроки и решения по шагам: от текста и таблицы до бота и приложения.">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="Артефакты">
-<meta property="og:url" content="https://ai.madzhitov.ru/">
-<meta property="og:image" content="https://ai.madzhitov.ru/og-default.png?v=c65764f3">
+<meta property="og:url" content="https://artfcts.ru/">
+<meta property="og:image" content="https://artfcts.ru/og-default.png?v=da946faa">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 
@@ -25,11 +25,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Артефакты · Знания, навыки и решения с ИИ">
 <meta name="twitter:description" content="Разберитесь в ИИ, научитесь применять и создайте своё. Бесплатные знания, уроки и решения по шагам: от текста и таблицы до бота и приложения.">
-<meta name="twitter:image" content="https://ai.madzhitov.ru/og-default.png?v=c65764f3">
+<meta name="twitter:image" content="https://artfcts.ru/og-default.png?v=da946faa">
 
-<link rel="canonical" href="https://ai.madzhitov.ru/">
+<link rel="canonical" href="https://artfcts.ru/">
 
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Артефакты","alternateName":"ai.madzhitov.ru","description":"Разберитесь в ИИ, научитесь применять и создайте своё. Бесплатные знания, уроки и решения по шагам: от текста и таблицы до бота и приложения.","url":"https://ai.madzhitov.ru/","inLanguage":"ru","image":"https://ai.madzhitov.ru/og-default.png?v=c65764f3","publisher":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Артефакты","alternateName":"ai.madzhitov.ru","description":"Разберитесь в ИИ, научитесь применять и создайте своё. Бесплатные знания, уроки и решения по шагам: от текста и таблицы до бота и приложения.","url":"https://artfcts.ru/","inLanguage":"ru","image":"https://artfcts.ru/og-default.png?v=da946faa","publisher":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 
 <link rel="icon" href="v6/brand/favicon.svg" type="image/svg+xml">
 
@@ -16526,7 +16526,7 @@ from sklearn.preprocessing import StandardScaler
 X, y = fetch_california_housing(return_X_y=True)
 # если не скачивается, та же таблица с нашего сайта:
 # import pandas as pd
-# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
+# df = pd.read_csv("https://artfcts.ru/data/california_housing.csv.gz")
 # X, y = df.drop(columns="MedHouseVal").values, df["MedHouseVal"].values
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
@@ -16862,7 +16862,7 @@ from sklearn.datasets import fetch_openml
 
 adult = fetch_openml("adult", version=2, as_frame=True).frame
 # если OpenML не открывается, та же таблица с нашего сайта:
-# adult = pd.read_csv("https://ai.madzhitov.ru/data/adult.csv.gz")
+# adult = pd.read_csv("https://artfcts.ru/data/adult.csv.gz")
 adult["y"] = (adult["class"] == ">50K").astype(int)
 
 print(len(adult), round(adult["y"].mean(), 3))                 # 48842 0.239
@@ -17246,7 +17246,7 @@ from sklearn.datasets import fetch_openml
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 # если OpenML не открывается, та же таблица с нашего сайта:
-# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
+# titanic = pd.read_csv("https://artfcts.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(pd.crosstab(titanic["boat"].notna(), titanic["survived"]))
@@ -17388,7 +17388,7 @@ from sklearn.datasets import fetch_california_housing
 
 df = fetch_california_housing(as_frame=True).frame
 # если не скачивается, та же таблица с нашего сайта:
-# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
+# df = pd.read_csv("https://artfcts.ru/data/california_housing.csv.gz")
 print(df.shape)   # (20640, 9)
 df.head(3)</code></pre>
 <table>
@@ -17632,7 +17632,7 @@ from sklearn.datasets import fetch_openml
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 # если OpenML не открывается, та же таблица с нашего сайта:
-# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
+# titanic = pd.read_csv("https://artfcts.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 print(titanic.shape)                         # (1309, 14)
@@ -18128,7 +18128,7 @@ from sklearn.linear_model import RidgeCV
 
 house = fetch_california_housing(as_frame=True).frame
 # если не скачивается, та же таблица с нашего сайта:
-# house = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
+# house = pd.read_csv("https://artfcts.ru/data/california_housing.csv.gz")
 Xh, yh = house.drop(columns="MedHouseVal"), house["MedHouseVal"]
 Xh_train, Xh_test, yh_train, yh_test = train_test_split(Xh, yh, test_size=0.2, random_state=42)
 
@@ -18258,7 +18258,7 @@ from sklearn.linear_model import LinearRegression
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 # если OpenML не открывается, та же таблица с нашего сайта:
-# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
+# titanic = pd.read_csv("https://artfcts.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 
 d = titanic.dropna(subset=["age"]).copy()
@@ -18571,7 +18571,7 @@ from features import add_features, title_from_name
 
 titanic = fetch_openml("titanic", version=1, as_frame=True, parser="liac-arff").frame
 # если OpenML не открывается:
-# titanic = pd.read_csv("https://ai.madzhitov.ru/data/titanic.csv.gz")
+# titanic = pd.read_csv("https://artfcts.ru/data/titanic.csv.gz")
 titanic["survived"] = titanic["survived"].astype(int)
 titanic["title"] = title_from_name(titanic["name"])
 titanic = add_features(titanic)
@@ -36177,6 +36177,15 @@ function fmtDate(isoDate) {
 const CHANGELOG = [
   {
     date: "2026-12-05",
+    title: "Новый адрес: artfcts.ru",
+    tag: "update",
+    items: [
+      "Артефакты теперь живут на artfcts.ru. Старые ссылки на ai.madzhitov.ru продолжают работать и ведут на ту же страницу нового адреса.",
+      "Закладки, прогресс и тетрадь хранятся в браузере и привязаны к адресу, поэтому на новом адресе они начнутся с чистого листа."
+    ]
+  },
+  {
+    date: "2026-12-05",
     title: "Шесть новых заданий для старта с нуля",
     tag: "new",
     items: [
@@ -37873,7 +37882,7 @@ const CHANGELOG = [
     title: "🎨 Большой редизайн в editorial-стиле",
     tag: "update",
     items: [
-      "Курс полностью переехал на новый адрес: <a href=\"https://ai.madzhitov.ru\" target=\"_blank\"><strong>ai.madzhitov.ru</strong></a> (старый madzhitov.github.io/ai-course продолжает работать как зеркало)",
+      "Курс полностью переехал на новый адрес: <a href=\"https://artfcts.ru\" target=\"_blank\"><strong>ai.madzhitov.ru</strong></a> (старый madzhitov.github.io/ai-course продолжает работать как зеркало)",
       "Полный визуальный рестайл — Inter шрифт, минималистичная типографика, чёрно-белая палитра + один синий акцент",
       "Огромные заголовки на главной (60px), чистые list rows вместо больших карточек",
       "Новый расширенный footer с 4 колонками: Курс / Сообщество / Ресурсы / Open Source",

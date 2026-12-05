@@ -75,12 +75,12 @@
     ctx.fillStyle = '#fff'; ctx.font = `700 46px ${HEAD}`; ctx.fillText('Сделайте так же', tx, py + 100);
     ctx.fillStyle = 'rgba(255,255,255,.72)'; ctx.font = `400 32px ${BODY}`;
     clip(ctx, lines(ctx, u.noVpn ? 'Задание по шагам, бесплатно и без\u00A0VPN' : 'Задание по шагам, бесплатно', tw), 2, tw).forEach((l, k) => ctx.fillText(l, tx, py + 156 + k * 44));
-    ctx.fillStyle = '#fff'; ctx.font = `700 32px ${BODY}`; ctx.fillText('ai.madzhitov.ru', tx, py + ph - 44);
+    ctx.fillStyle = '#fff'; ctx.font = `700 32px ${BODY}`; ctx.fillText('artfcts.ru', tx, py + ph - 44);
     return cv;
   }
 
   async function make(u, box, track) {
-    const url = `https://ai.madzhitov.ru/zadaniya/${u.id}.html?utm_source=postcard`;
+    const url = `https://artfcts.ru/zadaniya/${u.id}.html?utm_source=postcard`;
     box.innerHTML = '<p class="v6-meta">Рисую открытку…</p>';
     let cv;
     try { cv = await draw(u, url); } catch (err) { box.innerHTML = '<p class="v6-meta">Не получилось нарисовать открытку. Обновите страницу и попробуйте ещё раз.</p>'; return; }

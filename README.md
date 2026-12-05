@@ -2,7 +2,7 @@
 
 Бесплатный практический курс по искусственному интеллекту на русском языке. **139 уроков в 6 тропинках, 93 готовы и публикуются.**
 
-🌐 **[Открыть курс →](https://ai.madzhitov.ru)** · зеркало [madzhitov.github.io/ai-course](https://madzhitov.github.io/ai-course/)
+🌐 **[Открыть курс →](https://artfcts.ru)** · зеркало [madzhitov.github.io/ai-course](https://madzhitov.github.io/ai-course/)
 
 📬 **Автор и поддержка:** Руслан Маджитов · Telegram: [@madzhitov](https://t.me/madzhitov) · Канал [@artefakty_ai](https://t.me/artefakty_ai)
 

@@ -1,6 +1,6 @@
 {
   "course": "Артефакты",
-  "site": "https://ai.madzhitov.ru",
+  "site": "https://artfcts.ru",
   "updated": "2026-12-05",
   "total": 135,
   "published": 122,
@@ -14,8 +14,8 @@
       "title": "Что такое генеративный ИИ и как он работает",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-1"
+      "url": "https://artfcts.ru/lessons/1.html",
+      "app_url": "https://artfcts.ru/#lesson-1"
     },
     {
       "id": 2,
@@ -25,8 +25,8 @@
       "title": "Семейства LLM: GPT, Claude, Gemini, Llama, Mistral",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-2"
+      "url": "https://artfcts.ru/lessons/2.html",
+      "app_url": "https://artfcts.ru/#lesson-2"
     },
     {
       "id": 3,
@@ -36,8 +36,8 @@
       "title": "Ответственное использование ИИ — риски и как с ними жить",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-3"
+      "url": "https://artfcts.ru/lessons/3.html",
+      "app_url": "https://artfcts.ru/#lesson-3"
     },
     {
       "id": 4,
@@ -47,8 +47,8 @@
       "title": "Основы промпт-инжиниринга",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-4"
+      "url": "https://artfcts.ru/lessons/4.html",
+      "app_url": "https://artfcts.ru/#lesson-4"
     },
     {
       "id": 5,
@@ -58,8 +58,8 @@
       "title": "Продвинутые техники промптов: CoT, ReAct, chaining",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-5"
+      "url": "https://artfcts.ru/lessons/5.html",
+      "app_url": "https://artfcts.ru/#lesson-5"
     },
     {
       "id": 6,
@@ -69,8 +69,8 @@
       "title": "Первое приложение — генерация текста через API",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-6"
+      "url": "https://artfcts.ru/lessons/6.html",
+      "app_url": "https://artfcts.ru/#lesson-6"
     },
     {
       "id": 7,
@@ -80,8 +80,8 @@
       "title": "Чат-приложение с памятью",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/7.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-7"
+      "url": "https://artfcts.ru/lessons/7.html",
+      "app_url": "https://artfcts.ru/#lesson-7"
     },
     {
       "id": 8,
@@ -91,8 +91,8 @@
       "title": "Поиск с эмбеддингами (semantic search)",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/8.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-8"
+      "url": "https://artfcts.ru/lessons/8.html",
+      "app_url": "https://artfcts.ru/#lesson-8"
     },
     {
       "id": 9,
@@ -102,8 +102,8 @@
       "title": "Генерация изображений",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/9.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-9"
+      "url": "https://artfcts.ru/lessons/9.html",
+      "app_url": "https://artfcts.ru/#lesson-9"
     },
     {
       "id": 10,
@@ -113,8 +113,8 @@
       "title": "Low-code приложения с ИИ",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/10.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-10"
+      "url": "https://artfcts.ru/lessons/10.html",
+      "app_url": "https://artfcts.ru/#lesson-10"
     },
     {
       "id": 11,
@@ -124,8 +124,8 @@
       "title": "UX для ИИ-приложений",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/11.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-11"
+      "url": "https://artfcts.ru/lessons/11.html",
+      "app_url": "https://artfcts.ru/#lesson-11"
     },
     {
       "id": 12,
@@ -135,8 +135,8 @@
       "title": "Безопасность ИИ-приложений",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/12.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-12"
+      "url": "https://artfcts.ru/lessons/12.html",
+      "app_url": "https://artfcts.ru/#lesson-12"
     },
     {
       "id": 13,
@@ -146,8 +146,8 @@
       "title": "Function Calling — ИИ вызывает твои функции",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/13.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-13"
+      "url": "https://artfcts.ru/lessons/13.html",
+      "app_url": "https://artfcts.ru/#lesson-13"
     },
     {
       "id": 14,
@@ -157,8 +157,8 @@
       "title": "RAG и векторные БД",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/14.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-14"
+      "url": "https://artfcts.ru/lessons/14.html",
+      "app_url": "https://artfcts.ru/#lesson-14"
     },
     {
       "id": 15,
@@ -168,8 +168,8 @@
       "title": "Жизненный цикл GenAI-приложения",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/15.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-15"
+      "url": "https://artfcts.ru/lessons/15.html",
+      "app_url": "https://artfcts.ru/#lesson-15"
     },
     {
       "id": 16,
@@ -179,8 +179,8 @@
       "title": "Что такое ИИ-агенты",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/16.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-16"
+      "url": "https://artfcts.ru/lessons/16.html",
+      "app_url": "https://artfcts.ru/#lesson-16"
     },
     {
       "id": 17,
@@ -190,8 +190,8 @@
       "title": "Обзор агентских фреймворков",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/17.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-17"
+      "url": "https://artfcts.ru/lessons/17.html",
+      "app_url": "https://artfcts.ru/#lesson-17"
     },
     {
       "id": 18,
@@ -201,8 +201,8 @@
       "title": "Паттерны проектирования агентов",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/18.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-18"
+      "url": "https://artfcts.ru/lessons/18.html",
+      "app_url": "https://artfcts.ru/#lesson-18"
     },
     {
       "id": 19,
@@ -212,8 +212,8 @@
       "title": "Использование инструментов агентами",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/19.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-19"
+      "url": "https://artfcts.ru/lessons/19.html",
+      "app_url": "https://artfcts.ru/#lesson-19"
     },
     {
       "id": 20,
@@ -223,8 +223,8 @@
       "title": "Agentic RAG",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/20.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-20"
+      "url": "https://artfcts.ru/lessons/20.html",
+      "app_url": "https://artfcts.ru/#lesson-20"
     },
     {
       "id": 21,
@@ -234,8 +234,8 @@
       "title": "Доверие и безопасность агентов",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/21.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-21"
+      "url": "https://artfcts.ru/lessons/21.html",
+      "app_url": "https://artfcts.ru/#lesson-21"
     },
     {
       "id": 22,
@@ -245,8 +245,8 @@
       "title": "Планирование задач агентом",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/22.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-22"
+      "url": "https://artfcts.ru/lessons/22.html",
+      "app_url": "https://artfcts.ru/#lesson-22"
     },
     {
       "id": 23,
@@ -256,8 +256,8 @@
       "title": "Мульти-агентные системы",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/23.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-23"
+      "url": "https://artfcts.ru/lessons/23.html",
+      "app_url": "https://artfcts.ru/#lesson-23"
     },
     {
       "id": 24,
@@ -267,8 +267,8 @@
       "title": "Метакогниция и саморефлексия агентов",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/24.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-24"
+      "url": "https://artfcts.ru/lessons/24.html",
+      "app_url": "https://artfcts.ru/#lesson-24"
     },
     {
       "id": 25,
@@ -278,8 +278,8 @@
       "title": "Контекст-инжиниринг и память агентов",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/25.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-25"
+      "url": "https://artfcts.ru/lessons/25.html",
+      "app_url": "https://artfcts.ru/#lesson-25"
     },
     {
       "id": 26,
@@ -289,8 +289,8 @@
       "title": "Microsoft Agent Framework",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/26.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-26"
+      "url": "https://artfcts.ru/lessons/26.html",
+      "app_url": "https://artfcts.ru/#lesson-26"
     },
     {
       "id": 27,
@@ -300,8 +300,8 @@
       "title": "Browser-use агенты",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/27.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-27"
+      "url": "https://artfcts.ru/lessons/27.html",
+      "app_url": "https://artfcts.ru/#lesson-27"
     },
     {
       "id": 28,
@@ -311,8 +311,8 @@
       "title": "Агентские протоколы (MCP)",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/28.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-28"
+      "url": "https://artfcts.ru/lessons/28.html",
+      "app_url": "https://artfcts.ru/#lesson-28"
     },
     {
       "id": 29,
@@ -322,8 +322,8 @@
       "title": "Агенты в продакшене",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/29.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-29"
+      "url": "https://artfcts.ru/lessons/29.html",
+      "app_url": "https://artfcts.ru/#lesson-29"
     },
     {
       "id": 30,
@@ -333,8 +333,8 @@
       "title": "Повторение фазы 2: чек-лист агента",
       "duration": 30,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/30.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-30"
+      "url": "https://artfcts.ru/lessons/30.html",
+      "app_url": "https://artfcts.ru/#lesson-30"
     },
     {
       "id": 31,
@@ -344,8 +344,8 @@
       "title": "Введение в ИИ как науку",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/31.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-31"
+      "url": "https://artfcts.ru/lessons/31.html",
+      "app_url": "https://artfcts.ru/#lesson-31"
     },
     {
       "id": 32,
@@ -355,8 +355,8 @@
       "title": "Символьный ИИ и графы знаний",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/32.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-32"
+      "url": "https://artfcts.ru/lessons/32.html",
+      "app_url": "https://artfcts.ru/#lesson-32"
     },
     {
       "id": 33,
@@ -366,8 +366,8 @@
       "title": "Перцептрон — самая простая нейросеть",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/33.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-33"
+      "url": "https://artfcts.ru/lessons/33.html",
+      "app_url": "https://artfcts.ru/#lesson-33"
     },
     {
       "id": 34,
@@ -377,8 +377,8 @@
       "title": "Свой framework для нейросетей на NumPy",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/34.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-34"
+      "url": "https://artfcts.ru/lessons/34.html",
+      "app_url": "https://artfcts.ru/#lesson-34"
     },
     {
       "id": 35,
@@ -388,8 +388,8 @@
       "title": "Знакомство с PyTorch / TensorFlow",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/35.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-35"
+      "url": "https://artfcts.ru/lessons/35.html",
+      "app_url": "https://artfcts.ru/#lesson-35"
     },
     {
       "id": 36,
@@ -399,8 +399,8 @@
       "title": "Введение в компьютерное зрение",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/36.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-36"
+      "url": "https://artfcts.ru/lessons/36.html",
+      "app_url": "https://artfcts.ru/#lesson-36"
     },
     {
       "id": 37,
@@ -410,8 +410,8 @@
       "title": "Свёрточные нейросети (CNN)",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/37.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-37"
+      "url": "https://artfcts.ru/lessons/37.html",
+      "app_url": "https://artfcts.ru/#lesson-37"
     },
     {
       "id": 38,
@@ -421,8 +421,8 @@
       "title": "Transfer Learning",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/38.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-38"
+      "url": "https://artfcts.ru/lessons/38.html",
+      "app_url": "https://artfcts.ru/#lesson-38"
     },
     {
       "id": 39,
@@ -432,8 +432,8 @@
       "title": "Автоэнкодеры",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/39.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-39"
+      "url": "https://artfcts.ru/lessons/39.html",
+      "app_url": "https://artfcts.ru/#lesson-39"
     },
     {
       "id": 40,
@@ -443,8 +443,8 @@
       "title": "GAN — генеративно-состязательные сети",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/40.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-40"
+      "url": "https://artfcts.ru/lessons/40.html",
+      "app_url": "https://artfcts.ru/#lesson-40"
     },
     {
       "id": 41,
@@ -454,8 +454,8 @@
       "title": "Object Detection",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/41.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-41"
+      "url": "https://artfcts.ru/lessons/41.html",
+      "app_url": "https://artfcts.ru/#lesson-41"
     },
     {
       "id": 42,
@@ -465,8 +465,8 @@
       "title": "Сегментация изображений",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/42.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-42"
+      "url": "https://artfcts.ru/lessons/42.html",
+      "app_url": "https://artfcts.ru/#lesson-42"
     },
     {
       "id": 43,
@@ -476,8 +476,8 @@
       "title": "Представление текста (BoW, TF-IDF)",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/43.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-43"
+      "url": "https://artfcts.ru/lessons/43.html",
+      "app_url": "https://artfcts.ru/#lesson-43"
     },
     {
       "id": 44,
@@ -487,8 +487,8 @@
       "title": "Эмбеддинги слов (Word2Vec, GloVe)",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/44.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-44"
+      "url": "https://artfcts.ru/lessons/44.html",
+      "app_url": "https://artfcts.ru/#lesson-44"
     },
     {
       "id": 45,
@@ -498,8 +498,8 @@
       "title": "Языковое моделирование",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/45.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-45"
+      "url": "https://artfcts.ru/lessons/45.html",
+      "app_url": "https://artfcts.ru/#lesson-45"
     },
     {
       "id": 46,
@@ -509,8 +509,8 @@
       "title": "Рекуррентные сети (RNN, LSTM)",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/46.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-46"
+      "url": "https://artfcts.ru/lessons/46.html",
+      "app_url": "https://artfcts.ru/#lesson-46"
     },
     {
       "id": 47,
@@ -520,8 +520,8 @@
       "title": "Генеративные сети для текста (seq2seq, attention)",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/47.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-47"
+      "url": "https://artfcts.ru/lessons/47.html",
+      "app_url": "https://artfcts.ru/#lesson-47"
     },
     {
       "id": 48,
@@ -531,8 +531,8 @@
       "title": "Трансформеры",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/48.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-48"
+      "url": "https://artfcts.ru/lessons/48.html",
+      "app_url": "https://artfcts.ru/#lesson-48"
     },
     {
       "id": 49,
@@ -542,8 +542,8 @@
       "title": "Извлечение сущностей (NER)",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/49.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-49"
+      "url": "https://artfcts.ru/lessons/49.html",
+      "app_url": "https://artfcts.ru/#lesson-49"
     },
     {
       "id": 50,
@@ -553,19 +553,19 @@
       "title": "Большие языковые модели изнутри",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/50.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-50"
+      "url": "https://artfcts.ru/lessons/50.html",
+      "app_url": "https://artfcts.ru/#lesson-50"
     },
     {
       "id": 51,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Что такое машинное обучение",
       "duration": 45,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/51.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-51"
+      "url": "https://artfcts.ru/lessons/51.html",
+      "app_url": "https://artfcts.ru/#lesson-51"
     },
     {
       "id": 52,
@@ -575,85 +575,85 @@
       "title": "История ML",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/52.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-52"
+      "url": "https://artfcts.ru/lessons/52.html",
+      "app_url": "https://artfcts.ru/#lesson-52"
     },
     {
       "id": 53,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Этика и справедливость в ML",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/53.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-53"
+      "url": "https://artfcts.ru/lessons/53.html",
+      "app_url": "https://artfcts.ru/#lesson-53"
     },
     {
       "id": 54,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Техники ML: train/test/val, метрики, кросс-валидация",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/54.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-54"
+      "url": "https://artfcts.ru/lessons/54.html",
+      "app_url": "https://artfcts.ru/#lesson-54"
     },
     {
       "id": 55,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Инструменты регрессии (scikit-learn, pandas)",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/55.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-55"
+      "url": "https://artfcts.ru/lessons/55.html",
+      "app_url": "https://artfcts.ru/#lesson-55"
     },
     {
       "id": 56,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Подготовка и очистка данных",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/56.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-56"
+      "url": "https://artfcts.ru/lessons/56.html",
+      "app_url": "https://artfcts.ru/#lesson-56"
     },
     {
       "id": 57,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Линейная и полиномиальная регрессия",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/57.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-57"
+      "url": "https://artfcts.ru/lessons/57.html",
+      "app_url": "https://artfcts.ru/#lesson-57"
     },
     {
       "id": 58,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Логистическая регрессия",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/58.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-58"
+      "url": "https://artfcts.ru/lessons/58.html",
+      "app_url": "https://artfcts.ru/#lesson-58"
     },
     {
       "id": 59,
-      "modified": "2026-11-30",
+      "modified": "2026-12-05",
       "track": "main",
       "phase": 4,
       "title": "Веб-приложение с ML-моделью",
       "duration": 70,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/59.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-59"
+      "url": "https://artfcts.ru/lessons/59.html",
+      "app_url": "https://artfcts.ru/#lesson-59"
     },
     {
       "id": 60,
@@ -662,8 +662,8 @@
       "title": "Введение в классификацию",
       "duration": 50,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/60.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-60"
+      "url": "https://artfcts.ru/lessons/60.html",
+      "app_url": "https://artfcts.ru/#lesson-60"
     },
     {
       "id": 61,
@@ -672,8 +672,8 @@
       "title": "Классификаторы: kNN, SVM, Decision Tree",
       "duration": 65,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/61.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-61"
+      "url": "https://artfcts.ru/lessons/61.html",
+      "app_url": "https://artfcts.ru/#lesson-61"
     },
     {
       "id": 62,
@@ -682,8 +682,8 @@
       "title": "Random Forest, Gradient Boosting, XGBoost",
       "duration": 70,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/62.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-62"
+      "url": "https://artfcts.ru/lessons/62.html",
+      "app_url": "https://artfcts.ru/#lesson-62"
     },
     {
       "id": 63,
@@ -692,8 +692,8 @@
       "title": "Прикладная классификация — сквозной проект",
       "duration": 90,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/63.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-63"
+      "url": "https://artfcts.ru/lessons/63.html",
+      "app_url": "https://artfcts.ru/#lesson-63"
     },
     {
       "id": 64,
@@ -702,8 +702,8 @@
       "title": "Кластеризация (k-means, DBSCAN)",
       "duration": 60,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/64.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-64"
+      "url": "https://artfcts.ru/lessons/64.html",
+      "app_url": "https://artfcts.ru/#lesson-64"
     },
     {
       "id": 65,
@@ -712,8 +712,8 @@
       "title": "NLP в классическом ML",
       "duration": 55,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/65.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-65"
+      "url": "https://artfcts.ru/lessons/65.html",
+      "app_url": "https://artfcts.ru/#lesson-65"
     },
     {
       "id": 66,
@@ -722,8 +722,8 @@
       "title": "Временные ряды (ARIMA, Prophet)",
       "duration": 65,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/66.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-66"
+      "url": "https://artfcts.ru/lessons/66.html",
+      "app_url": "https://artfcts.ru/#lesson-66"
     },
     {
       "id": 67,
@@ -732,8 +732,8 @@
       "title": "Reinforcement Learning — основы",
       "duration": 70,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/67.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-67"
+      "url": "https://artfcts.ru/lessons/67.html",
+      "app_url": "https://artfcts.ru/#lesson-67"
     },
     {
       "id": 68,
@@ -742,8 +742,8 @@
       "title": "RL с OpenAI Gym",
       "duration": 70,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/68.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-68"
+      "url": "https://artfcts.ru/lessons/68.html",
+      "app_url": "https://artfcts.ru/#lesson-68"
     },
     {
       "id": 69,
@@ -752,8 +752,8 @@
       "title": "Real-world кейсы и MLOps",
       "duration": 60,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/69.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-69"
+      "url": "https://artfcts.ru/lessons/69.html",
+      "app_url": "https://artfcts.ru/#lesson-69"
     },
     {
       "id": 70,
@@ -762,8 +762,8 @@
       "title": "Fine-tuning LLM (SFT, LoRA, QLoRA)",
       "duration": 80,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/70.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-70"
+      "url": "https://artfcts.ru/lessons/70.html",
+      "app_url": "https://artfcts.ru/#lesson-70"
     },
     {
       "id": 71,
@@ -772,8 +772,8 @@
       "title": "Маленькие языковые модели (SLM)",
       "duration": 50,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/71.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-71"
+      "url": "https://artfcts.ru/lessons/71.html",
+      "app_url": "https://artfcts.ru/#lesson-71"
     },
     {
       "id": 72,
@@ -782,8 +782,8 @@
       "title": "Open-source модели и экосистема",
       "duration": 55,
       "published": false,
-      "url": "https://ai.madzhitov.ru/lessons/72.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-72"
+      "url": "https://artfcts.ru/lessons/72.html",
+      "app_url": "https://artfcts.ru/#lesson-72"
     },
     {
       "id": "c1",
@@ -793,8 +793,8 @@
       "title": "Claude Artifacts — генерация кода и UI прямо в чате",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c1"
+      "url": "https://artfcts.ru/lessons/c1.html",
+      "app_url": "https://artfcts.ru/#lesson-c1"
     },
     {
       "id": "c2",
@@ -804,8 +804,8 @@
       "title": "Claude Projects — память и контекст для задач",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c2"
+      "url": "https://artfcts.ru/lessons/c2.html",
+      "app_url": "https://artfcts.ru/#lesson-c2"
     },
     {
       "id": "c3",
@@ -815,8 +815,8 @@
       "title": "MCP — Model Context Protocol",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c3"
+      "url": "https://artfcts.ru/lessons/c3.html",
+      "app_url": "https://artfcts.ru/#lesson-c3"
     },
     {
       "id": "c4",
@@ -826,8 +826,8 @@
       "title": "Computer Use — Claude управляет компьютером",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c4"
+      "url": "https://artfcts.ru/lessons/c4.html",
+      "app_url": "https://artfcts.ru/#lesson-c4"
     },
     {
       "id": "c5",
@@ -837,8 +837,8 @@
       "title": "Claude Code — CLI для разработчиков",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c5"
+      "url": "https://artfcts.ru/lessons/c5.html",
+      "app_url": "https://artfcts.ru/#lesson-c5"
     },
     {
       "id": "c6",
@@ -848,8 +848,8 @@
       "title": "Prompt caching — экономим на длинных контекстах",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c6"
+      "url": "https://artfcts.ru/lessons/c6.html",
+      "app_url": "https://artfcts.ru/#lesson-c6"
     },
     {
       "id": "c7",
@@ -859,8 +859,8 @@
       "title": "Constitutional AI и safety в Claude",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c7.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c7"
+      "url": "https://artfcts.ru/lessons/c7.html",
+      "app_url": "https://artfcts.ru/#lesson-c7"
     },
     {
       "id": "c8",
@@ -870,8 +870,8 @@
       "title": "Claude vs GPT vs Gemini: когда что",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c8.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c8"
+      "url": "https://artfcts.ru/lessons/c8.html",
+      "app_url": "https://artfcts.ru/#lesson-c8"
     },
     {
       "id": "c9",
@@ -881,8 +881,8 @@
       "title": "Claude Skills — пре-настроенные навыки",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/c9.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-c9"
+      "url": "https://artfcts.ru/lessons/c9.html",
+      "app_url": "https://artfcts.ru/#lesson-c9"
     },
     {
       "id": "p1",
@@ -892,8 +892,8 @@
       "title": "Telegram-бот для саммари длинных переписок",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p1"
+      "url": "https://artfcts.ru/lessons/p1.html",
+      "app_url": "https://artfcts.ru/#lesson-p1"
     },
     {
       "id": "p2",
@@ -903,8 +903,8 @@
       "title": "RAG над своими заметками (Obsidian / Notion)",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p2"
+      "url": "https://artfcts.ru/lessons/p2.html",
+      "app_url": "https://artfcts.ru/#lesson-p2"
     },
     {
       "id": "p3",
@@ -914,8 +914,8 @@
       "title": "Свой MCP-сервер: подключаем Claude к Notion / Linear / своему API",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p3"
+      "url": "https://artfcts.ru/lessons/p3.html",
+      "app_url": "https://artfcts.ru/#lesson-p3"
     },
     {
       "id": "p4",
@@ -925,8 +925,8 @@
       "title": "Анализ счетов и чеков через Claude Vision: фото → таблица расходов",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p4"
+      "url": "https://artfcts.ru/lessons/p4.html",
+      "app_url": "https://artfcts.ru/#lesson-p4"
     },
     {
       "id": "p5",
@@ -936,8 +936,8 @@
       "title": "ИИ-ресёрчер конкурентов с дайджестом на почту",
       "duration": 120,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p5"
+      "url": "https://artfcts.ru/lessons/p5.html",
+      "app_url": "https://artfcts.ru/#lesson-p5"
     },
     {
       "id": "p6",
@@ -947,8 +947,8 @@
       "title": "Self-hosted Perplexity: Q&A с поиском по твоим данным",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p6"
+      "url": "https://artfcts.ru/lessons/p6.html",
+      "app_url": "https://artfcts.ru/#lesson-p6"
     },
     {
       "id": "p7",
@@ -958,8 +958,8 @@
       "title": "AI-помощник для встреч: транскрипция + summary + задачи в Notion",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p7.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p7"
+      "url": "https://artfcts.ru/lessons/p7.html",
+      "app_url": "https://artfcts.ru/#lesson-p7"
     },
     {
       "id": "p8",
@@ -969,8 +969,8 @@
       "title": "Анти-спам: AI классифицирует входящие письма и отвечает на простые",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p8.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p8"
+      "url": "https://artfcts.ru/lessons/p8.html",
+      "app_url": "https://artfcts.ru/#lesson-p8"
     },
     {
       "id": "p9",
@@ -980,8 +980,8 @@
       "title": "Семантический поиск по своему Telegram-каналу или чату",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p9.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p9"
+      "url": "https://artfcts.ru/lessons/p9.html",
+      "app_url": "https://artfcts.ru/#lesson-p9"
     },
     {
       "id": "p10",
@@ -991,8 +991,8 @@
       "title": "Авто-ревьюер pull request'ов на GitHub",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p10.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p10"
+      "url": "https://artfcts.ru/lessons/p10.html",
+      "app_url": "https://artfcts.ru/#lesson-p10"
     },
     {
       "id": "p11",
@@ -1002,8 +1002,8 @@
       "title": "Голосовой AI-ассистент: Whisper + Claude + TTS на твоём железе",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p11.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p11"
+      "url": "https://artfcts.ru/lessons/p11.html",
+      "app_url": "https://artfcts.ru/#lesson-p11"
     },
     {
       "id": "p12",
@@ -1013,8 +1013,8 @@
       "title": "Свой Claude Skill: упаковываем рутинную задачу в навык",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p12.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p12"
+      "url": "https://artfcts.ru/lessons/p12.html",
+      "app_url": "https://artfcts.ru/#lesson-p12"
     },
     {
       "id": "p13",
@@ -1024,8 +1024,8 @@
       "title": "Browser-расширение «AI рядом с текстом»: объяснить, упростить, перевести выделенное",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p13.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p13"
+      "url": "https://artfcts.ru/lessons/p13.html",
+      "app_url": "https://artfcts.ru/#lesson-p13"
     },
     {
       "id": "p14",
@@ -1035,8 +1035,8 @@
       "title": "Локальный AI на Ollama: всё работает на твоём ноутбуке, без облака",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p14.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p14"
+      "url": "https://artfcts.ru/lessons/p14.html",
+      "app_url": "https://artfcts.ru/#lesson-p14"
     },
     {
       "id": "p15",
@@ -1046,8 +1046,8 @@
       "title": "Личный AI-секретарь: автоответы на типовые email + дневной чек-ин",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p15.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p15"
+      "url": "https://artfcts.ru/lessons/p15.html",
+      "app_url": "https://artfcts.ru/#lesson-p15"
     },
     {
       "id": "p16",
@@ -1057,8 +1057,8 @@
       "title": "AI-репетитор Сократическим методом: интерактивная среда для школьника",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p16.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p16"
+      "url": "https://artfcts.ru/lessons/p16.html",
+      "app_url": "https://artfcts.ru/#lesson-p16"
     },
     {
       "id": "p17",
@@ -1068,8 +1068,8 @@
       "title": "Конспект лекции из аудио: Whisper + Claude → структурированный markdown",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p17.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p17"
+      "url": "https://artfcts.ru/lessons/p17.html",
+      "app_url": "https://artfcts.ru/#lesson-p17"
     },
     {
       "id": "p18",
@@ -1079,8 +1079,8 @@
       "title": "Генератор Anki-карточек из PDF учебника для подготовки к экзамену",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p18.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p18"
+      "url": "https://artfcts.ru/lessons/p18.html",
+      "app_url": "https://artfcts.ru/#lesson-p18"
     },
     {
       "id": "p19",
@@ -1090,8 +1090,8 @@
       "title": "TG-бот для саммари длинных чатов на GigaChat (без VPN)",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p19.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p19"
+      "url": "https://artfcts.ru/lessons/p19.html",
+      "app_url": "https://artfcts.ru/#lesson-p19"
     },
     {
       "id": "p20",
@@ -1101,8 +1101,8 @@
       "title": "AI-помощник продавца Wildberries на YandexGPT",
       "duration": 120,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p20.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p20"
+      "url": "https://artfcts.ru/lessons/p20.html",
+      "app_url": "https://artfcts.ru/#lesson-p20"
     },
     {
       "id": "p21",
@@ -1112,8 +1112,8 @@
       "title": "Локальный AI-секретарь на Ollama — без облака и подписок",
       "duration": 75,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p21.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p21"
+      "url": "https://artfcts.ru/lessons/p21.html",
+      "app_url": "https://artfcts.ru/#lesson-p21"
     },
     {
       "id": "p22",
@@ -1123,8 +1123,8 @@
       "title": "RAG для своих документов (госуслуги, медкарта, договоры) на локальных моделях",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/p22.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-p22"
+      "url": "https://artfcts.ru/lessons/p22.html",
+      "app_url": "https://artfcts.ru/#lesson-p22"
     },
     {
       "id": "i1",
@@ -1134,8 +1134,8 @@
       "title": "ИИ для юристов: договоры, документы, поиск",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i1"
+      "url": "https://artfcts.ru/lessons/i1.html",
+      "app_url": "https://artfcts.ru/#lesson-i1"
     },
     {
       "id": "i2",
@@ -1145,8 +1145,8 @@
       "title": "ИИ для маркетинга: контент, исследование, персонализация",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i2"
+      "url": "https://artfcts.ru/lessons/i2.html",
+      "app_url": "https://artfcts.ru/#lesson-i2"
     },
     {
       "id": "i3",
@@ -1156,8 +1156,8 @@
       "title": "ИИ для HR: резюме, найм, обучение",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i3"
+      "url": "https://artfcts.ru/lessons/i3.html",
+      "app_url": "https://artfcts.ru/#lesson-i3"
     },
     {
       "id": "i4",
@@ -1167,8 +1167,8 @@
       "title": "ИИ для разработчиков: вне Cursor и Copilot",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i4"
+      "url": "https://artfcts.ru/lessons/i4.html",
+      "app_url": "https://artfcts.ru/#lesson-i4"
     },
     {
       "id": "i5",
@@ -1178,8 +1178,8 @@
       "title": "ИИ для финансов: отчёты, анализ, прогнозы",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i5"
+      "url": "https://artfcts.ru/lessons/i5.html",
+      "app_url": "https://artfcts.ru/#lesson-i5"
     },
     {
       "id": "i6",
@@ -1189,8 +1189,8 @@
       "title": "ИИ для фэшн-бренда: лукбуки, описания, тон голоса, тренды",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i6"
+      "url": "https://artfcts.ru/lessons/i6.html",
+      "app_url": "https://artfcts.ru/#lesson-i6"
     },
     {
       "id": "i7",
@@ -1200,8 +1200,8 @@
       "title": "ИИ для YouTube и видеомейкеров: сценарии, превью, дубляж",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i7.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i7"
+      "url": "https://artfcts.ru/lessons/i7.html",
+      "app_url": "https://artfcts.ru/#lesson-i7"
     },
     {
       "id": "i8",
@@ -1211,8 +1211,8 @@
       "title": "ИИ для Beauty (визажист, мастер маникюра, парикмахер): соцсети, портфолио, клиенты",
       "duration": 50,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i8.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i8"
+      "url": "https://artfcts.ru/lessons/i8.html",
+      "app_url": "https://artfcts.ru/#lesson-i8"
     },
     {
       "id": "i9",
@@ -1222,8 +1222,8 @@
       "title": "ИИ для риэлторов и недвижимости: описания, переговоры, документы",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i9.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i9"
+      "url": "https://artfcts.ru/lessons/i9.html",
+      "app_url": "https://artfcts.ru/#lesson-i9"
     },
     {
       "id": "i10",
@@ -1233,8 +1233,8 @@
       "title": "ИИ для учителей и репетиторов: материалы, проверка работ, индивидуализация",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i10.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i10"
+      "url": "https://artfcts.ru/lessons/i10.html",
+      "app_url": "https://artfcts.ru/#lesson-i10"
     },
     {
       "id": "i11",
@@ -1244,8 +1244,8 @@
       "title": "ИИ для продакт-менеджеров: исследования, приоритизация, документация",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i11.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i11"
+      "url": "https://artfcts.ru/lessons/i11.html",
+      "app_url": "https://artfcts.ru/#lesson-i11"
     },
     {
       "id": "i12",
@@ -1255,8 +1255,8 @@
       "title": "ИИ для проджект-менеджеров: планирование, риски, коммуникация",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i12.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i12"
+      "url": "https://artfcts.ru/lessons/i12.html",
+      "app_url": "https://artfcts.ru/#lesson-i12"
     },
     {
       "id": "i13",
@@ -1266,8 +1266,8 @@
       "title": "Основы маркетинга: воронка, каналы, позиционирование",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i13.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i13"
+      "url": "https://artfcts.ru/lessons/i13.html",
+      "app_url": "https://artfcts.ru/#lesson-i13"
     },
     {
       "id": "i14",
@@ -1277,8 +1277,8 @@
       "title": "Основы продукта: проблема, гипотеза, метрика",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i14.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i14"
+      "url": "https://artfcts.ru/lessons/i14.html",
+      "app_url": "https://artfcts.ru/#lesson-i14"
     },
     {
       "id": "i15",
@@ -1288,8 +1288,8 @@
       "title": "Основы процессов: как команда доводит до релиза",
       "duration": 55,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/i15.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-i15"
+      "url": "https://artfcts.ru/lessons/i15.html",
+      "app_url": "https://artfcts.ru/#lesson-i15"
     },
     {
       "id": "e1",
@@ -1299,8 +1299,8 @@
       "title": "Фото холодильника → ужин: знакомство с мультимодальным AI",
       "duration": 25,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e1"
+      "url": "https://artfcts.ru/lessons/e1.html",
+      "app_url": "https://artfcts.ru/#lesson-e1"
     },
     {
       "id": "e2",
@@ -1310,8 +1310,8 @@
       "title": "Помощник родителя: объясни ребёнку и сказка на ночь",
       "duration": 30,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e2"
+      "url": "https://artfcts.ru/lessons/e2.html",
+      "app_url": "https://artfcts.ru/#lesson-e2"
     },
     {
       "id": "e3",
@@ -1321,8 +1321,8 @@
       "title": "Меню недели и список покупок для семьи",
       "duration": 25,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e3"
+      "url": "https://artfcts.ru/lessons/e3.html",
+      "app_url": "https://artfcts.ru/#lesson-e3"
     },
     {
       "id": "e4",
@@ -1332,8 +1332,8 @@
       "title": "Школьник: разбор задачи, флешкарты, проверка эссе",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e4"
+      "url": "https://artfcts.ru/lessons/e4.html",
+      "app_url": "https://artfcts.ru/#lesson-e4"
     },
     {
       "id": "e5",
@@ -1343,8 +1343,8 @@
       "title": "Резюме под вакансию + cover letter + тренажёр собеседования",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e5"
+      "url": "https://artfcts.ru/lessons/e5.html",
+      "app_url": "https://artfcts.ru/#lesson-e5"
     },
     {
       "id": "e6",
@@ -1354,8 +1354,8 @@
       "title": "Карточки товаров для Wildberries / Avito / Ozon по фото",
       "duration": 30,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e6"
+      "url": "https://artfcts.ru/lessons/e6.html",
+      "app_url": "https://artfcts.ru/#lesson-e6"
     },
     {
       "id": "e7",
@@ -1365,8 +1365,8 @@
       "title": "Ответы на отзывы + контент-план для соцсетей",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e7.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e7"
+      "url": "https://artfcts.ru/lessons/e7.html",
+      "app_url": "https://artfcts.ru/#lesson-e7"
     },
     {
       "id": "e8",
@@ -1376,8 +1376,8 @@
       "title": "План поездки + переводчик меню по фото в путешествии",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e8.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e8"
+      "url": "https://artfcts.ru/lessons/e8.html",
+      "app_url": "https://artfcts.ru/#lesson-e8"
     },
     {
       "id": "e9",
@@ -1387,8 +1387,8 @@
       "title": "Разговорный партнёр на изучаемом языке (voice mode)",
       "duration": 30,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e9.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e9"
+      "url": "https://artfcts.ru/lessons/e9.html",
+      "app_url": "https://artfcts.ru/#lesson-e9"
     },
     {
       "id": "e10",
@@ -1398,8 +1398,8 @@
       "title": "Разбор медвыписки, договора, счёта — что я подписываю?",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e10.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e10"
+      "url": "https://artfcts.ru/lessons/e10.html",
+      "app_url": "https://artfcts.ru/#lesson-e10"
     },
     {
       "id": "e11",
@@ -1409,8 +1409,8 @@
       "title": "AI без VPN — какие модели работают из коробки",
       "duration": 35,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/e11.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-e11"
+      "url": "https://artfcts.ru/lessons/e11.html",
+      "app_url": "https://artfcts.ru/#lesson-e11"
     },
     {
       "id": "v1",
@@ -1420,8 +1420,8 @@
       "title": "Калькулятор под свою задачу",
       "duration": 40,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v1.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v1"
+      "url": "https://artfcts.ru/lessons/v1.html",
+      "app_url": "https://artfcts.ru/#lesson-v1"
     },
     {
       "id": "v2",
@@ -1431,8 +1431,8 @@
       "title": "Приложение, которое помнит",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v2.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v2"
+      "url": "https://artfcts.ru/lessons/v2.html",
+      "app_url": "https://artfcts.ru/#lesson-v2"
     },
     {
       "id": "v3",
@@ -1442,8 +1442,8 @@
       "title": "Скрипт для своих выгрузок",
       "duration": 60,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v3.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v3"
+      "url": "https://artfcts.ru/lessons/v3.html",
+      "app_url": "https://artfcts.ru/#lesson-v3"
     },
     {
       "id": "v4",
@@ -1453,8 +1453,8 @@
       "title": "Бот в Telegram",
       "duration": 90,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v4.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v4"
+      "url": "https://artfcts.ru/lessons/v4.html",
+      "app_url": "https://artfcts.ru/#lesson-v4"
     },
     {
       "id": "v5",
@@ -1464,8 +1464,8 @@
       "title": "Своя ссылка в интернете",
       "duration": 30,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v5.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v5"
+      "url": "https://artfcts.ru/lessons/v5.html",
+      "app_url": "https://artfcts.ru/#lesson-v5"
     },
     {
       "id": "v6",
@@ -1475,8 +1475,8 @@
       "title": "Когда звать программиста",
       "duration": 20,
       "published": true,
-      "url": "https://ai.madzhitov.ru/lessons/v6.html",
-      "app_url": "https://ai.madzhitov.ru/#lesson-v6"
+      "url": "https://artfcts.ru/lessons/v6.html",
+      "app_url": "https://artfcts.ru/#lesson-v6"
     }
   ]
 }

@@ -1172,7 +1172,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     try { navigator.clipboard.writeText(t).then(ok, () => {}); } catch (_) {}
   }
   // печать карточки на A4 (этап 4): печатная вёрстка в v6.css (@media print), QR — на итоговый адрес карточки
-  const SITE_URL = 'https://ai.madzhitov.ru';
+  const SITE_URL = 'https://artfcts.ru';
   let qrLib = null;
   function fwPrint() {
     const c = fwCur, box = document.getElementById('v6-fwp');

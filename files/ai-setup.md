@@ -1,7 +1,7 @@
 # Мой ИИ-сетап
 
 Памятка «Артефактов» · 13 ноября 2026
-Полный разбор и источники: https://ai.madzhitov.ru/znaniya/ai-setup.html
+Полный разбор и источники: https://artfcts.ru/znaniya/ai-setup.html
 
 ## Шесть слоёв
 

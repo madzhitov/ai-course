@@ -9,16 +9,16 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Что такое машинное обучение — урок 51 · Артефакты">
 <meta property="og:description" content="За Фазу 3 ты собрал перцептрон, написал свой фреймворк на NumPy, прошёл свёрточные сети и трансформеры. Это глубокое обучение — самая заметная ветка…">
-<meta property="og:image" content="https://ai.madzhitov.ru/og/51.png?v=c177fa7d">
-<meta property="og:url" content="https://ai.madzhitov.ru/lessons/51.html">
+<meta property="og:image" content="https://artfcts.ru/og/51.png?v=5af898cc">
+<meta property="og:url" content="https://artfcts.ru/lessons/51.html">
 <meta property="og:site_name" content="Артефакты">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Что такое машинное обучение — урок 51 · Артефакты">
 <meta name="twitter:description" content="За Фазу 3 ты собрал перцептрон, написал свой фреймворк на NumPy, прошёл свёрточные сети и трансформеры. Это глубокое обучение — самая заметная ветка…">
-<meta name="twitter:image" content="https://ai.madzhitov.ru/og/51.png?v=c177fa7d">
+<meta name="twitter:image" content="https://artfcts.ru/og/51.png?v=5af898cc">
 
-<link rel="canonical" href="https://ai.madzhitov.ru/lessons/51.html">
+<link rel="canonical" href="https://artfcts.ru/lessons/51.html">
 <link rel="preload" href="../v6/fonts/golos-text-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../v6/fonts/fonts.css?v=0e1f3d7b">
 <link rel="stylesheet" href="../tropa-lesson.css?v=889f3ed1">
@@ -34,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Что такое машинное обучение — урок 51 · Артефакты","description":"За Фазу 3 ты собрал перцептрон, написал свой фреймворк на NumPy, прошёл свёрточные сети и трансформеры. Это глубокое обучение — самая заметная ветка…","url":"https://ai.madzhitov.ru/lessons/51.html","inLanguage":"ru","dateModified":"2026-11-30","image":"https://ai.madzhitov.ru/og/51.png?v=c177fa7d","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://ai.madzhitov.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Что такое машинное обучение — урок 51 · Артефакты","description":"За Фазу 3 ты собрал перцептрон, написал свой фреймворк на NumPy, прошёл свёрточные сети и трансформеры. Это глубокое обучение — самая заметная ветка…","url":"https://artfcts.ru/lessons/51.html","inLanguage":"ru","dateModified":"2026-12-05","image":"https://artfcts.ru/og/51.png?v=5af898cc","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://artfcts.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=07e2d844">
 <link rel="stylesheet" href="../v6/static.css?v=ab4badaa">
 <script defer src="../v6/shell.js?v=539dc8cc"></script>
@@ -71,7 +71,7 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Урок 51. Что такое машинное обучение</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-11-30">30.11.2026</time></p>
+    <header class="st-hero"><h1>Урок 51. Что такое машинное обучение</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-12-05">05.12.2026</time></p>
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 4. Инженер</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 51</span></div>
@@ -143,7 +143,7 @@ from sklearn.preprocessing import StandardScaler
 X, y = fetch_california_housing(return_X_y=True)
 # если не скачивается, та же таблица с нашего сайта:
 # import pandas as pd
-# df = pd.read_csv("https://ai.madzhitov.ru/data/california_housing.csv.gz")
+# df = pd.read_csv("https://artfcts.ru/data/california_housing.csv.gz")
 # X, y = df.drop(columns="MedHouseVal").values, df["MedHouseVal"].values
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
 
