@@ -1833,3 +1833,42 @@ html[data-theme="dark"] .v6-dark .v6b.is-accent { color:#16161A !important; }   
 html[data-theme="dark"] th { background:var(--surface-soft) !important; color:var(--ink) !important; }  /* таблицы оферты и «Нейросети без VPN» */
 html[data-theme="dark"] td { background-color:transparent; }
 html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-theme="dark"] body.v6 .lesson-content .v6-companies a.v6b.is-accent { color:#16161A !important; }
+
+/* ===== Живое окно: до/после, продолжение после копирования; тест по одному вопросу (05.12, ревью Codex) ===== */
+.v6g-tabs { display:flex; gap:8px; margin:16px 0 2px; }
+.v6g-tabs .v6-pill { border-radius:999px; }
+.v6g-panes { display:grid; }
+.v6g-pane { grid-area:1 / 1; min-width:0; }
+.v6g-pane.is-off { visibility:hidden; }                /* обе вкладки занимают место: окно не прыгает */
+.v6g-saved { font-size:13px; color:var(--text-2); margin:6px 0 0; }
+.v6g-exk { font-size:13px; color:var(--text-2); margin:14px 0 10px; }
+.v6g-ba { display:grid; gap:10px; }
+.v6g-bal { display:block; font-size:12px; font-weight:600; color:var(--text-2); margin-bottom:6px; }
+.v6g-before { background:var(--surface-soft); border-radius:12px; padding:12px 14px; font-size:14px; line-height:1.45; color:var(--text-2); }
+.v6g-after { background:var(--ground); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:15px; line-height:1.5; }
+.v6g-before p, .v6g-after p { margin:0; }
+.v6g-after mark { background:var(--accent-tint); color:inherit; padding:1px 2px; border-radius:0; }
+.v6g-note { display:flex; gap:10px; align-items:flex-start; margin-top:12px; font-size:14px; line-height:1.45; }
+.v6g-note img { flex-shrink:0; }
+.v6g-note p { margin:0; }
+.v6g-step { margin-top:16px; background:var(--accent-tint); border-radius:18px; padding:16px 18px; }
+.v6g-step .v6g-wfoot { margin-top:12px; }
+.v6g-sh { margin:0 0 10px; }
+.v6g-sh2 { margin:10px 0 0; font-size:14px; color:var(--text-2); display:flex; gap:4px 10px; flex-wrap:wrap; align-items:center; }
+.v6g-chk { display:flex; gap:10px; align-items:flex-start; margin:8px 0; font-size:15px; line-height:1.4; cursor:pointer; }
+.v6g-chk input { width:18px; height:18px; margin:2px 0 0; flex-shrink:0; accent-color:var(--ink); }
+.v6g-go.is-sm { height:48px; font-size:16px; padding-left:20px; gap:10px; white-space:normal; }
+.v6g-go.is-sm i { width:34px; height:34px; flex-shrink:0; }
+.v6g-qdone { display:flex; gap:4px 12px; align-items:baseline; flex-wrap:wrap; padding:10px 0; border-bottom:1px solid var(--line); }
+.v6g-qdone .v6-meta { flex-basis:100%; font-size:13px; }
+.v6g-qdone .v6-link { min-height:0; font-size:14px; }
+.v6g-qs .v6g-q { margin-top:18px; }
+.v6g-q p.v6g-qn { font-size:13px; color:var(--text-2); font-weight:400; margin:0 0 4px; }
+.v6g-qt:focus:not(:focus-visible), .v6g-rh:focus:not(:focus-visible) { outline:none; }
+.v6g-res.is-wait { background:var(--surface-soft); }
+.v6g-res.is-wait .v6g-stk { opacity:.55; }
+.v6g-why { font-size:15px; line-height:1.45; background:var(--surface); border-radius:12px; padding:10px 12px; margin:12px 0 0; }
+/* варианты ответа и вкладки на белой карточке: белая «таблетка» сливалась с фоном и не читалась как кнопка */
+.v6g-quiz .v6-pill:not([aria-pressed="true"]), .v6g-tabs .v6-pill:not([aria-pressed="true"]) { background:var(--surface-soft); }
+.v6g-quiz .v6-pill:not([aria-pressed="true"]):hover, .v6g-tabs .v6-pill:not([aria-pressed="true"]):hover { background:var(--accent-tint); }
+.v6g-sh:focus:not(:focus-visible) { outline:none; }

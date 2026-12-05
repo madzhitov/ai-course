@@ -5,7 +5,7 @@
    после основного скрипта и до разбора адреса. */
 (function () {
   'use strict';
-  const KEY = { brandStage: 'v6-brand-stage', role: 'v6-role', channels: 'v6-channels', last: 'v6-last-visit', activity: 'v6-last-activity', units: 'v6-units', notes: 'v6-notes', dates: 'v6-done-dates', tgOffer: 'v6-tg-offer', checks: 'v6-checks' };
+  const KEY = { brandStage: 'v6-brand-stage', role: 'v6-role', channels: 'v6-channels', last: 'v6-last-visit', activity: 'v6-last-activity', units: 'v6-units', notes: 'v6-notes', dates: 'v6-done-dates', tgOffer: 'v6-tg-offer', checks: 'v6-checks', tryHome: 'v6-try' };
   const jget = (k) => { try { return JSON.parse(ls.get(k) || '{}') || {}; } catch (_) { return {}; } };
   const jset = (k, v) => ls.set(k, JSON.stringify(v));
   const LONG_AWAY_DAYS = 21;
@@ -329,50 +329,128 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать ИИ</h1><p class="v6g-lead">Готовые решения на 20 минут: сделали и видите результат. А дальше Путь, где вас ведут шаг за шагом.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
   }
   // живое окно: шаг задания с промптом, места [в скобках] становятся полями
+  // Живое окно (05.12, ревью Codex): вкладки «Ваш запрос» / «Что получится» (учебный пример до и после),
+  // после копирования — куда вставить, проверка своими глазами и «Письмо готово» → следующий шаг задания.
+  // Поля помнятся в этом браузере (KEY.tryHome) и переходят в полное задание (inputs шагов с input).
   function tryWin(box) {
     const H = (D.koloda.home || {}).try; const u = H && unitById(H.unit); if (!u || !box) return;
     const st = (u.steps || []).find((x) => x.prompt && /\[[^\]]+\]/.test(x.prompt)); if (!st) return;
     const parts = st.prompt.split(/(\[[^\]]+\])/);
     const label = (i) => { const before = parts[i - 1] || ''; const line = before.split('\n').pop().replace(/[:\s]+$/, '').trim(); return line || before.trim().split('\n').filter(Boolean).pop().replace(/[:\s]+$/, '') || parts[i].slice(1, -1); };
     const holes = parts.map((p, i) => (/^\[[^\]]+\]$/.test(p) ? i : -1)).filter((i) => i >= 0);
-    const val = (n) => (H.values || [])[n] || '';
-    box.innerHTML = `<div class="v6g-wtop"><h3 class="v6g-wh">${e(u.title)}</h3><span class="v6t">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}</span></div><p class="v6g-wmeta">${e(u.result)}</p>
-      ${holes.map((i, n) => { const long = /черновик/i.test(parts[i]); const id = 'v6g-f' + n; return `<label class="v6g-l" for="${id}">${e(label(i))}</label>${long ? `<textarea id="${id}" rows="2" data-hole="${i}">${e(val(n))}</textarea>` : `<input id="${id}" data-hole="${i}" value="${e(val(n))}">`}`; }).join('')}
-      <div class="v6g-prompt" id="v6g-prompt" aria-live="polite"></div>
-      <div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" id="v6g-copy">Скопировать запрос</button><span class="v6-meta" id="v6g-done">Подойдут: ${e((u.tools || []).slice(0, 2).join(", "))}</span><a class="v6-link" href="#unit-${e(u.id)}" onclick="V6.openUnit('${e(u.id)}','home-try'); return false;">Все шаги</a></div>`;
-    const draw = () => { const out = parts.map((p, i) => { if (!holes.includes(i)) return e(p); const f = box.querySelector(`[data-hole="${i}"]`); return `<mark>${e(f && f.value.trim() ? f.value : p)}</mark>`; }).join(''); box.querySelector('#v6g-prompt').innerHTML = out; };
-    box.querySelectorAll('[data-hole]').forEach((f) => f.addEventListener('input', draw)); draw();
-    let tracked = false;
-    box.querySelector('#v6g-copy').onclick = () => {
-      const t = box.querySelector('#v6g-prompt').textContent; const msg = box.querySelector('#v6g-done');
-      const ok = () => { msg.textContent = 'Скопировано. Вставьте в чат и отправьте'; if (!tracked) { tracked = true; track('home-try-copy', { unit: u.id }); } };
-      try { navigator.clipboard.writeText(t).then(ok, () => { msg.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; }); } catch (_) { msg.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; }
+    const saved = jget(KEY.tryHome); const mine = saved.unit === u.id && Array.isArray(saved.v) ? saved.v : [];
+    const val = (n) => (typeof mine[n] === 'string' ? mine[n] : (H.values || [])[n] || '');
+    const X = H.example; const svc = H.services || [];
+    const mins = `${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}`;
+    const fields = holes.map((i, n) => { const long = /черновик/i.test(parts[i]); const id = 'v6g-f' + n; return `<label class="v6g-l" for="${id}">${e(label(i))}</label>${long ? `<textarea id="${id}" rows="2" data-hole="${i}" data-n="${n}">${e(val(n))}</textarea>` : `<input id="${id}" data-hole="${i}" data-n="${n}" value="${e(val(n))}">`}`; }).join('');
+    const ex = X ? `<div class="v6g-pane" data-pane="ex" aria-hidden="true"><p class="v6g-exk">Учебный пример: черновик из окна и письмо, которое из него собрал чат-ИИ</p>
+        <div class="v6g-ba"><div class="v6g-before"><span class="v6g-bal">Ваш черновик</span><p>${e(X.before)}</p></div>
+        <div class="v6g-after"><span class="v6g-bal">Что пришло из чата</span><p>${e(X.after).replace(e(X.mark), `<mark>${e(X.mark)}</mark>`).replace(/\n/g, '<br>')}</p></div></div>
+        <div class="v6g-note"><img src="v6/art/alesha/sticker.svg" alt="" width="44" height="44"><p><b>Алёша:</b> ${e(X.note)}</p></div></div>` : '';
+    box.innerHTML = `<div class="v6g-wtop"><h3 class="v6g-wh">${e(u.title)}</h3><span class="v6t">${mins}</span></div><p class="v6g-wmeta">${e(u.result)}</p>
+      ${X ? `<div class="v6g-tabs" role="group" aria-label="Что показать"><button type="button" class="v6-pill" data-tab="mine" aria-pressed="true">Ваш запрос</button><button type="button" class="v6-pill" data-tab="ex" aria-pressed="false">Что получится</button></div>` : ''}
+      <div class="v6g-panes"><div class="v6g-pane" data-pane="mine">${fields}
+        <div class="v6g-prompt" id="v6g-prompt" aria-live="polite"></div><p class="v6g-saved">Поля сохраняются только в этом браузере</p>
+        <div class="v6g-flow" id="v6g-flow"></div></div>${ex}</div>`;
+    const flow = box.querySelector('#v6g-flow');
+    const values = () => [...box.querySelectorAll('[data-hole]')].map((f) => f.value);
+    const draw = () => { box.querySelector('#v6g-prompt').innerHTML = parts.map((p, i) => { if (!holes.includes(i)) return e(p); const f = box.querySelector(`[data-hole="${i}"]`); return `<mark>${e(f && f.value.trim() ? f.value : p)}</mark>`; }).join(''); };
+    box.querySelectorAll('[data-hole]').forEach((f) => f.addEventListener('input', () => { draw(); jset(KEY.tryHome, { unit: u.id, v: values() }); }));
+    draw();
+    // в полное задание: черновик — в поле черновика, остальное — в «три вопроса»; примеры из окна не переносим
+    const toUnit = (step) => {
+      const s = unitState(u.id); const v = values(); const def = H.values || [];
+      const di = u.steps.findIndex((x) => x.inputKey === 'draft'); const si = u.steps.findIndex((x) => x.input != null && !x.inputKey);
+      const own = (n) => v[n].trim() && v[n].trim() !== (def[n] || '').trim();
+      holes.forEach((i, n) => { if (/черновик/i.test(parts[i]) && di >= 0 && own(n)) s.inputs[di] = v[n].trim(); });
+      const sit = holes.map((i, n) => (!/черновик/i.test(parts[i]) && own(n) ? `${label(i)}: ${v[n].trim()}` : '')).filter(Boolean).join('\n');
+      if (sit && si >= 0) s.inputs[si] = sit;
+      if (step != null) s.step = Math.max(s.step || 0, step);
+      unitSave(u.id, s);
     };
+    const openAll = (step) => { toUnit(step); V6.openUnit(u.id, 'home-try'); };
+    const tools = `Подойдут: ${e((u.tools || []).slice(0, 2).join(', '))}`;
+    let copied = false, away = false;
+    const stage = (n) => {
+      if (n === 0) flow.innerHTML = `<div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" data-f="copy">Скопировать запрос</button><span class="v6-meta" id="v6g-done">${tools}</span><a class="v6-link" href="#unit-${e(u.id)}" data-f="all">Все шаги</a></div>`;
+      if (n === 1) flow.innerHTML = `<div class="v6g-step"><p class="v6g-sh"><b>Скопировано.</b> Вставьте запрос в чат и отправьте:</p><div class="v6-btns">${svc.map((s) => `<a class="v6b is-soft is-sm" href="${e(s.url)}" target="_blank" rel="noopener" data-f="svc" data-s="${e(s.name)}">${e(s.name)} ↗</a>`).join('')}</div>
+          <p class="v6g-sh2"><button type="button" class="v6-link" data-f="back">Ответ пришёл, проверить</button> · <button type="button" class="v6-link" data-f="copy">Скопировать ещё раз</button></p></div>`;
+      if (n === 2) flow.innerHTML = `<div class="v6g-step"><p class="v6g-sh"><b>Проверьте ответ своими глазами.</b> ИИ мог ошибиться, решаете вы.</p>
+          ${(H.check || []).map((c, j) => `<label class="v6g-chk"><input type="checkbox" data-c="${j}"> ${e(c)}</label>`).join('')}
+          <div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" data-f="done">Письмо готово</button><a class="v6-link" href="#unit-${e(u.id)}" data-f="all">Не то вышло: разбор в полном задании</a></div></div>`;
+      if (n === 3) flow.innerHTML = `<div class="v6g-step is-done"><p class="v6g-sh"><b>Готово, письмо у вас.</b> Это и есть первое «я\u00a0смог».</p>
+          <a class="v6g-go is-sm" href="#unit-${e(u.id)}" data-f="next">${e(H.nextLabel || 'Следующий шаг')} <i aria-hidden="true">→</i></a></div>`;
+      // фокус на заголовок нового шага (без рамки при мыши), а не на первую кнопку: скринридер прочтёт, что сменилось
+      const sh = n && flow.querySelector('.v6g-sh'); if (sh) { sh.tabIndex = -1; sh.focus({ preventScroll: true }); }
+    };
+    stage(0);
+    const copy = () => { const t = box.querySelector('#v6g-prompt').textContent;
+      const ok = () => { if (!copied) { copied = true; track('home-try-copy', { unit: u.id }); } jset(KEY.tryHome, { unit: u.id, v: values() }); stage(1); };
+      const bad = () => { const m = flow.querySelector('#v6g-done, .v6g-sh'); if (m) m.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; };
+      try { navigator.clipboard.writeText(t).then(ok, bad); } catch (_) { bad(); } };
+    flow.addEventListener('click', (ev) => { const b = ev.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f;
+      if (f === 'copy') copy();
+      if (f === 'svc') { away = true; track('home-try-svc', { unit: u.id, s: b.dataset.s }); }
+      if (f === 'back') stage(2);
+      if (f === 'done') { toUnit(H.nextStep); track('home-try-done', { unit: u.id }); stage(3); }
+      if (f === 'all' || f === 'next') { ev.preventDefault(); openAll(f === 'next' ? H.nextStep : null); } });
+    // вернулся из чата — сразу проверка (вкладка снова видна после ухода по ссылке сервиса)
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && away && flow.isConnected && flow.querySelector('[data-f="back"]')) { away = false; stage(2); } });
+    if (X) box.querySelector('.v6g-tabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return;
+      box.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      box.querySelectorAll('.v6g-pane').forEach((p) => { const on = p.dataset.pane === b.dataset.tab; p.classList.toggle('is-off', !on); p.setAttribute('aria-hidden', String(!on)); p.inert = !on; });
+      if (b.dataset.tab === 'ex') track('home-try-example', { unit: u.id }); });
+    if (X) { const exP = box.querySelector('[data-pane="ex"]'); exP.classList.add('is-off'); exP.inert = true; }
   }
-  // «С чего мне начать»: три вопроса → первое решение и шаг Пути
+  // «С чего мне начать» (05.12, ревью Codex): по одному вопросу, сначала задача, потом где пригодится, потом опыт.
+  // Подбор учитывает уровень решения; если подходящего нет, честно говорит, почему предлагает другое.
   function startBlock() {
     const K = D.koloda, S = (K.home || {}).start || {}; const A = {}; K.audiences.forEach((a) => { A[a.id] = a; });
-    const why = (S.why || []).filter((id) => A[id]); const exp = S.exp || [];
-    const st = { why: why[0], verb: '', exp: (exp[0] || [])[0] };
+    const why = (S.why || []).filter((id) => A[id]); const exp = S.exp || []; const WL = S.whyLabels || {};
+    const V = {}; K.verbs.forEach((v) => { V[v.id] = v; });
+    const LV = { 'с нуля': 0, 'с основами': 1, 'уверенный': 2, 'продвинутый': 3 };
+    const Q = [
+      { k: 'verb', t: 'Что хочется сделать на этой неделе?', o: [...K.verbs.map((v) => [v.id, v.title]), ['any', 'Пока не знаю']] },
+      { k: 'why', t: 'Где это пригодится?', o: why.map((id) => [id, WL[id] || A[id].tab]) },
+      { k: 'exp', t: 'Пробовали уже чат-ИИ?', o: exp.map((x) => [x[0], x[1]]) },
+    ];
+    const st = { verb: null, why: null, exp: null }; let cur = 0;
+    const title = (k, v) => ((Q.find((q) => q.k === k).o.find((o) => o[0] === v) || [])[1] || '');
     const pick = () => {
-      const a = A[st.why]; let u = unitById(a.first);
-      if (st.verb) { const alt = D.units.filter((x) => hasSteps(x) && !x.review && K.units[x.id] === st.verb && D.tasks[x.task] && a.groups.includes(D.tasks[x.task].group)).sort((x, y) => x.minutes - y.minutes)[0]; if (alt) u = alt; }
-      return u;
+      const a = A[st.why]; const first = unitById(a.first); const where = (WL[st.why] || a.tab).toLowerCase();
+      if (st.verb === 'any') return { u: first };
+      const vt = `«${V[st.verb].title}»`; const top = { '0': 0, '1': 1, '2': 3 }[st.exp];
+      const pool = D.units.filter((x) => hasSteps(x) && !x.review && K.units[x.id] === st.verb && D.tasks[x.task] && a.groups.includes(D.tasks[x.task].group));
+      const fit = pool.filter((x) => (LV[x.level] || 0) <= top).sort((x, y) => (st.exp === '2' ? (LV[y.level] || 0) - (LV[x.level] || 0) : 0) || x.minutes - y.minutes);
+      if (fit.length) return { u: fit[0] };
+      if (pool.length) { const hard = pool.sort((x, y) => (LV[x.level] || 0) - (LV[y.level] || 0) || x.minutes - y.minutes)[0];
+        return { u: first, note: `Решения ${vt} ${where} рассчитаны на тех, кто уже работает с ИИ. Начните с этого, а к «${hard.title}» вернётесь позже.` }; }
+      return { u: first, note: `Готового решения ${vt} ${where} пока нет. Начните с этого: на нём видно, как ИИ работает с вашей мыслью.` };
     };
-    const opt = (k, v, t) => `<button type="button" class="v6-pill" data-g-q="${k}" data-v="${e(v)}" aria-pressed="${st[k] === v}">${e(t)}</button>`;
-    const html = () => {
-      const u = pick(); const ex = exp.find((x) => x[0] === st.exp) || exp[0] || []; const l = lessonOf(ex[2] || '1');
-      return `<div class="v6g-qs"><div class="v6g-q"><p>Для чего вам ИИ в первую очередь?</p><div class="v6g-opts">${why.map((id) => opt('why', id, A[id].tab)).join('')}</div></div>
-        <div class="v6g-q"><p>Что хочется сделать на этой неделе?</p><div class="v6g-opts">${opt('verb', '', 'Пока не знаю')}${K.verbs.map((v) => opt('verb', v.id, v.title)).join('')}</div></div>
-        <div class="v6g-q"><p>Пробовали уже чат-ИИ?</p><div class="v6g-opts">${exp.map((x) => opt('exp', x[0], x[1])).join('')}</div></div></div>
-        <div class="v6g-res" aria-live="polite"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><h3 class="v6g-rh">${e(u.title)}</h3><p class="v6g-wmeta">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')} · ${e(u.result)}</p>
-        <ol><li>Сегодня: сделать это решение, первое «я смог».</li>${l ? `<li>Потом: урок ${e(String(l.id))}, «${e(l.title)}».</li>` : ''}<li>Тетрадь запомнит, где вы остановились.</li></ol>
-        <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-start')">Начать <i aria-hidden="true">→</i></button>${l ? `<button type="button" class="v6b is-soft is-sm" onclick="openLesson(${lessonArg(l.id)})">Сначала урок</button>` : ''}</div></div>`;
+    const card = () => {
+      if (cur < Q.length) return `<div class="v6g-res is-wait"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><p class="v6g-wmeta">Появится здесь после трёх ответов.</p></div>`;
+      const { u, note } = pick(); const ex = exp.find((x) => x[0] === st.exp) || exp[0] || []; const l = lessonOf(ex[2] || '1');
+      return `<div class="v6g-res"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><h3 class="v6g-rh" tabindex="-1">${e(u.title)}</h3><p class="v6g-wmeta">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')} · ${e(u.result)}</p>
+        ${note ? `<p class="v6g-why">${e(note)}</p>` : ''}
+        <ol><li>Сегодня: сделать это решение, первое «я\u00a0смог».</li>${l ? `<li>Потом: урок ${e(String(l.id))}, «${e(l.title)}».</li>` : ''}<li>Тетрадь запомнит, где вы остановились.</li></ol>
+        <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-start')">Начать <i aria-hidden="true">→</i></button>${l ? `<button type="button" class="v6-link" onclick="openLesson(${lessonArg(l.id)})">или сначала урок ${e(String(l.id))}</button>` : ''}</div></div>`;
     };
+    const html = () => `<div class="v6g-qs">${Q.map((q, n) => n < cur
+        ? `<div class="v6g-qdone"><span class="v6-meta">${e(q.t)}</span><b>${e(title(q.k, st[q.k]))}</b><button type="button" class="v6-link" data-g-edit="${n}">изменить</button></div>`
+        : n === cur ? `<div class="v6g-q"><p class="v6g-qn">Вопрос ${n + 1} из ${Q.length}</p><p class="v6g-qt" tabindex="-1">${e(q.t)}</p><div class="v6g-opts">${q.o.map((o) => `<button type="button" class="v6-pill" data-g-q="${q.k}" data-v="${e(o[0])}" aria-pressed="${st[q.k] === o[0]}">${e(o[1])}</button>`).join('')}</div></div>` : '').join('')}</div>
+      <div aria-live="polite">${card()}</div>`;
     const wrap = document.createElement('section'); wrap.className = 'v6-sec v6g-sec'; wrap.id = 'start';
     wrap.innerHTML = `<h2 class="v6g-h2">С чего мне начать</h2><p class="v6g-sub">Три вопроса, честно и без оценок. На выходе ваше первое решение и ваш шаг на Пути.</p><div class="v6g-quiz"></div>`;
     const q = wrap.querySelector('.v6g-quiz'); q.innerHTML = html();
-    q.addEventListener('click', (ev) => { const b = ev.target.closest('[data-g-q]'); if (!b) return; st[b.dataset.gQ] = b.dataset.v; q.innerHTML = html(); track('home-start-q', { q: b.dataset.gQ, v: b.dataset.v }); });
+    // перерисовка снимает нажатую кнопку — фокус ставим предсказуемо: на следующий вопрос или на итог
+    const focus = () => { const t = q.querySelector(cur < Q.length ? '.v6g-qt' : '.v6g-rh'); if (t) t.focus({ preventScroll: true }); };
+    q.addEventListener('click', (ev) => {
+      const ed = ev.target.closest('[data-g-edit]'); if (ed) { cur = Number(ed.dataset.gEdit); q.innerHTML = html(); focus(); return; }
+      const b = ev.target.closest('[data-g-q]'); if (!b) return; st[b.dataset.gQ] = b.dataset.v;
+      cur = Q.findIndex((x) => st[x.k] == null); if (cur < 0) cur = Q.length;
+      q.innerHTML = html(); focus(); track('home-start-q', { q: b.dataset.gQ, v: b.dataset.v });
+      if (cur === Q.length) track('home-start-result', { u: pick().u.id });
+    });
     return wrap;
   }
   // решения пастелью: первое задание каждой аудитории
@@ -1476,7 +1554,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   function nbFilter(f, el) { NB.f = f; document.querySelectorAll('[data-nbf]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.nbf === f))); nbList(); }
   function nbSearch(el) { NB.q = el.value; nbList(); }
-  const NB_KEYS = () => [STORAGE_KEY, KEY.units, KEY.notes, KEY.dates, KEY.checks, KEY.role, KEY.channels];
+  const NB_KEYS = () => [STORAGE_KEY, KEY.tryHome, KEY.units, KEY.notes, KEY.dates, KEY.checks, KEY.role, KEY.channels];
   function nbExport() {
     const data = { app: 'artefakty', version: 1, date: new Date().toISOString(), keys: {} };
     NB_KEYS().forEach((k) => { const v = ls.get(k); if (v != null) data.keys[k] = v; });
