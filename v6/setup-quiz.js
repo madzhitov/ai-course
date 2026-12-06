@@ -1,4 +1,4 @@
-/* «Мой ИИ-сетап за 5 минут» (#setup, #setup-<код>). Четыре вопроса → два сервиса, запасной и три первых задания.
+/* «Мой ИИ-сетап за 5 минут» (#setup, #setup-<код>). Три вопроса → два сервиса, запасной и три первых задания.
    Правила и тексты — v6/data/setup-quiz.json, доступ и лимиты сервисов — tools/neyroseti-bez-vpn/data.json.
    Без запросов к ИИ. Грузится из v6.js по требованию (V6.openX) и регистрируется через V6.ext. */
 (function () {
@@ -17,12 +17,12 @@
   const taskOf = (code) => Q.tasks.find((t) => t.code === code);
   const opts = (id) => (Q.questions.find((q) => q.id === id) || {}).options || [];
   const optTitle = (id, code) => (opts(id).find((o) => o.code === code) || {}).title || '';
-  // код в адресе: задача, устройство, бюджет, доступ — 4 символа, например tc0n
+  // код в адресе: задача, устройство, бюджет — 3 символа, например tc0; старые коды с буквой доступа (tc0n) тоже открываются
   function parse(code) {
-    const m = /^([a-z])([pc])([012])([ny])$/.exec(code || '');
-    return m && taskOf(m[1]) ? { task: m[1], device: m[2], budget: m[3], access: m[4] } : null;
+    const m = /^([a-z])([pc])([012])[ny]?$/.exec(code || '');
+    return m && taskOf(m[1]) ? { task: m[1], device: m[2], budget: m[3] } : null;
   }
-  const codeOf = (a) => a.task + a.device + a.budget + a.access;
+  const codeOf = (a) => a.task + a.device + a.budget;
   const checked = () => {
     if (!SV || !SV.checked) return '';
     const d = new Date(SV.checked + 'T12:00:00');
@@ -39,18 +39,17 @@
     tips.push(Q.device[a.device]);
     const paid = [...main, backup].map((s) => Q.paid[s.name]).filter(Boolean);
     tips.push(a.budget === '0' ? Q.budget['0'] : paid.length ? Q.budget[a.budget].replace('{paid}', paid.join('; ')) : Q.budget.none);
-    if (a.access === 'y') {
-      const partial = ((SV && SV.services) || []).filter((s) => s.vpn === 'partial' && (s.tasks || []).includes(t.tag)).map((s) => s.name);
-      tips.push(partial.length ? Q.access.y.replace('{partial}', partial.join(', ')) : Q.access.y.replace(/^[^.]*\{partial\}\.\s*/, ''));
-    } else tips.push(Q.access.n);
+    const partial = ((SV && SV.services) || []).filter((s) => s.vpn === 'partial' && (s.tasks || []).includes(t.tag)).map((s) => s.name);
+    if (partial.length) tips.push(Q.abroad.partial.replace('{partial}', partial.join(', ')));
+    tips.push(Q.abroad.closed);
     const units = t.units.map((id) => C.D.units.find((u) => u.id === id)).filter((u) => u && !u.review && (u.steps || []).length).slice(0, 3);
     return { t, main, backup, tips, units };
   }
 
   // ---------- экраны ----------
   const head = () => `<nav class="v6-crumbs" aria-label="Где вы"><a onclick="V6.open('knowledge')">Справочник</a><span>/</span><span>Мой ИИ-сетап</span></nav>
-    <section class="v6x-head"><span class="v6-eyebrow">Четыре вопроса · около 5 минут</span><h1 class="v6-d">Мой ИИ-сетап</h1>
-      <p class="v6-lead">Ответьте на четыре вопроса и получите два сервиса, запасной и три первых задания. Без регистрации, ответы остаются в этом браузере.</p></section>`;
+    <section class="v6x-head"><span class="v6-eyebrow">Три вопроса · около 5 минут</span><h1 class="v6-d">Мой ИИ-сетап</h1>
+      <p class="v6-lead">Ответьте на три вопроса и получите два сервиса, запасной и три первых задания. Без регистрации, ответы остаются в этом браузере.</p></section>`;
 
   function question() {
     const e = C.esc, i = st.i, q = Q.questions[i];
@@ -71,7 +70,7 @@
 
   function result() {
     const e = C.esc, a = st.a, r = pick(a), code = codeOf(a);
-    const tags = [r.t.title, optTitle('device', a.device), optTitle('budget', a.budget), optTitle('access', a.access)];
+    const tags = [r.t.title, optTitle('device', a.device), optTitle('budget', a.budget)];
     const date = checked();
     return `<div class="v6x-card v6x-res" id="v6x-setup-card"><span class="v6-meta">Ваш сетап · код ${e(code)}</span>
       <h2 class="v6x-q">${e(r.main.map((s) => s.name).join(' + '))}</h2>
@@ -88,7 +87,7 @@
   function text() {
     const a = st.a, r = pick(a);
     return ['Мой ИИ-сетап · Артефакты',
-      `Задача: ${r.t.title}; ${optTitle('device', a.device).toLowerCase()}; ${optTitle('budget', a.budget).toLowerCase()}; ${optTitle('access', a.access).toLowerCase()}`,
+      `Задача: ${r.t.title}; ${optTitle('device', a.device).toLowerCase()}; ${optTitle('budget', a.budget).toLowerCase()}`,
       `Основные: ${r.main.map((s) => s.name).join(', ')}`, `Запасной: ${r.backup.name}`, '', 'Первые задания:',
       ...r.units.map((u, k) => `${k + 1}. ${u.title} — ${site()}#unit-${u.id}`), '', `Подобрать свой: ${site()}#setup-${codeOf(a)}`].join('\n');
   }
@@ -107,7 +106,7 @@
       const code4 = codeOf(st.a);
       ls.set(KEY, JSON.stringify({ code: code4, date: new Date().toISOString() }));
       try { history.replaceState(null, '', '#setup-' + code4); } catch (_) {}
-      C.track('setup-done', { code: code4, task: st.a.task, device: st.a.device, budget: st.a.budget, access: st.a.access });
+      C.track('setup-done', { code: code4, task: st.a.task, device: st.a.device, budget: st.a.budget });
     }
     draw();
   }

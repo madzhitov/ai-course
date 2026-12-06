@@ -1098,7 +1098,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <div class="v6-kbody">${body}</div></section>
         <section class="v6-psec"><a class="v6-learn-s is-ready" href="/pochitat/"><span><b>Почитать</b><span class="v6-meta">лонгриды: ИИ-сетап, ИИ и закон, что умеет кабинет маркетплейса, что изменилось за месяц</span></span><span class="v6-meta">открыть полку →</span></a>
           <p class="v6-roleline"><span>Ещё:</span><a href="#resources" onclick="openStaticPage('resources'); return false;">Источники уроков</a><a href="/tools/neyroseti-bez-vpn/">Нейросети без VPN</a></p></section>
-        <section class="v6-psec" style="padding-top:0">${xDoor('setup', 'Мой ИИ-сетап за 5 минут', 'четыре вопроса, два сервиса и три первых задания', 'knowledge')}${xDoor('fake', 'Найди выдумку', 'пять ответов ИИ, в каждом одна ошибка: найдите её', 'knowledge')}</section>`;
+        <section class="v6-psec" style="padding-top:0">${xDoor('setup', 'Мой ИИ-сетап за 5 минут', 'три вопроса, два сервиса и три первых задания', 'knowledge')}${xDoor('fake', 'Найди выдумку', 'пять ответов ИИ, в каждом одна ошибка: найдите её', 'knowledge')}</section>`;
       if (KT === 'fw') fwList(); else if (KT === 'dict') dictList(); else if (KT === 'tools') toolList(); else lessonList();
     }).catch(() => fail('v6-kn'));
   }

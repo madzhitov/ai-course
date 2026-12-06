@@ -34,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Сегментация изображений — урок 42 · Артефакты","description":"Сегментация — предельная точность локализации: класс для каждого пикселя. Это последний урок блока зрения, дальше (урок 43) начинается работа с текстом.","url":"https://artfcts.ru/lessons/42.html","inLanguage":"ru","dateModified":"2026-10-29","image":"https://artfcts.ru/og/42.png?v=7d90df8a","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://artfcts.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Сегментация изображений — урок 42 · Артефакты","description":"Сегментация — предельная точность локализации: класс для каждого пикселя. Это последний урок блока зрения, дальше (урок 43) начинается работа с текстом.","url":"https://artfcts.ru/lessons/42.html","inLanguage":"ru","dateModified":"2026-12-06","image":"https://artfcts.ru/og/42.png?v=7d90df8a","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://artfcts.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=07e2d844">
 <link rel="stylesheet" href="../v6/static.css?v=ab4badaa">
 <script defer src="../v6/shell.js?v=539dc8cc"></script>
@@ -71,7 +71,7 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Урок 42. Сегментация изображений</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-10-29">29.10.2026</time></p>
+    <header class="st-hero"><h1>Урок 42. Сегментация изображений</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-12-06">06.12.2026</time></p>
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 3. Практик</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 42</span></div>
@@ -155,7 +155,8 @@ Dice = 2·|A ∩ B| / (|A| + |B|)    (он же F1 по пикселям)</code>
 <li><strong>Полуавтоматика.</strong> Умные ножницы, суперпиксели, заливка по порогу: инструмент предлагает контур, человек правит.</li>
 <li><strong>Слабая разметка.</strong> Учиться на дешёвых сигналах вместо масок: ярлык картинки, рамка, точка, штрихи поверх объекта.</li>
 </ul>
-<p><strong>Промптовые модели («сегментируй что угодно»).</strong> Ты ничего не обучаешь: даёшь подсказку (клик, точку, рамку) и получаешь маску. Два нюанса. SAM и SAM 2 отдают <em>контур</em>, но не знают <em>класс</em>; SAM 3 (Meta, ноябрь 2025) уже принимает короткую текстовую подсказку вроде «yellow school bus» и находит все такие объекты. И такие модели хороши на бытовых фото, а на специфике (медицинские срезы, спутники) проседают. Выгоднее всего разгонять ими разметку: модель предлагает маску, человек правит, дальше на этих масках учится твоя сеть.</p>
+<p><strong>Промптовые модели («сегментируй что угодно»).</strong> Ты ничего не обучаешь: даёшь подсказку (клик, точку, рамку) и получаешь маску. Два нюанса. SAM и SAM 2 отдают <em>контур</em>, но не знают <em>класс</em>; SAM 3 (Meta*, ноябрь 2025) уже принимает короткую текстовую подсказку вроде «yellow school bus» и находит все такие объекты. И такие модели хороши на бытовых фото, а на специфике (медицинские срезы, спутники) проседают. Выгоднее всего разгонять ими разметку: модель предлагает маску, человек правит, дальше на этих масках учится твоя сеть.</p>
+<p><small>* Meta признана в России экстремистской организацией.</small></p>
 
 <h2>9. Код: маленький U-Net на PyTorch</h2>
 <p>Скелет: архитектура со skip, комбинированный loss, подсчёт IoU. Датасет свой — картинки и маски одного размера.</p>

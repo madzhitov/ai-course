@@ -19,7 +19,7 @@
     },
     {
       "id": 2,
-      "modified": "2026-10-29",
+      "modified": "2026-12-06",
       "track": "main",
       "phase": 1,
       "title": "Семейства LLM: GPT, Claude, Gemini, Llama, Mistral",
@@ -85,7 +85,7 @@
     },
     {
       "id": 8,
-      "modified": "2026-10-29",
+      "modified": "2026-12-06",
       "track": "main",
       "phase": 1,
       "title": "Поиск с эмбеддингами (semantic search)",
@@ -459,7 +459,7 @@
     },
     {
       "id": 42,
-      "modified": "2026-10-29",
+      "modified": "2026-12-06",
       "track": "main",
       "phase": 3,
       "title": "Сегментация изображений",
@@ -1029,7 +1029,7 @@
     },
     {
       "id": "p14",
-      "modified": "2026-10-07",
+      "modified": "2026-12-06",
       "track": "projects",
       "phase": null,
       "title": "Локальный AI на Ollama: всё работает на твоём ноутбуке, без облака",
