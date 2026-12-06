@@ -34,7 +34,7 @@
   .pp-open a { display:inline-block; background:var(--accent); color:#fff; padding:11px 18px; border-radius:11px; text-decoration:none; font-weight:600; }
   .pp-open a:hover { background:#26543f; }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Agentic RAG — урок 20 · Артефакты","description":"Классический RAG (Урок 14) = «один поиск, один ответ». Это решает 70% запросов. Но когда вопрос сложнее одного факта — классический RAG ломается.","url":"https://artfcts.ru/lessons/20.html","inLanguage":"ru","dateModified":"2026-10-29","image":"https://artfcts.ru/og/20.png?v=05558fc5","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://artfcts.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Agentic RAG — урок 20 · Артефакты","description":"Классический RAG (Урок 14) = «один поиск, один ответ». Это решает 70% запросов. Но когда вопрос сложнее одного факта — классический RAG ломается.","url":"https://artfcts.ru/lessons/20.html","inLanguage":"ru","dateModified":"2026-12-06","image":"https://artfcts.ru/og/20.png?v=05558fc5","isPartOf":{"@type":"Course","name":"Артефакты","url":"https://artfcts.ru/"},"provider":{"@type":"Person","name":"Руслан Маджитов","url":"https://madzhitov.ru"}}</script>
 <link rel="stylesheet" href="../v6/v6.css?v=07e2d844">
 <link rel="stylesheet" href="../v6/static.css?v=ab4badaa">
 <script defer src="../v6/shell.js?v=539dc8cc"></script>
@@ -71,7 +71,7 @@
 <main class="lesson-content" id="lesson-content">
   <div class="lesson-view">
     <nav class="st-crumb" aria-label="Навигация"><a href="../">Артефакты</a><span aria-hidden="true">/</span><a href="./">Уроки</a></nav>
-    <header class="st-hero"><h1>Урок 20. Agentic RAG</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-10-29">29.10.2026</time></p>
+    <header class="st-hero"><h1>Урок 20. Agentic RAG</h1><p class="st-meta st-dates">Материал обновлён <time datetime="2026-12-06">06.12.2026</time></p>
 
 </header>
     <div class="st-card"><div class="lcrumb"><span class="lcrumb-ph">Фаза 2. Строитель</span><span class="lcrumb-sep">·</span><span class="lcrumb-step">Урок 20</span></div>
@@ -104,12 +104,13 @@
 
 <h2>2. Когда обычный RAG не справится</h2>
 <ul>
-<li><strong>Multi-hop вопросы.</strong> «Кто основал компанию, которая купила Instagram в 2012?» — два связанных факта.</li>
+<li><strong>Multi-hop вопросы.</strong> «Кто основал компанию, которая купила Instagram* в 2012?» — два связанных факта.</li>
 <li><strong>Сравнения.</strong> «Чем наша цена отличается от рыночной».</li>
 <li><strong>Агрегация.</strong> «Сколько у нас контрактов с штрафом больше $10k».</li>
 <li><strong>Условные запросы.</strong> «Если есть упоминание X — найди связанное Y».</li>
 <li><strong>Гибридные данные.</strong> Документы + БД + актуальные новости.</li>
 </ul>
+<p><small>* Instagram и Facebook принадлежат Meta, признанной в России экстремистской организацией.</small></p>
 
 <h2>3. Базовый паттерн Agentic RAG</h2>
 <pre><code>while not ready:
