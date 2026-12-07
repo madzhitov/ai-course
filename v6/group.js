@@ -18,6 +18,8 @@
   // задания с критериями — те же, что знает сервер (lib/groups.mjs → catalog)
   function catalog() {
     const out = [];
+    // 07.12: задания «Учёбы» первыми — группу чаще собирают преподаватели
+    (C.D.units || []).forEach((u) => { if (u.gate && (u.gate.rubric || []).length) out.push({ id: 'unit:' + u.id, title: u.title, task: u.gate.task, rubric: u.gate.rubric, group: 'Учёба с ИИ' }); });
     (C.D.fw || []).forEach((c) => { if (c.gate && (c.gate.rubric || []).length) out.push({ id: 'fw:' + c.id, title: c.title, task: c.gate.task, rubric: c.gate.rubric, group: c.group || 'Справочник' }); });
     const seller = ((C.D.paths || {}).rolePaths || []).find((r) => r.id === 'seller');
     (seller ? seller.stages : []).forEach((st, i) => { const m = st.milestone; if (m && (m.rubric || []).length) out.push({ id: 'veha:seller-' + (i + 1), title: 'Веха: ' + m.title, task: m.gives || m.title, rubric: m.rubric, group: 'Путь продавца' }); });
@@ -44,7 +46,7 @@
         ${taught.map((t) => `<a class="v6gr-row" href="#group-t.${e(t.code)}"><b>${e(t.name)}</b><span class="v6-meta">вы преподаватель · код ${e(t.code)}</span></a>`).join('')}
         ${mine.map(([code, m]) => `<a class="v6gr-row" href="#group-${e(code)}"><b>${e(m.name || 'Группа ' + code)}</b><span class="v6-meta">вы участник · ${e(m.nick)}</span></a>`).join('')}</div></section>` : ''}
       <section class="v6-sec"><h2 class="v6-h2">Как это работает</h2><ol class="v6gr-how">
-        <li class="v6x-card"><b>1. Соберите группу</b><span>Выберите до 12 заданий. Например, курс по маркетингу: AIDA, JTBD и юнит-экономика.</span></li>
+        <li class="v6x-card"><b>1. Соберите группу</b><span>Выберите до 12 заданий. Например, для курсовых: план курсовой и тренажёр к защите. Для курса по маркетингу: AIDA, JTBD и юнит-экономика.</span></li>
         <li class="v6x-card"><b>2. Отправьте код</b><span>Студенты открывают ссылку, вводят ник и сдают работы. Регистрация не нужна.</span></li>
         <li class="v6x-card"><b>3. Смотрите таблицу</b><span>Алёша ставит баллы по критериям сразу после сдачи. Вы правите балл, если не согласны, и разрешаете пересдачу.</span></li></ol>
         <p class="v6-meta">Участникам должно быть 18 лет. Школьников и студентов колледжей младше 18 в группу не зовите.</p></section>
