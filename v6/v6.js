@@ -158,7 +158,8 @@
     const fa = document.activeElement;
     if (fa && fa.closest && fa.closest('.v6h, #v6-menu')) fa.blur();
     // новый экран — новая запись истории, чтобы «Назад» возвращал на предыдущий экран сайта (ревью Codex 05.12); тот же адрес — без записи
-    if (location.hash !== '#' + hash) history.pushState(null, '', '#' + hash); else history.replaceState(null, '', '#' + hash);
+    // тот же экран с параметрами (#tasks?for=…) — адрес не трогаем: фильтры каталога живут в нём (07.12)
+    if (location.hash.split('?')[0] !== '#' + hash) history.pushState(null, '', '#' + hash); else history.replaceState(null, '', location.hash);
     keepScroll = render === lastRender; lastRender = render;
     render();
   }
@@ -2093,6 +2094,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     if (hash === 'reads') { location.replace('/pochitat/'); return true; } // старые ссылки #reads → /pochitat/
     if (hash === 'alesha') { openStaticPage('home'); setTimeout(() => { if (typeof aleshaToggle === 'function') aleshaToggle(); }, 300); return true; } // кнопка «Спросить Алёшу» со статичных страниц
     if (PAGES[hash]) { open(hash); return true; }
+    let q = hash.match(/^tasks\?(.*)$/); if (q) { if (window.Koloda) Koloda.catParse(q[1]); open('tasks'); return true; } // каталог с фильтрами из адреса
     if (hash === 'dictionary' || hash === 'glossary') { openDict(); return true; }
     if (hash === 'knowledge-lessons') { KT = 'lessons'; go(hash, knowledgePage, 'knowledge'); return true; }
     if (hash === 'knowledge-tools' || hash === 'tools' || hash === 'instrumenty') { KT = 'tools'; KTERM = ''; go('knowledge-tools', knowledgePage, 'knowledge'); return true; }

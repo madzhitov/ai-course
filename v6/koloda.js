@@ -164,6 +164,7 @@
       // выбрали подборку — показываем результат: прокрутка к «Найдено N»; сняли подборку — остаёмся на месте
       if (onCat) { catChips(); catList(); const f = document.getElementById('v6-ask-t'); if (f) f.value = ''; if (CAT.p) scrollToEl(document.querySelector('.kd-found')); } else V6.open('tasks'); return; }
     const all = t.closest('[data-kd-all]'); if (all) { ev.preventDefault(); CAT.a = aud; CAT.w = wrole; CAT.v = 'all'; CAT.l = 'all'; CAT.p = ''; track('kd-all', { aud }); V6.open('tasks'); return; }
+    const gd = t.closest('[data-kd-group]'); if (gd) { if (ev.metaKey || ev.ctrlKey || ev.shiftKey) return; ev.preventDefault(); track('group-door', { from: gd.dataset.kdGroup }); V6.openX('group', '', gd.dataset.kdGroup); return; }
     const pk = t.closest('[data-kd-pick]'); if (pk) { const h = document.getElementById('kd-verbs'); if (h) h.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' }); return; }
     const wk = t.closest('[data-kd-work]'); if (wk) { ev.stopPropagation(); track('agency-door', { from: 'home-deck' }); V6.open('companies'); return; }
     if (t.closest('a')) return;
@@ -230,7 +231,39 @@
       + (pr ? ` · подборка «${esc(pr.title)}» <button type="button" class="kd-pre-x" data-kd-preset="${esc(pr.id)}">сбросить</button>` : '');
     // 29.11: каталог — сеткой тех же карт, что колода на главной (переворот, «Открыть»), а не узким списком
     box.innerHTML = items.map((c) => card(c, false, true)).join('');
+    const door = document.getElementById('kd-cat-door'); if (door) door.innerHTML = GROUP_AUD.includes(CAT.a) || GROUP_AUD.includes(CAT.p) ? groupDoor('catalog') : '';
+    catSync();
   }
+  // ---------- Фильтры каталога в адресе (07.12): #tasks?for=teacher&do=write&level=start&set=quick&q=… — ссылку можно переслать ----------
+  const LV_SLUG = { 'с нуля': 'start', 'уверенный': 'mid', 'продвинутый': 'pro' };
+  function catHash() {
+    const p = new URLSearchParams();
+    if (CAT.a !== 'all') p.set('for', CAT.a);
+    if (CAT.a === 'work' && CAT.w !== 'all') p.set('work', CAT.w);
+    if (CAT.v !== 'all') p.set('do', CAT.v);
+    if (CAT.l !== 'all') p.set('level', LV_SLUG[CAT.l] || CAT.l);
+    if (CAT.p) p.set('set', CAT.p);
+    if (CAT.q.trim()) p.set('q', CAT.q.trim());
+    if (CAT.soon) p.set('soon', '1');
+    const qs = p.toString();
+    return '#tasks' + (qs ? '?' + qs : '');
+  }
+  // каталог на экране — адрес повторяет фильтры; replaceState: щелчки по фильтрам не копятся в истории «Назад»
+  function catSync() { if (/^#tasks(\?|$)/.test(location.hash) && location.hash !== catHash()) history.replaceState(null, '', catHash()); }
+  // разбор адреса до отрисовки каталога (V6.route); незнакомые значения молча отбрасываем
+  function catParse(qs) {
+    const p = new URLSearchParams(qs), lv = Object.keys(LV_SLUG).find((k) => LV_SLUG[k] === p.get('level'));
+    CAT.a = /^(self|work|teacher|student)$/.test(p.get('for')) ? p.get('for') : 'all';
+    CAT.w = CAT.a === 'work' && /^(seller|marketing|product)$/.test(p.get('work')) ? p.get('work') : 'all';
+    CAT.v = /^[a-z]+$/.test(p.get('do') || '') ? p.get('do') : 'all';
+    CAT.l = lv || 'all';
+    CAT.p = /^[a-z0-9-]+$/.test(p.get('set') || '') ? p.get('set') : '';
+    CAT.q = (p.get('q') || '').slice(0, 200);
+    CAT.soon = p.get('soon') === '1';
+  }
+  // Вход в «Группу» (07.12): преподавателю студентов и учителю — из каталога с фильтром или подборкой «Учёба»/«Учителю»
+  const GROUP_AUD = ['teacher', 'student'];
+  const groupDoor = (from) => `<div class="v6-doorbox kd-gdoor"><span><b>Ведёте занятия у студентов?</b> Соберите группу: студенты входят по коду и сдают задания, Алёша проверяет каждую работу по критериям, вы видите всё в одной таблице. Для участников от 18 лет.</span><a class="v6b is-soft v6-btn-lg" href="#group" data-kd-group="${from}">Собрать группу</a></div>`;
   function catChips() {
     const chip = (k, v, t) => `<button type="button" data-kd-cat="${k}" data-v="${esc(v)}" aria-pressed="${CAT[k] === v}">${esc(t)}</button>`;
     document.getElementById('kd-cat-g').innerHTML = K.audiences.map((a) => chip('a', a.id, a.tab)).join('');
@@ -245,12 +278,15 @@
   // tasksPage() в v6.js рисует первый экран с поиском (#v6-ask-t) и зовёт catalog().
   function catalog(D, box, field) {
     build(D);
+    if (CAT.v !== 'all' && !K.verbs.some((x) => x.id === CAT.v)) CAT.v = 'all'; // из адреса могло прийти что угодно
+    if (CAT.p && !PRESET(CAT.p)) CAT.p = '';
     box.innerHTML = `<div class="kd-pres-h"><h2 class="v6-h2">Подборки</h2><p>С чего начать: готовые наборы заданий. Или настройте фильтры ниже.</p></div>
       <div class="kd-pres" id="kd-cat-p"></div>
       <div class="kd-fl"><span class="kd-fl-l">Для кого</span><div class="kd-chiprow" id="kd-cat-g"></div></div>
       <div class="kd-fl is-sub" id="kd-cat-wrap"><span class="kd-fl-l">Какая работа</span><div class="kd-chiprow" id="kd-cat-w"></div></div>
       <div class="kd-fl"><span class="kd-fl-l">Что сделать</span><div class="kd-chiprow" id="kd-cat-v"></div></div>
       <div class="kd-fl"><span class="kd-fl-l">Уровень</span><div class="kd-chiprow" id="kd-cat-l"></div></div>
+      <div id="kd-cat-door"></div>
       <div class="kd-found"><span id="kd-cat-found"></span>${K.soon.length ? `<label><input type="checkbox" id="kd-cat-soon"${CAT.soon ? ' checked' : ''}> показать, что скоро</label>` : ''}</div>
       <div class="kd-grid kd-cat-grid" id="kd-cat-list"></div>`;
     catChips(); catList();
@@ -267,5 +303,5 @@
   }
   // каталог с заранее выбранной аудиторией и направлением работы (страница «Для работы»)
   const catFor = (a, w) => { CAT.a = a || 'all'; CAT.w = w || 'all'; CAT.v = 'all'; CAT.l = 'all'; CAT.p = ''; };
-  window.Koloda = { mount, catalog, catFor };
+  window.Koloda = { mount, catalog, catFor, catParse };
 })();

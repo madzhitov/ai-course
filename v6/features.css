@@ -49,6 +49,9 @@
 }
 
 /* ===== Группа (#group, v6/group.js, с 05.12.2026): вход, задания участника, панель преподавателя. DESIGN.md → «Группа» ===== */
+.lesson-content .v6gr-how { margin:16px 0 12px; padding:0; } /* старое .lesson-content ol даёт отступ слева */
+.v6gr-how { list-style:none; margin:16px 0 12px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.v6gr-how li { display:flex; flex-direction:column; gap:8px; }
 .v6gr-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:24px; align-items:start; }
 .v6gr-narrow { max-width:560px; }
 .v6gr-two label, .v6gr-narrow label, #v6gr-sub label { display:flex; flex-direction:column; gap:6px; }
@@ -106,4 +109,4 @@ button.v6gr-cell:hover { outline:2px solid var(--ink); }
 html[data-theme=dark] .v6gr-st.is-ok, html[data-theme=dark] .v6gr-cell.is-ok, html[data-theme=dark] .v6gr-sc.s2 { background:#1E3A28; color:#BFE8C9; }
 html[data-theme=dark] .v6gr-res.is-ok { background:#1A2E21; }
 html[data-theme=dark] .v6gr-sc.s0 { background:#3D1F1C; color:#F5C2BD; }
-@media (max-width:900px) { .v6gr-two { grid-template-columns:1fr; } }
+@media (max-width:900px) { .v6gr-two, .v6gr-how { grid-template-columns:1fr; } }

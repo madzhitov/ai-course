@@ -34,6 +34,7 @@
     else if (k === 'search') window.openSearchOverlay();
     else if (k === 'dict') window.V6.openDict();
     else if (k === 'ktools') window.V6.route('knowledge-tools');
+    else if (k === 'group') window.V6.openX('group', '', 'header');
     else if (k.startsWith('page:')) window.openStaticPage(k.slice(5));
     else window.V6.open(k);
   });

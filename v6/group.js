@@ -38,10 +38,16 @@
   function landing() {
     const mine = Object.entries(jget(KS, {})), taught = jget(KT, []);
     const cat = catalog(); const groups = [...new Set(cat.map((t) => t.group))];
-    box.innerHTML = head('Для команды · бесплатно', 'Группа', 'Соберите группу из заданий с критериями. Участники входят по коду, без регистрации, и сдают работы. Алёша проверяет каждую по критериям, вы видите всё в одной таблице и решаете сами.') + `
+    // 07.12: группа для преподавателей вузов и курсов и для руководителей команд; школьников не берём (18+)
+    box.innerHTML = head('Для преподавателей и команд · бесплатно', 'Группа', 'Для преподавателя вуза или курсов и для руководителя команды. Соберите группу из заданий с критериями. Участники входят по коду, без регистрации, и сдают работы. Алёша проверяет каждую по критериям, вы видите всё в одной таблице и решаете сами.') + `
       ${mine.length || taught.length ? `<section class="v6-sec v6gr-mine"><h2 class="v6-h2">Ваши группы</h2><div class="v6gr-list">
         ${taught.map((t) => `<a class="v6gr-row" href="#group-t.${e(t.code)}"><b>${e(t.name)}</b><span class="v6-meta">вы преподаватель · код ${e(t.code)}</span></a>`).join('')}
         ${mine.map(([code, m]) => `<a class="v6gr-row" href="#group-${e(code)}"><b>${e(m.name || 'Группа ' + code)}</b><span class="v6-meta">вы участник · ${e(m.nick)}</span></a>`).join('')}</div></section>` : ''}
+      <section class="v6-sec"><h2 class="v6-h2">Как это работает</h2><ol class="v6gr-how">
+        <li class="v6x-card"><b>1. Соберите группу</b><span>Выберите до 12 заданий. Например, курс по маркетингу: AIDA, JTBD и юнит-экономика.</span></li>
+        <li class="v6x-card"><b>2. Отправьте код</b><span>Студенты открывают ссылку, вводят ник и сдают работы. Регистрация не нужна.</span></li>
+        <li class="v6x-card"><b>3. Смотрите таблицу</b><span>Алёша ставит баллы по критериям сразу после сдачи. Вы правите балл, если не согласны, и разрешаете пересдачу.</span></li></ol>
+        <p class="v6-meta">Участникам должно быть 18 лет. Школьников и студентов колледжей младше 18 в группу не зовите.</p></section>
       <section class="v6-sec v6gr-two">
         <form class="v6x-card v6gr-join" id="v6gr-join"><h2 class="v6x-h3">Меня позвали в группу</h2><label><span class="v6-meta">Код группы</span><input name="code" maxlength="7" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="например, k7mx2pq" required></label>
           <span class="v6-btns"><button class="v6b" type="submit">Войти</button></span><p class="v6-meta v6gr-msg" role="status"></p></form>
