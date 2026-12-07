@@ -15,7 +15,7 @@
   const track = (name, from) => { if (typeof window.umTrack === 'function') window.umTrack(name, { from }); };
   document.addEventListener('click', (e) => {
     const t = e.target.closest && e.target.closest('[data-track]');
-    if (t) track(t.dataset.track, 'footer');
+    if (t) track(t.dataset.track, t.closest('footer') ? 'footer' : 'page');
     const a = e.target.closest && e.target.closest('[data-app]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
     const k = a.dataset.app;

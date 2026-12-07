@@ -162,6 +162,16 @@
     if (location.hash.split('?')[0] !== '#' + hash) history.pushState(null, '', '#' + hash); else history.replaceState(null, '', location.hash);
     keepScroll = render === lastRender; lastRender = render;
     render();
+    view(hash);
+  }
+  // Umami режет адрес после «#» (data-exclude-hash: в #group-t.<код>.<ключ> лежит ключ преподавателя),
+  // поэтому экран приложения шлём событием «view»: только имя экрана, без поиска, кодов и ключей (07.12)
+  let lastView = '';
+  function view(hash) {
+    let r = String(hash || 'home').split('?')[0];
+    if (/^group/.test(r)) r = 'group'; else if (/^(term|glossary)-/.test(r)) r = 'term'; else r = r.replace(/[^a-z0-9.-]/gi, '').slice(0, 60);
+    if (r === lastView) return; lastView = r;
+    track('view', { r });
   }
   function toggleMenu() {
     if (!document.body.classList.contains('v6') && typeof toggleSidebar === 'function') { toggleSidebar(); return; }
