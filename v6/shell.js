@@ -101,16 +101,29 @@ document.addEventListener('click', function (e) {
   img.src = img.getAttribute('src').replace(/logo-anim(-dark)?\.svg.*$/, 'logo-anim' + (dark ? '-dark' : '') + '.svg?r=' + Date.now());
 });
 
-/* Логотип в подвале (05.12.2026): анимация «Своя буква» играет один раз, когда подвал появился на экране.
-   Всегда тёмная версия: подвал тёмный. При «меньше движения» SVG сам стоит. */
+/* Логотип в подвале (05.12.2026): анимация «Своя буква» играет, когда подвал появился на экране,
+   и повторяется с паузой 4 с, пока подвал виден (07.12). SVG берём один раз и перезапускаем из памяти,
+   без новых запросов. Запятая после слова гаснет вместе с буквами. При «меньше движения» не играет. */
 (function () {
+  var PASS = 3200, PAUSE = 4000;
   function footer() {
     var img = document.querySelector('.v6f-logo'); if (!img || !('IntersectionObserver' in window)) return;
-    var io = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
-      io.disconnect(); img.src = img.getAttribute('src').replace(/\?.*$/, '') + '?r=' + Date.now();
-    }, { threshold: 0.9 });
-    io.observe(img);
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var lock = img.closest('.v6f-lock'), svg = null, url = null, timer = null, seen = false;
+    function play() {
+      if (!svg) return;
+      var u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      img.src = u; if (url) URL.revokeObjectURL(url); url = u;
+      if (lock) { lock.classList.remove('is-run'); void lock.offsetWidth; lock.classList.add('is-run'); }
+      timer = setTimeout(function () { if (seen) play(); else timer = null; }, PASS + PAUSE);
+    }
+    fetch(img.getAttribute('src')).then(function (r) { return r.ok ? r.text() : null; }).then(function (t) {
+      svg = t; if (seen && !timer) play();
+    }).catch(function () {});
+    new IntersectionObserver(function (en) {
+      seen = en[0].isIntersecting;
+      if (seen && !timer) play();
+    }, { threshold: 0.9 }).observe(img);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', footer); else footer();
 })();

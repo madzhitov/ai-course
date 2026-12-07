@@ -1876,4 +1876,9 @@ html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-the
 .v6g-sh:focus:not(:focus-visible) { outline:none; }
 
 /* ===== Логотип в подвале (05.12.2026): слово-анимация вместо знака. DESIGN.md → «Логотип в подвале» ===== */
-.v6f-logo { display:block; width:min(100%, 300px); height:auto; margin:0 0 10px; }
+.v6f-lock { display:flex; align-items:flex-start; width:min(100%, 317px); margin:0 0 10px; color:#F3F0E8; } /* лого + запятая «артефакты,» (07.12) */
+.v6f-logo { display:block; width:94.74%; height:auto; margin:0; }
+.v6f-comma { display:block; width:5.26%; height:auto; flex:none; }
+.v6f-lock.is-run .v6f-comma { animation:v6f-comma 3.2s both; }
+@keyframes v6f-comma { 0%, 22.6% { opacity:1; } 27.6%, 84.7% { opacity:0; } 95.9%, 100% { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .v6f-lock.is-run .v6f-comma { animation:none; } }
