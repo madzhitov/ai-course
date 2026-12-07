@@ -462,6 +462,15 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       return `<a class="v6g-card" style="background:var(${tints[i % 4]})" href="#unit-${e(u.id)}" onclick="V6.openUnit('${e(u.id)}','home-cards'); return false;"><span class="v6g-for">${e(a.tab)}</span><h3 class="v6g-ch">${e(u.title)}</h3><span class="v6g-cr">${e(u.result)}</span><span class="v6g-crow"><span class="v6t is-white">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}</span><i aria-hidden="true">→</i></span></a>`; }).join('');
     return `<section class="v6-sec v6g-sec"><div class="v6-sec-head"><div><h2 class="v6g-h2">Решения под вашу задачу</h2><p class="v6g-sub">На каждой готовая вещь, время и сервис без VPN. Внутри шаги, запрос для ИИ и проверка результата.</p></div><a class="v6-link" href="#tasks" onclick="V6.open('tasks'); return false;">Все ${n} ${plural(n, 'решение', 'решения', 'решений')} →</a></div><div class="v6g-cards">${cards}</div></section>`;
   }
+  // «Что нового» (07.12): три последние записи CHANGELOG за 30 дней; в «Спокойной гавани» 03.12 блок потерялся
+  function newsBlock() {
+    const all = typeof CHANGELOG !== 'undefined' ? CHANGELOG : [];
+    const fresh = all.filter((c) => (Date.now() - new Date(c.date).getTime()) / 864e5 <= 30).slice(0, 3);
+    if (!fresh.length) return '';
+    const go = (c) => c.link ? `href="${e(c.link)}"` : `href="#changelog" onclick="openStaticPage('changelog'); return false;"`;
+    const cards = fresh.map((c) => `<a class="v6g-card v6g-news" ${go(c)} data-track="news-home"><span class="v6g-for">${e(fmtDateRu(c.date))}</span><h3 class="v6g-ch">${e(stripEmoji(c.title))}</h3>${(c.items || [])[0] ? `<span class="v6g-cr">${e(c.items[0].length > 150 ? c.items[0].slice(0, c.items[0].lastIndexOf(' ', 147)) + '…' : c.items[0])}</span>` : ''}</a>`).join('');
+    return `<section class="v6-sec v6g-sec"><div class="v6-sec-head"><div><h2 class="v6g-h2">Что нового</h2><p class="v6g-sub">Обновлено ${e(fmtDateRu(fresh[0].date))}. Новые задания, разделы и правки на сайте.</p></div><a class="v6-link" href="#changelog" onclick="openStaticPage('changelog'); return false;">Все изменения →</a></div><div class="v6g-cards v6g-news-row">${cards}</div></section>`;
+  }
   // карта Пути: база и уровни, «вы здесь» — первый незаконченный отрезок
   function pathBlock() {
     const P = D.paths.main; const segs = [{ k: '★', t: P.commonStart.title, ids: P.commonStart.lessons, s: 'для всех' }].concat(P.levels.map((l) => ({ k: String(l.n), t: l.title, ids: l.lessons, s: '' })));
@@ -506,7 +515,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       tryWin(box('v6g-try'));
       const rest = box('v6-home-rest'); rest.innerHTML = '';
       rest.appendChild(startBlock());
-      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
+      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + newsBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
       fetch(dataUrl('home-examples.json')).then((x) => x.ok ? x.json() : null).then((X) => {
         const slot = document.getElementById('v6-examples-slot'); if (!slot) return;
         slot.outerHTML = examplesBlock(X);

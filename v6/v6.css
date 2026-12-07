@@ -1615,6 +1615,8 @@ body.v6 { background:var(--ground) !important; }
 .v6g-cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
 .v6g-card { border-radius:24px; padding:22px; min-height:260px; display:flex; flex-direction:column; gap:8px; text-decoration:none !important; color:var(--ink) !important; transition:transform .2s; }
 .v6g-card:hover { transform:translateY(-3px); }
+@media (min-width:1101px) { .v6g-cards.v6g-news-row { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+.v6g-card.v6g-news { background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); min-height:180px; } /* «Что нового» на главной, 07.12 */
 .v6g-for { font-size:14px; color:var(--text-2); }
 .v6g-cr { font-size:15px; color:var(--text-2); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
 .v6g-crow { margin-top:auto; display:flex; justify-content:space-between; align-items:center; }

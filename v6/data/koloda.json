@@ -225,7 +225,9 @@
   "u-work-process-scheme": "show",
   "u-study-lab-table": "count",
   "u-teacher-assistant": "delegate",
-  "u-study-talk-slides": "show"
+  "u-study-talk-slides": "show",
+  "u-study-exam-plan": "decide",
+  "u-study-lecture-notes": "find"
  },
  "soon": [],
  "presets": [
@@ -286,6 +288,21 @@
     "u-ai-presentation",
     "u-ai-picture",
     "u-ai-summary"
+   ]
+  },
+  {
+   "id": "session",
+   "title": "Сессия без паники",
+   "lead": "План по билетам, тест по конспекту, тренажёр к защите",
+   "art": "notebook",
+   "ids": [
+    "u-study-exam-plan",
+    "u-study-lecture-notes",
+    "u-study-quiz",
+    "u-study-explain",
+    "u-study-mistake-log",
+    "u-study-defense",
+    "u-study-ai-rules"
    ]
   },
   {
