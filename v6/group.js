@@ -109,10 +109,18 @@
     return `<div class="v6gr-res ${w.passed ? 'is-ok' : ''}" tabindex="-1"><p class="v6gr-rh">${w.passed ? 'Зачтено' : 'Пока не зачтено'} · ${w.total} из ${w.max}</p>${w.result.summary ? `<p>${e(w.result.summary)}</p>` : ''}
       <ol class="v6gr-cl">${t.rubric.map((_, i) => crit(t, w, i)).join('')}</ol>${w.passed ? '' : '<p class="v6-meta">Пересдать можно, когда разрешит преподаватель. Напишите ему, когда доработаете.</p>'}</div>`;
   }
+  // 07.12: где лежат шаги и готовый запрос для ИИ — участник открывает их в новой вкладке и не теряет форму сдачи
+  function howTo(id) {
+    const m = /^(unit|fw|veha):(.+)$/.exec(id); if (!m) return '';
+    const fw = m[1] === 'fw' && (C.D.fw || []).find((c) => c.id === m[2]);
+    const href = m[1] === 'unit' ? '#unit-' + m[2] : m[1] === 'veha' ? '#path-seller' : fw && fw.full ? '/metody/' + m[2] + '.html' : '#fw-' + m[2];
+    const label = m[1] === 'unit' ? 'Как сделать: шаги и готовый запрос для ИИ' : m[1] === 'veha' ? 'Этот этап на пути продавца' : 'Как устроен метод и пример';
+    return `<br><a class="v6-link" href="${e(href)}" target="_blank" rel="noopener">${label} →</a>`;
+  }
   function pTask(code, r, id) {
     const t = r.group.tasks.find((x) => x.id === id); const w = (r.works || []).find((x) => x.task === id); const me = jget(KS, {})[code];
     const open = !w || w.retry; const opened = Date.now(); let pasted = false;
-    box.innerHTML = crumbs(r.group.name) + head(r.group.name, t.title, e(t.task)) + `
+    box.innerHTML = crumbs(r.group.name) + head(r.group.name, t.title, e(t.task) + howTo(id)) + `
       <section class="v6-sec v6gr-task"><div class="v6x-card"><h2 class="v6x-h3">Критерии</h2><ol class="v6gr-cl is-plain">${t.rubric.map((c) => `<li>${e(c.criterion)}${c.must ? '' : ' <span class="v6-meta">(по желанию)</span>'}</li>`).join('')}</ol></div>
       ${open ? `<form class="v6x-card" id="v6gr-sub"><label><span class="v6-meta">Ваша работа${w ? ` · попытка ${w.attempt + 1}` : ''}</span><textarea name="text" rows="12" maxlength="6000" placeholder="Вставьте сюда работу: таблицу текстом, расчёт, выводы"></textarea></label>
         <span class="v6-btns"><button class="v6b is-accent" type="submit">Сдать на проверку</button><button type="button" class="v6-link" data-back>К заданиям</button></span><p class="v6-meta v6gr-msg" role="status">Проверка займёт до минуты. Сдать можно один раз, пересдать — с разрешения преподавателя.</p></form>` : ''}
