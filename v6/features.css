@@ -61,7 +61,8 @@
 .v6gr-tg { font-weight:600; margin:12px 0 2px; }
 label.v6gr-chk { flex-direction:row !important; align-items:flex-start; gap:10px !important; cursor:pointer; }
 .v6gr-chk input { width:18px; height:18px; margin:3px 0 0; flex-shrink:0; accent-color:var(--ink); }
-.v6gr-chk > span { display:flex; flex-direction:column; gap:2px; }
+/* колонка только у галочки задания (название + описание); в согласии ссылка внутри фразы, ей нужна обычная строка (08.12) */
+.v6gr-chk > span:has(> .v6-meta) { display:flex; flex-direction:column; gap:2px; }
 .v6gr-msg { min-height:1.4em; margin:0; }
 .v6gr-msg.is-bad { color:#B42318; }
 .v6gr-list { display:flex; flex-direction:column; gap:8px; }
