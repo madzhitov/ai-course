@@ -172,6 +172,7 @@
     if (/^group/.test(r)) r = 'group'; else if (/^(term|glossary)-/.test(r)) r = 'term'; else r = r.replace(/[^a-z0-9.-]/gi, '').slice(0, 60);
     if (r === lastView) return; lastView = r;
     track('view', { r });
+    try { if (typeof window.ymView === 'function') window.ymView(r); } catch (_) {}
   }
   function toggleMenu() {
     if (!document.body.classList.contains('v6') && typeof toggleSidebar === 'function') { toggleSidebar(); return; }

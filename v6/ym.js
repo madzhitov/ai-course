@@ -1,0 +1,59 @@
+/* Яндекс Метрика для artfcts.ru (08.12.2026). Umami работает параллельно.
+ * Приватность: в адресах экранов лежат коды и ключи групп (#group-<код>, #group-t.<код>.<ключ>),
+ * в параметрах поиска — запросы. Поэтому:
+ *  - Метрика не пишет адрес сама (defer, trackHash выключен), просмотр шлём сами: путь + только метки utm и yclid + имя экрана;
+ *  - без Вебвизора, карты кликов и внешних ссылок (в ссылках на чат-боты может лежать текст запроса);
+ *  - цели только из белого списка и только с короткими параметрами-идентификаторами;
+ *  - Метрика при запуске сама шлёт полный адрес страницы (проверено 08.12), а в запрос цели — текущий адрес.
+ *    Поэтому запускаем её только на безопасном адресе (не экран группы, в адресе только метки utm, yclid, ysclid, erid
+ *    и фильтры каталога), а на экранах группы цели не шлём. Пришёл по ссылке группы — Метрика стартует на следующем экране. */
+(function () {
+  var ID = 0; // номер счётчика artfcts.ru; 0 — Метрика выключена
+  if (!ID || location.hostname !== 'artfcts.ru') return;
+
+  // экраны приложения: то же сокращение, что у события Umami «view» в v6.js
+  function screen(hash) {
+    var r = String(hash || '').replace(/^#/, '').split('?')[0];
+    if (!r) return '';
+    if (/^group/.test(r)) return 'group';
+    if (/^(term|glossary)-/.test(r)) return 'term';
+    return r.replace(/[^a-z0-9.-]/gi, '').slice(0, 60);
+  }
+  var base = location.origin + location.pathname, last = '';
+  function url(r) { return base + location.search + (r && r !== 'home' ? '#' + r : ''); }
+
+  var ALLOW = /^(utm_(source|medium|campaign|content|term)|yclid|ysclid|erid)$/;
+  function safe() {
+    if (/^#group/.test(location.hash)) return false;
+    var hq = location.hash.split('?')[1] || '';
+    return hq.split('&').every(function (p) { return !p || /^(for|set)=[\w.,-]*$/.test(p); }) &&
+      location.search.replace(/^\?/, '').split('&').every(function (p) { return !p || ALLOW.test(p.split('=')[0]); });
+  }
+  var on = false;
+  function start() {
+    if (on || !safe()) return;
+    on = true; // safe(): в location.search только разрешённые метки
+    (function (m, e, t, r, i, k, a) { m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); }; m[i].l = 1 * new Date(); k = e.createElement(t); a = e.getElementsByTagName(t)[0]; k.async = 1; k.src = r; a.parentNode.insertBefore(k, a); })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(ID, 'init', { defer: true, trackHash: false, webvisor: false, clickmap: false, trackLinks: false, accurateTrackBounce: false, ecommerce: false });
+    // первый просмотр: с UTM (по ним Метрика считает источник визита), referer — только внешний сайт
+    last = url(screen(location.hash));
+    ym(ID, 'hit', last, { title: document.title, referer: document.referrer && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : '' });
+  }
+  start();
+
+  var GOALS = { 'unit-open': ['unit', 'from'], 'kd-copy': ['unit'], 'unit-result': ['unit', 'result'] };
+  window.ymView = function (hash) {
+    if (!on) { start(); return; }
+    var u = url(screen(hash));
+    if (u === last) return;
+    ym(ID, 'hit', u, { title: document.title, referer: last });
+    last = u;
+  };
+  window.ymGoal = function (name, data) {
+    var keys = GOALS[name];
+    if (!on || !keys || !safe()) return;
+    var p = {};
+    keys.forEach(function (k) { var v = data && data[k]; if (v != null && /^[\w.-]{1,60}$/.test(String(v))) p[k] = String(v); });
+    ym(ID, 'reachGoal', name, p);
+  };
+})();

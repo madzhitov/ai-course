@@ -44,6 +44,7 @@
 </script>
 <!-- Umami Analytics. data-domains: события только с прод-домена (отсекает превью/зеркало) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6f3f68ad-05ae-459c-a066-ac47b39d266e" data-domains="ai.madzhitov.ru,artfcts.ru" data-exclude-hash="true"></script>
+<script id="ym-js" src="/v6/ym.js?v=1"></script>
 <style>
 :root {
   /* ===== Палитра ХВОЯ (Тропа), светлая. Дефолт. =====
@@ -35050,6 +35051,7 @@ function closeSidebar() {
 // Umami: безопасный враппер кастомных событий (no-op если скрипт не загружен/домен не тот)
 function umTrack(name, data) {
   try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) { /* silent */ }
+  try { if (typeof window.ymGoal === 'function') window.ymGoal(name, data); } catch (e) { /* silent */ }
 }
 
 function trackEvent(eventName, eventTitle = null) {
