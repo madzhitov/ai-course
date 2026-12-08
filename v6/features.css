@@ -52,13 +52,12 @@
 .lesson-content .v6gr-how { margin:16px 0 12px; padding:0; } /* старое .lesson-content ol даёт отступ слева */
 .v6gr-how { list-style:none; margin:16px 0 12px; padding:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 .v6gr-how li { display:flex; flex-direction:column; gap:8px; }
-.v6gr-two { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:24px; align-items:start; }
 .v6gr-narrow { max-width:560px; }
-.v6gr-two label, .v6gr-narrow label, #v6gr-sub label { display:flex; flex-direction:column; gap:6px; }
-.v6gr-two input:not([type=checkbox]), .v6gr-narrow input:not([type=checkbox]), #v6gr-sub textarea { font:inherit; font-size:16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--ground); color:var(--ink); width:100%; box-sizing:border-box; }
-#v6gr-sub textarea { resize:vertical; line-height:1.5; }
-.v6gr-tasks { border:0; padding:0; margin:0; display:flex; flex-direction:column; gap:6px; max-height:420px; overflow:auto; }
-.v6gr-tg { font-weight:600; margin:12px 0 2px; }
+.v6gr-join label, .v6gr-side label, .v6gr-narrow label, #v6gr-sub label, .v6gr-cm { display:flex; flex-direction:column; gap:6px; }
+.v6gr-join input, .v6gr-side input:not([type=checkbox]), .v6gr-narrow input:not([type=checkbox]), #v6gr-sub textarea, .v6gr-cm textarea { font:inherit; font-size:16px; padding:12px 14px; border:1px solid var(--line); border-radius:12px; background:var(--ground); color:var(--ink); width:100%; box-sizing:border-box; }
+#v6gr-sub textarea, .v6gr-cm textarea { resize:vertical; line-height:1.5; }
+.v6gr-tg { margin:20px 0 10px; }
+.v6gr-tg:first-of-type { margin-top:8px; }
 label.v6gr-chk { flex-direction:row !important; align-items:flex-start; gap:10px !important; cursor:pointer; }
 .v6gr-chk input { width:18px; height:18px; margin:3px 0 0; flex-shrink:0; accent-color:var(--ink); }
 /* колонка только у галочки задания (название + описание); в согласии ссылка внутри фразы, ей нужна обычная строка (08.12) */
@@ -110,4 +109,44 @@ button.v6gr-cell:hover { outline:2px solid var(--ink); }
 html[data-theme=dark] .v6gr-st.is-ok, html[data-theme=dark] .v6gr-cell.is-ok, html[data-theme=dark] .v6gr-sc.s2 { background:#1E3A28; color:#BFE8C9; }
 html[data-theme=dark] .v6gr-res.is-ok { background:#1A2E21; }
 html[data-theme=dark] .v6gr-sc.s0 { background:#3D1F1C; color:#F5C2BD; }
-@media (max-width:900px) { .v6gr-two, .v6gr-how { grid-template-columns:1fr; } }
+.v6gr-hero { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr); gap:32px; align-items:center; }
+.v6gr-hero .v6x-head { padding-bottom:20px; }
+.v6gr-hero .v6-btns + .v6-meta { margin:14px 0 0; }
+.v6gr-join .v6-meta { margin:0; }
+.v6gr-sets { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; }
+.v6gr-set { display:flex; flex-direction:column; gap:10px; text-align:left; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:24px; font:inherit; color:inherit; cursor:pointer; }
+.v6gr-set:hover { border-color:var(--ink); }
+.v6gr-set b { font-size:20px; }
+.v6gr-set.is-own { background:transparent; border-style:dashed; }
+.v6gr-set-n { font-size:15px; font-weight:600; color:var(--accent); margin-top:auto; }
+.v6gr-new { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:24px; align-items:start; }
+.v6gr-pickcol > .v6-meta { margin:0; }
+.v6gr-pick { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; }
+.v6gr-pt { display:flex; gap:12px; align-items:flex-start; background:var(--surface); border:2px solid var(--line); border-radius:16px; padding:14px; cursor:pointer; }
+.v6gr-pt.is-on { border-color:var(--ink); }
+.v6gr-pt input { width:20px; height:20px; margin:2px 0 0; flex-shrink:0; accent-color:var(--ink); }
+.v6gr-pt > span { display:flex; flex-direction:column; gap:4px; line-height:1.3; }
+.v6gr-side { position:sticky; top:96px; padding:24px; }
+.v6gr-side .v6-meta { margin:0; }
+.v6gr-side .v6-link { align-self:flex-start; }
+.v6gr-made { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; align-items:start; }
+.v6gr-made + p { margin-top:24px; }
+.v6gr-big { font-size:40px; font-weight:700; letter-spacing:.14em; margin:-8px 0 0; }
+.v6gr-keep { background:#FFF6E0; border:1px solid #EED9A4; }
+.v6gr-keep p { margin:0; }
+.v6gr-box { background:var(--surface); border-radius:12px; padding:10px 12px; font-size:14px; font-weight:500; }
+.v6gr-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.v6gr-stats .v6x-card { padding:18px 20px; gap:4px; }
+.v6gr-stats b { font-size:28px; }
+.v6gr-stats.v6-sec { margin-top:32px; }
+.v6gr-tools.v6-sec { margin-top:20px; }
+.v6gr-tools + .v6-sec { margin-top:16px; }
+.v6gr-demo { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--accent-tint); border-radius:16px; padding:14px 18px; margin-top:24px; }
+.v6gr-late { display:block; font-size:12px; color:var(--text-2); margin-top:4px; }
+.v6gr-note { margin:0; background:var(--accent-tint); border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.5; }
+.v6gr-row.is-back { outline:2px solid var(--ink); outline-offset:-2px; }
+.v6gr-share { margin-top:32px; }
+.v6gr-share + .v6gr-keep { margin-top:16px; }
+html[data-theme=dark] .v6gr-keep { background:#2E2614; border-color:#5C4A1E; }
+@media (max-width:900px) { .v6gr-how, .v6gr-hero, .v6gr-new { grid-template-columns:1fr; } .v6gr-side { position:static; } }
+@media (max-width:600px) { .v6gr-row { grid-template-columns:1fr; gap:6px; } .v6gr-row .v6gr-st { grid-row:auto; grid-column:1; justify-self:start; } }
