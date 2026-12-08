@@ -1,4 +1,6 @@
 /* Яндекс Метрика для artfcts.ru (08.12.2026). Umami работает параллельно.
+ * Cookies: Метрика запускается только после «Принять» в окне согласия (как на birdtold.ru);
+ * выбор хранится в браузере 12 месяцев, «Настройки cookies» в подвале открывают окно снова.
  * Приватность: в адресах экранов лежат коды и ключи групп (#group-<код>, #group-t.<код>.<ключ>),
  * в параметрах поиска — запросы. Поэтому:
  *  - Метрика не пишет адрес сама (defer, trackHash выключен), просмотр шлём сами: путь + только метки utm и yclid + имя экрана;
@@ -39,11 +41,42 @@
     last = url(screen(location.hash));
     ym(ID, 'hit', last, { title: document.title, referer: document.referrer && document.referrer.indexOf(location.origin) !== 0 ? document.referrer : '' });
   }
-  start();
+
+  // ===== Согласие на cookies =====
+  var KEY = 'art:cookies', DAYS = 365, box = null;
+  function choice() {
+    try { var c = JSON.parse(localStorage.getItem(KEY) || 'null'); return c && Date.now() - c.at < DAYS * 864e5 ? c.v : null; } catch (e) { return null; }
+  }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify({ v: v, at: Date.now() })); } catch (e) {} }
+  function hide() { if (box) box.remove(); box = null; }
+  function show() {
+    if (box || !document.body) return;
+    box = document.createElement('div');
+    box.className = 'v6-cookie';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Согласие на cookies');
+    box.innerHTML = '<p>Мы используем cookies и Яндекс Метрику, чтобы видеть, какие задания открывают и откуда приходят. Ваши тексты и экран не записываются. Если откажетесь, сайт работает так же. <a href="/privacy/#статистика-посещений">Подробнее</a></p>' +
+      '<div class="v6-btns"><button type="button" class="v6b is-accent is-sm" data-c="yes">Принять</button><button type="button" class="v6b is-soft is-sm" data-c="no">Отклонить</button></div>';
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-c]');
+      if (!b) return;
+      var v = b.getAttribute('data-c');
+      save(v); hide();
+      if (v === 'yes') start(); else if (on) location.reload(); // счётчик уже работал на этой странице — перезагрузить без него
+    });
+    document.body.appendChild(box);
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-cookie-settings]');
+    if (el) { e.preventDefault(); show(); }
+  });
+  var c = choice();
+  if (c === 'yes') start();
+  else if (!c) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
 
   var GOALS = { 'unit-open': ['unit', 'from'], 'kd-copy': ['unit'], 'unit-result': ['unit', 'result'] };
   window.ymView = function (hash) {
-    if (!on) { start(); return; }
+    if (!on) { if (choice() === 'yes') start(); return; }
     var u = url(screen(hash));
     if (u === last) return;
     ym(ID, 'hit', u, { title: document.title, referer: last });

@@ -1882,3 +1882,11 @@ html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-the
 .v6f-lock.is-run .v6f-comma { animation:v6f-comma 3.2s both; }
 @keyframes v6f-comma { 0%, 22.6% { opacity:1; } 27.6%, 84.7% { opacity:0; } 95.9%, 100% { opacity:1; } }
 @media (prefers-reduced-motion: reduce) { .v6f-lock.is-run .v6f-comma { animation:none; } }
+
+/* Окно согласия на cookies (08.12.2026): Метрика запускается только после «Принять», v6/ym.js. Поднято над страницей — тень допустима */
+.v6-cookie { position:fixed; left:16px; right:16px; bottom:16px; z-index:9000; max-width:560px; margin:0 auto; box-sizing:border-box; padding:20px 24px; background:var(--surface); color:var(--ink); border:1px solid var(--line); border-radius:12px; box-shadow:0 8px 28px rgba(0,0,0,.12); font-family:var(--font-body); font-size:16px; line-height:1.5; }
+.v6-cookie p { margin:0 0 16px; text-wrap:pretty; }
+.v6-cookie a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:560px) { .v6-cookie { left:8px; right:8px; bottom:8px; padding:16px; font-size:14px; } }
+.v6f-cookies { font:inherit; color:var(--text-2); background:none; border:0; padding:0; cursor:pointer; }
+.v6f-cookies:hover { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent-fill); text-decoration-thickness:2px; text-underline-offset:4px; }
