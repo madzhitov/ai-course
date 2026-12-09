@@ -1402,7 +1402,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/stp.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1446,12 +1446,57 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artfcts.ru/metody/messaging-house.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/storybrand.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artfcts.ru/metody/north-star.html</loc>
     <lastmod>2026-10-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artfcts.ru/metody/growth-loops.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artfcts.ru/metody/flywheel.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/bowtie.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/plg.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/category-entry-points.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/rule-95-5.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/incrementality.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/mmm.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -1462,7 +1507,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/value-proposition-canvas.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1477,7 +1522,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/continuous-discovery.html</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1506,6 +1551,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artfcts.ru/metody/impact-mapping.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artfcts.ru/metody/user-story-mapping.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
@@ -1521,12 +1571,27 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artfcts.ru/metody/hook-model.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/evals.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artfcts.ru/metody/okr.html</loc>
     <lastmod>2026-10-11</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/raci-daci.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/shape-up.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -1586,122 +1651,122 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://artfcts.ru/metody/goal-acceptance-criteria.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/reverse-interview.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/dear.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/ai-decision-5-steps.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/edge.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/how-make-better.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/voice.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/own-draft.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/idea-batches.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/content-pipeline.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/verb-or-profession.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/assign-check-repeat.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/progressive-trust.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/rule-1995.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://artfcts.ru/metody/answer-check.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://artfcts.ru/metody/messaging-house.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/bowtie.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/category-entry-points.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/rule-95-5.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/incrementality.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/mmm.html</loc>
-    <lastmod>2026-12-06</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/listing-as-landing.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/goal-acceptance-criteria.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/reverse-interview.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/dear.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/ai-decision-5-steps.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/voice.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/own-draft.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/idea-batches.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/content-pipeline.html</loc>
-    <lastmod>2026-10-05</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/verb-or-profession.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/assign-check-repeat.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/progressive-trust.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <loc>https://artfcts.ru/metody/five-roles.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/review-board.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/adversarial-validation.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/hard-reviewer.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/bite.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/ephemeral-html.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/alter.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/socratic.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/listing-as-landing.html</loc>
     <lastmod>2026-10-04</lastmod>
     <priority>0.6</priority>
   </url>
