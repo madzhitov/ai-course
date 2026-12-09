@@ -1,8 +1,10 @@
-/* «Группа» (#group, #group-new, #group-new.<набор>, #group-demo, #group-<код>, #group-t.<код>.<ключ>), с 05.12.2026.
+/* «Группа» (#group, #group-new, #group-new.<набор>, #group-demo, #group-<код>, #group-<код>.<N>, #group-t.<код>.<ключ>), с 05.12.2026.
    Преподаватель собирает группу из заданий с критериями (задания «Учёбы», карточки Справочника с практикой, вехи продавца),
    участники входят по коду под ником и сдают работы, Алёша проверяет по критериям на нашем сервере (/api/group).
    08.12 (группа v2): пример с вымышленной группой, готовые наборы, создание в два шага, срок сдачи, экран ссылок после создания,
    «Вернуть с комментарием» и «Зачесть», выгрузка таблицы в CSV для Excel.
+   08.12 вечер, по тесту: наверх после смены экрана, у задания участника свой адрес #group-<код>.<N> (кнопка «Назад» не уводит из группы),
+   черновик работы сохраняется в браузере, на шаге 2 задания набора первыми, остальные свёрнуты.
    Только для взрослых. Грузится из v6.js по требованию (V6.openX) и регистрируется через V6.ext. */
 (function () {
   'use strict';
@@ -17,6 +19,9 @@
   const plural = (n, a, b, c) => C.plural(n, a, b, c);
   const go = (arg) => { V6.openX('group', arg || '', 'group'); };
   const MAX_TASKS = 12;
+  const top = () => { try { window.scrollTo(0, 0); } catch (_) {} };
+  const KD = 'v6-group-draft'; // черновики работ: { 'код|задание': текст }, живут в этом браузере до сдачи
+  const draft = (k, v) => { const d = jget(KD, {}); if (v === undefined) return d[k] || ''; if (v) d[k] = v.slice(0, 6000); else delete d[k]; jset(KD, d); return v; };
 
   // готовые наборы: id заданий те же, что в каталоге сервера (lib/groups.mjs → catalog)
   const SETS = [
@@ -73,7 +78,7 @@
         ${mine.map(([code, m]) => `<a class="v6gr-row" href="#group-${e(code)}"><b>${e(m.name || 'Группа ' + code)}</b><span class="v6-meta">вы участник · ${e(m.nick)}</span></a>`).join('')}</div></section>` : ''}
       <section class="v6-sec"><h2 class="v6-h2">Готовые наборы</h2><div class="v6gr-sets">${sets(cat).map((s) => setCard(s, cat, ' · собрать группу')).join('')}</div></section>
       <section class="v6-sec"><h2 class="v6-h2">Как это работает</h2><ol class="v6gr-how">
-        <li class="v6x-card"><b>1. Выберите задания</b><span>Готовый набор или свои, до 12. У каждого задания 4–5 критериев, по ним проверяет Алёша.</span></li>
+        <li class="v6x-card"><b>1. Выберите задания</b><span>Готовый набор или свои, до 12. У каждого задания 3–5 критериев, по ним проверяет Алёша.</span></li>
         <li class="v6x-card"><b>2. Отправьте ссылку</b><span>Студенты входят под ником, без регистрации, и сдают работы до срока.</span></li>
         <li class="v6x-card"><b>3. Смотрите таблицу</b><span>Зачтите, поправьте балл или верните с комментарием. Таблица скачивается для Excel.</span></li></ol></section>`;
     box.querySelectorAll('[data-go]').forEach((b) => { b.onclick = () => go(b.dataset.go); });
@@ -87,7 +92,7 @@
     const cat = catalog();
     box.innerHTML = crumbs('Новая группа') + head('Создание группы · шаг 1 из 2', 'С чего начнём?', '') + `
       <section class="v6-sec"><div class="v6gr-sets">${sets(cat).map((s) => setCard(s, cat)).join('')}
-        <button type="button" class="v6gr-set is-own" data-set="own"><b>Свои задания</b><span class="v6-meta">Выберу сам из ${cat.length} ${plural(cat.length, 'задания', 'заданий', 'заданий')} с критериями</span></button></div></section>`;
+        <button type="button" class="v6gr-set is-own" data-set="own"><b>Свои задания</b><span class="v6-meta">Выбрать из ${cat.length} ${plural(cat.length, 'задания', 'заданий', 'заданий')} с критериями</span></button></div></section>`;
     wireSets(box);
   }
 
@@ -96,23 +101,26 @@
     const cat = catalog(); const st = sets(cat).find((s) => s.id === setId);
     const picked = new Set(st ? st.ids : []);
     const groups = [...new Set(cat.map((t) => t.group))];
+    const pt = (t) => `<label class="v6gr-pt"><input type="checkbox" name="task" value="${e(t.id)}"${picked.has(t.id) ? ' checked' : ''}><span><b>${e(t.title)}</b><span class="v6-meta">${t.rubric.length} ${plural(t.rubric.length, 'критерий', 'критерия', 'критериев')}</span></span></label>`;
+    const groupsHtml = (keep) => groups.map((g) => { const ts = cat.filter((t) => t.group === g && keep(t)); return ts.length ? `<h2 class="v6x-h3 v6gr-tg">${e(g)}</h2><div class="v6gr-pick">${ts.map(pt).join('')}</div>` : ''; }).join('');
     box.innerHTML = crumbs('Новая группа') + head('Создание группы · шаг 2 из 2', st ? st.title : 'Свои задания', '') + `
       <section class="v6-sec v6gr-new">
         <div class="v6gr-pickcol"><p class="v6-meta" id="v6gr-cnt" role="status"></p>
-          ${groups.map((g) => `<h2 class="v6x-h3 v6gr-tg">${e(g)}</h2><div class="v6gr-pick">${cat.filter((t) => t.group === g).map((t) => `<label class="v6gr-pt"><input type="checkbox" name="task" value="${e(t.id)}"${picked.has(t.id) ? ' checked' : ''}><span><b>${e(t.title)}</b><span class="v6-meta">${t.rubric.length} ${plural(t.rubric.length, 'критерий', 'критерия', 'критериев')}</span></span></label>`).join('')}</div>`).join('')}</div>
+          ${st ? `<h2 class="v6x-h3 v6gr-tg">В наборе</h2><div class="v6gr-pick">${cat.filter((t) => picked.has(t.id)).map(pt).join('')}</div>
+          <details class="v6gr-more"><summary>Добавить другие задания (${cat.length - picked.size})</summary>${groupsHtml((t) => !picked.has(t.id))}</details>` : groupsHtml(() => true)}</div>
         <form class="v6x-card v6gr-side" id="v6gr-new">
           <label><span class="v6-meta">Название группы</span><input name="name" maxlength="80" value="${e(st ? st.name : '')}" placeholder="Курсовая, 3 курс" required></label>
           <label><span class="v6-meta">Сдать до</span><input name="due" type="date" min="${today()}"></label>
           <p class="v6-meta">Можно оставить пустым. После срока сдать ещё можно, в таблице будет пометка «после срока».</p>
           <label class="v6gr-chk"><input type="checkbox" name="adult"><span>Участникам есть 18. Работы школьников в ИИ не загружаем</span></label>
-          <label class="v6gr-chk"><input type="checkbox" name="consent"><span>Согласен на обработку данных группы по <a href="privacy/" target="_blank" rel="noopener">политике обработки данных</a>: работы хранятся на нашем сервере в России до удаления группы, не дольше 12 месяцев без действий</span></label>
+          <label class="v6gr-chk"><input type="checkbox" name="consent"><span>Даю согласие на обработку данных группы по <a href="privacy/" target="_blank" rel="noopener">политике обработки данных</a>: работы хранятся на нашем сервере в России до удаления группы, не дольше 12 месяцев без действий</span></label>
           <span class="v6-btns"><button class="v6b is-accent" type="submit">Создать группу</button></span>
           <button type="button" class="v6-link" data-back>Другой набор</button><p class="v6-meta v6gr-msg" role="status"></p></form></section>`;
     const f = box.querySelector('#v6gr-new'), m = f.querySelector('.v6gr-msg');
     const boxes = [...box.querySelectorAll('[name=task]')];
     const count = () => { const n = boxes.filter((x) => x.checked).length; box.querySelector('#v6gr-cnt').textContent = `Выбрано ${n} из ${MAX_TASKS}. Нажмите на задание, чтобы добавить или убрать.`;
       boxes.forEach((x) => x.closest('.v6gr-pt').classList.toggle('is-on', x.checked)); };
-    boxes.forEach((x) => { x.onchange = () => { if (boxes.filter((y) => y.checked).length > MAX_TASKS) { x.checked = false; msg(m, `Не больше ${MAX_TASKS} заданий в группе.`); } count(); }; });
+    boxes.forEach((x) => { x.onchange = () => { if (boxes.filter((y) => y.checked).length > MAX_TASKS) { x.checked = false; msg(m, `Не больше ${MAX_TASKS} заданий в группе.`); } else if (/Не больше/.test(m.textContent)) msg(m, '', true); count(); }; });
     count();
     f.querySelector('[data-back]').onclick = () => go('new');
     f.onsubmit = (ev) => { ev.preventDefault(); const b = f.querySelector('[type=submit]');
@@ -150,22 +158,22 @@
           <p class="v6gr-url">${e(link)}</p><span class="v6-btns">${copyBtn(link, 'Скопировать ссылку', false)}</span></div>
         ${keepCard(code, key, name)}</section>
       <p><button type="button" class="v6b" data-open>Открыть таблицу группы</button></p>`;
-    wireCopy(box);
-    box.querySelector('[data-open]').onclick = () => teacherView(code, key);
+    wireCopy(box); top(); const h1 = box.querySelector('h1'); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
+    box.querySelector('[data-open]').onclick = () => { top(); teacherView(code, key); };
   }
 
   // ---------- участник ----------
-  function participant(code) {
+  function participant(code, n) {
     const all = jget(KS, {}), me = all[code];
     if (!me || !me.token) return joinForm(code);
     box.innerHTML = crumbs('') + '<p class="v6-lead">Загружается…</p>';
-    call({ a: 'me', code, token: me.token }).then((r) => { all[code] = Object.assign(me, { name: r.group.name }); jset(KS, all); pList(code, r); })
+    call({ a: 'me', code, token: me.token }).then((r) => { all[code] = Object.assign(me, { name: r.group.name }); jset(KS, all); const t = n && r.group.tasks[n - 1]; if (t) pTask(code, r, t.id); else pList(code, r); })
       .catch((err) => { if (/заново|не найдена/.test(err.message)) { delete all[code]; jset(KS, all); } box.innerHTML = crumbs('') + `<p class="v6-lead">${e(err.message)}</p><p><a class="v6-link" href="#group" onclick="V6.openX('group'); return false;">К группам</a></p>`; });
   }
   function joinForm(code) {
     box.innerHTML = crumbs('Вход') + head('Код ' + code, 'Вход в группу', 'Напишите, как вас подписать: так вас увидит преподаватель. Регистрация не нужна, вход запомнит этот браузер.') + `
       <form class="v6x-card v6gr-narrow" id="v6gr-in"><label><span class="v6-meta">Имя в группе</span><input name="nick" maxlength="40" placeholder="Например, Маша К." autocomplete="name" required></label>
-        <label class="v6gr-chk"><input type="checkbox" name="consent"><span>Мне есть 18, согласен на обработку имени и работ по <a href="privacy/" target="_blank" rel="noopener">политике обработки данных</a>: их увидит преподаватель группы, проверяет Алёша на сервере в России</span></label>
+        <label class="v6gr-chk"><input type="checkbox" name="consent"><span>Мне есть 18, даю согласие на обработку имени и работ по <a href="privacy/" target="_blank" rel="noopener">политике обработки данных</a>: их увидит преподаватель группы, проверяет Алёша на сервере в России</span></label>
         <span class="v6-btns"><button class="v6b is-accent" type="submit">Войти</button></span><p class="v6-meta v6gr-msg" role="status"></p></form>`;
     const f = box.querySelector('#v6gr-in'); f.nick.focus();
     f.onsubmit = (ev) => { ev.preventDefault(); const m = f.querySelector('.v6gr-msg'); if (!f.consent.checked) return msg(m, 'Отметьте согласие: без него войти нельзя.');
@@ -179,11 +187,11 @@
     const due = r.group.due;
     box.innerHTML = crumbs(r.group.name) + head(`Вы: ${r.me.nick} · зачтено ${done} из ${r.group.tasks.length}${due ? ' · сдать до ' + dueText(due) : ''}`, r.group.name, 'Выберите задание, сделайте его в своём чат-ИИ или в документе и вставьте результат. Алёша проверит по критериям, преподаватель увидит работу и баллы.') + `
       <section class="v6-sec"><div class="v6gr-list">${r.group.tasks.map((t) => { const w = W[t.id], s = status(w, due); return `<button type="button" class="v6gr-row${w && w.retry ? ' is-back' : ''}" data-t="${e(t.id)}"><b>${e(t.title)}</b><span class="v6-meta">${w && w.retry && w.comment ? 'Преподаватель: ' + e(w.comment) : e(t.task)}</span><span class="v6gr-st ${s[0]}">${e(s[1])}</span></button>`; }).join('')}</div></section>`;
-    box.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => pTask(code, r, b.dataset.t); });
+    box.querySelectorAll('[data-t]').forEach((b) => { b.onclick = () => go(code + '.' + (r.group.tasks.findIndex((x) => x.id === b.dataset.t) + 1)); });
   }
   const crit = (t, w, i) => { const c = w && w.result.criteria[i]; const s = w ? w.scores[i] : null; const tch = w && w.teacher && Number.isInteger(w.teacher[i]);
     return `<li class="v6gr-c"><span class="v6gr-sc s${s == null ? 'x' : s}">${s == null ? '' : s + '/2'}</span><span><b>${e(t.rubric[i].criterion)}</b>${t.rubric[i].must ? '' : ' <span class="v6-meta">(по желанию)</span>'}
-      ${c && c.quote ? `<q>${e(c.quote)}</q>` : ''}${c && c.tip ? `<span class="v6gr-tip">${e(c.tip)}</span>` : ''}${tch ? '<span class="v6-meta">Балл поставил преподаватель.</span>' : ''}</span></li>`; };
+      ${c && c.quote ? `<q>${e(c.quote)}</q>` : ''}${c && c.tip && !tch ? `<span class="v6gr-tip">${e(c.tip)}</span>` : ''}${tch ? '<span class="v6-meta">Балл поставил преподаватель.</span>' : ''}</span></li>`; };
   function result(t, w) {
     return `<div class="v6gr-res ${w.passed ? 'is-ok' : ''}" tabindex="-1"><p class="v6gr-rh">${w.passed ? 'Зачтено' : 'Пока не зачтено'} · ${w.total} из ${w.max}</p>${w.accepted ? '<p>Зачёл преподаватель.</p>' : w.result.summary ? `<p>${e(w.result.summary)}</p>` : ''}
       <ol class="v6gr-cl">${t.rubric.map((_, i) => crit(t, w, i)).join('')}</ol>${w.passed ? '' : '<p class="v6-meta">Пересдать можно, когда преподаватель вернёт работу на доработку. Напишите ему, когда доработаете.</p>'}</div>`;
@@ -203,17 +211,20 @@
       <section class="v6-sec v6gr-task">${w && w.retry && w.comment ? `<p class="v6gr-note"><b>Преподаватель:</b> ${e(w.comment)}</p>` : ''}
       <div class="v6x-card"><h2 class="v6x-h3">Критерии</h2><ol class="v6gr-cl is-plain">${t.rubric.map((c) => `<li>${e(c.criterion)}${c.must ? '' : ' <span class="v6-meta">(по желанию)</span>'}</li>`).join('')}</ol></div>
       ${open ? `<form class="v6x-card" id="v6gr-sub"><label><span class="v6-meta">Ваша работа${w ? ` · попытка ${w.attempt + 1}` : ''}${r.group.due ? ' · сдать до ' + dueText(r.group.due) : ''}</span><textarea name="text" rows="12" maxlength="6000" placeholder="Вставьте сюда работу: таблицу текстом, расчёт, выводы"></textarea></label>
-        <span class="v6-btns"><button class="v6b is-accent" type="submit">Сдать на проверку</button><button type="button" class="v6-link" data-back>К заданиям</button></span><p class="v6-meta v6gr-msg" role="status">Проверка займёт до минуты. Сдать можно один раз, снова — если преподаватель вернёт работу.</p></form>` : ''}
+        <p class="v6-meta">Сдать можно один раз, снова — только если преподаватель вернёт работу. Проверка займёт до минуты. Черновик сохраняется в этом браузере.</p>
+        <span class="v6-btns"><button class="v6b is-accent" type="submit">Сдать на проверку</button><button type="button" class="v6-link" data-back>К заданиям</button></span><p class="v6-meta v6gr-msg" role="status"></p></form>` : ''}
       <div id="v6gr-out">${w && !w.retry ? result(t, w) : ''}</div>${open ? '' : '<p><button type="button" class="v6-link" data-back>К заданиям</button></p>'}</section>`;
-    box.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => participant(code); });
+    box.querySelectorAll('[data-back]').forEach((b) => { b.onclick = () => go(code); });
     const f = box.querySelector('#v6gr-sub'); if (!f) return;
-    if (w && w.retry) f.text.value = w.text || ''; // вернули на доработку: правим прошлый текст, а не пишем заново
+    const dk = code + '|' + id;
+    f.text.value = draft(dk) || (w && w.retry ? w.text || '' : ''); // черновик, иначе прошлый текст возвращённой работы
+    f.text.addEventListener('input', () => draft(dk, f.text.value));
     f.text.addEventListener('paste', () => { if (!f.text.value.trim()) pasted = true; });
     f.onsubmit = (ev) => { ev.preventDefault(); const m = f.querySelector('.v6gr-msg'), b = f.querySelector('[type=submit]');
       if (!f.text.value.trim()) return msg(m, 'Вставьте работу.');
       b.disabled = true; msg(m, 'Алёша проверяет по критериям…', true);
       call({ a: 'submit', code, token: me.token, task: id, text: f.text.value, pasted, ms: Date.now() - opened }).then((x) => {
-        C.track('group-submit', { passed: x.work.passed }); f.remove(); const nt = box.querySelector('.v6gr-note'); if (nt) nt.remove();
+        C.track('group-submit', { passed: x.work.passed }); draft(dk, ''); f.remove(); const nt = box.querySelector('.v6gr-note'); if (nt) nt.remove();
         const o = box.querySelector('#v6gr-out'); o.innerHTML = result(t, x.work); o.firstChild.focus();
         r.works = (r.works || []).filter((y) => y.task !== id).concat(x.work);
       }).catch((err) => { b.disabled = false; msg(m, err.message); }); };
@@ -229,7 +240,9 @@
   const cellOf = (w) => (w.retry ? ['is-retry', 'вернули'] : w.passed ? ['is-ok', `${w.total}/${w.max}`] : ['is-part', `${w.total}/${w.max}`]);
   function teacherView(code, key) {
     box.innerHTML = crumbs('Таблица') + '<p class="v6-lead">Загружается…</p>';
-    call({ a: 'panel', code, key }).then((r) => panel(code, key, r)).catch((err) => { box.innerHTML = crumbs('Таблица') + `<p class="v6-lead">${e(err.message)}</p>`; });
+    call({ a: 'panel', code, key }).then((r) => panel(code, key, r)).catch((err) => {
+      if (/не найдена|неверна/.test(err.message)) jset(KT, jget(KT, []).filter((x) => x.code !== code)); // не держим в «Ваших группах» то, чего нет
+      box.innerHTML = crumbs('Таблица') + `<p class="v6-lead">${e(err.message)}</p><p><a class="v6-link" href="#group" onclick="V6.openX('group'); return false;">К группам</a></p>`; });
   }
 
   // выгрузка: одна строка на работу, «;» и BOM — так русский Excel открывает файл без мастера импорта
@@ -237,7 +250,7 @@
     const q = (v) => { const s = String(v == null ? '' : v); return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     const rows = [['Участник', 'Задание', 'Баллы', 'Из', 'Статус', 'Сдано', 'После срока', 'Попытка', 'Комментарий преподавателя']];
     r.people.forEach((p) => r.group.tasks.forEach((t) => { const w = r.works.find((x) => x.pid === p.id && x.task === t.id);
-      rows.push(w ? [p.nick, t.title, w.total, w.max, w.retry ? 'вернули на доработку' : w.passed ? 'зачтено' : 'не дотянул', new Date(w.at).toLocaleString('ru-RU'), late(w, r.group.due) ? 'да' : '', w.attempt, w.comment || '']
+      rows.push(w ? [p.nick, t.title, w.total, w.max, w.retry ? 'вернули на доработку' : w.passed ? 'зачтено' : 'не зачтено', new Date(w.at).toLocaleString('ru-RU').replace(',', ''), late(w, r.group.due) ? 'да' : '', w.attempt, w.comment || '']
         : [p.nick, t.title, '', '', 'не сдано', '', '', '', '']); }));
     const blob = new Blob(['﻿' + rows.map((x) => x.map(q).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (r.group.name.replace(/[\\/:*?"<>|]+/g, ' ').trim() || 'группа') + '.csv';
@@ -268,15 +281,15 @@
     const dl = due ? daysLeft(due) : null;
     box.innerHTML = (demo ? '' : crumbs(r.group.name)) + (demo ? `<div class="v6gr-demo"><span>Это пример: вымышленная группа. Нажимайте на ячейки, ничего не сломается и никуда не отправится.</span><button type="button" class="v6b is-accent is-sm" data-go="new">Создать свою группу</button></div>` : '') +
       head(`Таблица преподавателя · ${r.people.length} ${plural(r.people.length, 'участник', 'участника', 'участников')} · код ${code}`, r.group.name, '') + `
-      <section class="v6-sec v6gr-stats">
-        <div class="v6x-card"><b>${r.works.length}</b><span class="v6-meta">${plural(r.works.length, 'работа сдана', 'работы сдано', 'работ сдано')} из ${r.people.length * r.group.tasks.length}</span></div>
+      ${r.people.length ? `<section class="v6-sec v6gr-stats">
+        <div class="v6x-card"><b>${r.works.length}</b><span class="v6-meta">${plural(r.works.length, 'работа сдана', 'работы сданы', 'работ сдано')} из ${r.people.length * r.group.tasks.length}</span></div>
         <div class="v6x-card"><b>${look}</b><span class="v6-meta">стоит посмотреть самим</span></div>
         <div class="v6x-card"><b>${back}</b><span class="v6-meta">вернули на доработку</span></div>
-        ${due ? `<div class="v6x-card"><b>${e(dueText(due))}</b><span class="v6-meta">${dl > 0 ? `срок, ${plural(dl, 'остался', 'осталось', 'осталось')} ${dl} ${plural(dl, 'день', 'дня', 'дней')}` : dl === 0 ? 'срок сегодня' : 'срок прошёл'}</span></div>` : ''}</section>
+        ${due ? `<div class="v6x-card"><b>${e(dueText(due))}</b><span class="v6-meta">${dl > 0 ? `срок, ${plural(dl, 'остался', 'осталось', 'осталось')} ${dl} ${plural(dl, 'день', 'дня', 'дней')}` : dl === 0 ? 'срок сегодня' : 'срок прошёл'}</span></div>` : ''}</section>` : ''}
       <section class="v6-sec v6gr-tools"><span class="v6-btns"><button type="button" class="v6b is-soft is-sm" data-csv>Скачать таблицу для Excel</button>${demo ? '' : copyBtn(link, 'Ссылка для студентов') + '<button type="button" class="v6b is-soft is-sm" data-reload>Обновить</button>'}</span></section>
-      <section class="v6-sec">${r.people.length ? `<div class="v6gr-tw"><table class="v6gr-t"><thead><tr><th scope="col">Участник</th>${r.group.tasks.map((x) => `<th scope="col">${e(x.title)}</th>`).join('')}</tr></thead>
+      <section class="v6-sec">${r.people.length ? `${r.group.tasks.length > 1 ? '<p class="v6-meta v6gr-swipe">Таблицу можно листать вбок</p>' : ''}<div class="v6gr-tw"><table class="v6gr-t"><thead><tr><th scope="col">Участник</th>${r.group.tasks.map((x) => `<th scope="col">${e(x.title)}</th>`).join('')}</tr></thead>
         <tbody>${r.people.map((p) => `<tr><th scope="row">${e(p.nick)}</th>${r.group.tasks.map((x) => cell(p, x)).join('')}</tr>`).join('')}</tbody></table></div>
-        <p class="v6-meta v6gr-leg"><span class="v6gr-cell is-ok">8/8</span> зачтено <span class="v6gr-cell is-part">5/8</span> не дотянул <span class="v6gr-cell is-ok">8/8<i>!</i></span> стоит посмотреть самим <span class="v6gr-cell is-retry">вернули</span> ждём пересдачу</p>`
+        <p class="v6-meta v6gr-leg"><span class="v6gr-cell is-ok">8/8</span> зачтено <span class="v6gr-cell is-part">5/8</span> не зачтено <span class="v6gr-cell is-ok">8/8<i>!</i></span> стоит посмотреть самим <span class="v6gr-cell is-retry">вернули</span> ждём пересдачу</p>`
         : '<p class="v6-lead">Пока никто не вошёл. Отправьте ссылку участникам, они появятся здесь.</p>'}</section>
       <div id="v6gr-work"></div>
       ${demo ? '' : `<section class="v6-sec v6gr-share v6x-card"><p class="v6gr-code">Код группы <b>${e(code)}</b></p><p>Ссылка для студентов: <span class="v6gr-url">${e(link)}</span></p><span class="v6-btns">${copyBtn(link, 'Скопировать ссылку для студентов')}</span></section>
@@ -310,7 +323,8 @@
     sec.querySelectorAll('[data-s]').forEach((b) => { b.onclick = () => act(ctx, { a: 'override', pid, task: tid, n: Number(b.dataset.n), score: Number(b.dataset.s) })
       .then((x) => { C.track('group-override', {}); redraw(x); }).catch((err) => msg(m, err.message)); });
     const rb = sec.querySelector('[data-back]');
-    if (rb) rb.onclick = () => { const cm = sec.querySelector('[name=comment]').value.trim(); rb.disabled = true;
+    if (rb) rb.onclick = () => { const cm = sec.querySelector('[name=comment]').value.trim();
+      if (!cm) { msg(m, 'Напишите, что исправить: студент увидит это рядом с заданием.'); sec.querySelector('[name=comment]').focus(); return; } rb.disabled = true;
       act(ctx, { a: 'retry', pid, task: tid, comment: cm }).then(() => { w.retry = true; w.accepted = false; w.passed = false; w.comment = cm; C.track('group-return', { comment: cm ? 1 : 0 }); redraw(); })
         .catch((err) => { rb.disabled = false; msg(m, err.message); }); };
     const ok = sec.querySelector('[data-ok]');
@@ -352,6 +366,7 @@
     if (m) { const t = jget(KT, []).find((x) => x.code === m[1]); if (t) return teacherView(m[1], t.key);
       box.innerHTML = crumbs('Таблица') + '<p class="v6-lead">Этот браузер не знает ключ преподавателя. Откройте полную ссылку преподавателя, которую вы сохранили при создании группы.</p>'; return; }
     if (/^[a-z0-9]{7}$/.test(a)) return participant(a);
+    m = /^([a-z0-9]{7})\.(\d{1,2})$/.exec(a); if (m) return participant(m[1], Number(m[2]));
     landing();
   }
   if (window.V6 && V6.ext) V6.ext('group', { render });

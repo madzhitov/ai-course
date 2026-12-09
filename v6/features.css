@@ -142,6 +142,10 @@ html[data-theme=dark] .v6gr-sc.s0 { background:#3D1F1C; color:#F5C2BD; }
 .v6gr-tools.v6-sec { margin-top:20px; }
 .v6gr-tools + .v6-sec { margin-top:16px; }
 .v6gr-demo { display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; background:var(--accent-tint); border-radius:16px; padding:14px 18px; margin-top:24px; }
+.v6gr-more { margin-top:20px; }
+.v6gr-more > summary { cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center; }
+.v6gr-swipe { display:none; margin:0 0 8px; }
+@media (max-width:600px) { .v6gr-swipe { display:block; } }
 .v6gr-late { display:block; font-size:12px; color:var(--text-2); margin-top:4px; }
 .v6gr-note { margin:0; background:var(--accent-tint); border-radius:12px; padding:12px 14px; font-size:16px; line-height:1.5; }
 .v6gr-row.is-back { outline:2px solid var(--ink); outline-offset:-2px; }
