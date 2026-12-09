@@ -1782,6 +1782,26 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       <span class="v6-btns"><a class="v6b is-accent${dark ? '' : ' is-sm'}" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Написать в Telegram ↗</a><button type="button" class="v6b is-soft${dark ? '' : ' is-sm'}" onclick="V6.copyText('${id}', this); V6.coTrack('co-copy', '${from}')">Скопировать</button></span></div>`;
   }
   function coTrack(n, from) { track(n, { from }); }
+  // ---------- «Как согласовать пилот» (09.12): то, что спрашивают бухгалтерия, безопасность и руководитель. Условия подтвердил Руслан 09.12: ИП, договор, счёт и акт, ЭДО, NDA, отчёт с замером ----------
+  const CO_LETTER = 'Прошу согласовать пилот обучения команды работе с ИИ на 4 недели. Ведёт Руслан Маджитов с командой (Артефакты, artfcts.ru). Группа: ___ человек из отдела ___. Формат: старт на 90 минут, три встречи по 60 минут, чат группы между встречами. Учимся на наших рабочих задачах и обезличенных данных, исполнитель подписывает NDA. Результат: три процесса отдела делаются с ИИ, замер часов до и после, отчёт руководителю. Документы: договор, счёт и акт от ИП, закрывающие через ЭДО. Стоимость: ___.';
+  const CO_BUY = [
+    ['docs', 'Документы и оплата', `<ul class="v6-cobuy-l"><li>Работаем как ИП: договор, счёт и акт.</li><li>Оплата по счёту с расчётного счёта компании.</li><li>Закрывающие документы отправляем через ЭДО.</li><li>Стоимость и состав группы фиксируем в договоре до старта.</li></ul>`],
+    ['data', 'Данные и безопасность', `<ul class="v6-cobuy-l"><li>До старта подписываем NDA компании.</li><li>Учимся на ваших задачах и обезличенных выгрузках: имена, телефоны и реквизиты клиентов заменяем до занятий.</li><li>Сайт Артефактов не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</li><li>На старте разбираем, что можно отправлять в нейросети, а что нельзя.</li></ul>`],
+    ['report', 'Отчёт руководителю', `<ul class="v6-cobuy-l"><li>Часы на рутинные задачи отдела до и после пилота, по замеру недели 0.</li><li>Кто из группы сдал какие Вехи.</li><li>Три процесса отдела, которые теперь делаются с ИИ, с описанием, как именно.</li><li>Тетради участников файлами.</li></ul>`],
+    ['letter', 'Письмо руководителю', null],
+    ['no', 'Чего не обещаем', `<ul class="v6-cobuy-l"><li>Рост продаж в процентах: мы считаем сэкономленные часы, а не выручку.</li><li>Замену сотрудников ИИ: учим тех, кто есть, делать работу быстрее.</li><li>Документ об образовании.</li><li>Работу в сервисах, которые из России недоступны.</li></ul>`],
+  ];
+  function coBuyTab(id) {
+    document.querySelectorAll('#co-buy [role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
+    document.querySelectorAll('#co-buy [role="tabpanel"]').forEach((x) => { x.hidden = x.dataset.t !== id; });
+    track('co-buy-tab', { tab: id });
+  }
+  function buyBlock() {
+    const letter = `<span class="v6-meta" style="display:block">Готовый текст служебной записки. Впишите отдел, число людей и стоимость.</span><div class="v6-co-tg"><p class="v6-co-phrase" id="co-letter">${e(CO_LETTER)}</p><span class="v6-btns"><button type="button" class="v6b is-soft is-sm" onclick="V6.copyText('co-letter', this); V6.coTrack('co-copy', 'letter')">Скопировать</button></span></div>`;
+    return `<section class="v6-psec" id="co-buy"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Как согласовать пилот внутри компании</h2><p class="v6-meta">То, что обычно спрашивают бухгалтерия, безопасность и руководитель.</p></div></div>
+      <div class="v6-ktabs" role="tablist" aria-label="Условия пилота">${CO_BUY.map(([id, t], i) => `<button type="button" role="tab" class="v6-ktab" data-t="${id}" id="co-buy-t-${id}" aria-controls="co-buy-p-${id}" aria-selected="${i === 0}" onclick="V6.coBuyTab('${id}')">${t}</button>`).join('')}</div>
+      ${CO_BUY.map(([id, , html], i) => `<div class="v6-cobuy-p" role="tabpanel" data-t="${id}" id="co-buy-p-${id}" aria-labelledby="co-buy-t-${id}"${i ? ' hidden' : ''}>${html === null ? letter : html}</div>`).join('')}</section>`;
+  }
   function companiesPage() {
     shell('<div class="v6c" id="v6-co"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
     Promise.all([load(), loadBS()]).then(() => {
@@ -1818,6 +1838,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
             <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
           </div>
           <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
+        ${buyBlock()}
         <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
@@ -2238,5 +2259,5 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     });
   }
 
-  window.V6 = { ext, openX, coSystem, coTrack, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, postcard, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
+  window.V6 = { ext, openX, coSystem, coTrack, coBuyTab, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, postcard, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
 })();

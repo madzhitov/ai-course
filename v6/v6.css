@@ -1933,3 +1933,10 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 }
 /* 09.12: размытие фона у шапки (backdrop-filter) делает её рамкой для fixed-меню — меню сжималось до полосы 72px; высоту задаём явно */
 @media (max-width:1240px) { .v6-menu.is-open { bottom:auto; height:calc(100vh - 80px); height:calc(100dvh - 80px); } }
+
+/* «Как согласовать пилот» на «Для бизнеса» (09.12): вкладки .v6-ktab, панель без карточки */
+#co-buy .v6-ktabs { margin:24px 0 0; }
+#co-buy .v6-cobuy-l { margin:0; padding-left:24px; }
+.v6-cobuy-p { max-width:760px; }
+.v6-cobuy-l { margin:0; padding-left:22px; display:grid; gap:10px; font-size:18px; line-height:1.5; }
+@media (max-width:720px) { #co-buy .v6-ktabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } #co-buy .v6-ktab { white-space:nowrap; } .v6-cobuy-l { font-size:16px; } }
