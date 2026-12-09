@@ -15,7 +15,7 @@ body { background:var(--ground) !important; color:var(--ink); font-family:'Golos
 #lesson-content h3 { font-size:20px !important; margin:28px 0 10px !important; }
 #lesson-content .lesson-view > p, #lesson-content .lesson-view > ul li, #lesson-content .lesson-view > ol li { font-size:18px; line-height:1.65; color:var(--text-body, #2A2B30); }
 #lesson-content .lesson-view a:not(.pp-open a) { color:var(--accent); text-underline-offset:3px; }
-#lesson-content .lesson-view a:not(.pp-open a):hover { background:var(--accent-tint); border-radius:4px; text-decoration-thickness:2px; }
+#lesson-content .lesson-view a:not(.pp-open a):not(.v6b):not(.st-primary):hover { /* 09.12: кнопки свой фон при наведении держат сами, иначе белый текст на светлом */ background:var(--accent-tint); border-radius:4px; text-decoration-thickness:2px; }
 #lesson-content .callout { background:var(--accent-tint) !important; border-color:transparent !important; color:var(--ink) !important; border-radius:12px !important; }
 #lesson-content pre { background:var(--ground) !important; border:0 !important; border-radius:10px !important; }
 .pp-open { border-top:1px solid var(--line) !important; }

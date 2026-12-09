@@ -746,7 +746,8 @@ body.v6 .lesson-content .v6-page .v6-nbitem p { margin:0; font-size:17px; line-h
 .v6-nbitem .v6-quiet { align-self:flex-start; }
 .v6-nbempty { background:var(--surface); border-radius:16px; padding:40px; display:flex; flex-direction:column; gap:16px; align-items:flex-start; }
 .v6-nbload { cursor:pointer; }
-.v6-nbreset { color:#B9BAC0 !important; align-self:flex-start; }
+.v6-nbreset { color:var(--text-3) !important; align-self:flex-start; } /* 09.12: #B9BAC0 давал контраст 1,9 */
+.v6-nbreset:hover { color:var(--ink) !important; }
 @media (max-width:900px) { .v6-nbgrid { grid-template-columns:1fr; } .v6-nbsearch input { min-width:0; width:100%; } }
 
 /* ===== сверка по рубрике (Вехи, калитка) ===== */

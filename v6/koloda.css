@@ -379,6 +379,7 @@ html[data-theme="dark"] .kd-front .kd-chip { background:rgba(0,0,0,.25); }
 html .kd-front .kd-hint { white-space:nowrap; }
 html .kd-front .kd-r { -webkit-line-clamp:4 !important; margin-bottom:12px; }
 html .kd-front .kd-go { color:var(--ink) !important; }
+html .kd-front .kd-go:hover { color:var(--on-ink) !important; } /* 09.12: фон при наведении тёмный, текст светлый */
 @media (max-width:600px) { html .kd-front .kd-r { -webkit-line-clamp:2 !important; } html .kd-front .kd-t { font-size:22px; } }
 html .kd-front .kd-r, html .kd-front .kd-t, html .kd-front .kd-row { flex-shrink:0; }
 @media (max-width:600px) { html .kd-cat-grid .kd-card { height:270px; } }
