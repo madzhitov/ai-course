@@ -45,7 +45,7 @@
     const nav = /\/pochitat\//.test(p) ? 'reads' : /\/lessons\//.test(p) ? 'paths' : /\/zadaniya\//.test(p) ? 'tasks'
       : /\/(znaniya|slovar|metody|kalkulyatory|tools|instrumenty)\//.test(p) ? 'knowledge' : '';
     if (!nav) return;
-    document.querySelectorAll(`.v6h-nav a[data-nav="${nav}"], #v6-menu a[data-nav="${nav}"]`).forEach((a) => { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); });
+    document.querySelectorAll(`.v6h-nav a[data-nav="${nav}"], .v6h-tools a[data-nav="${nav}"], #v6-menu a[data-nav="${nav}"]`).forEach((a) => { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', markActive); else markActive();
 })();

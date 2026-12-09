@@ -1890,3 +1890,46 @@ html[data-theme="dark"] body.v6 .v6-co-tg.is-dark a.v6b.is-accent, html[data-the
 @media (max-width:560px) { .v6-cookie { left:8px; right:8px; bottom:8px; padding:16px; font-size:14px; } }
 .v6f-cookies { font:inherit; color:var(--text-2); background:none; border:0; padding:0; cursor:pointer; }
 .v6f-cookies:hover { color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent-fill); text-decoration-thickness:2px; text-underline-offset:4px; }
+
+/* 09.12: инструменты в шапке — Тетрадь и Группа отдельной капсулой со значками, после разделов */
+.v6h-tools { display:flex; gap:2px; padding:3px; border:1px solid var(--line); border-radius:999px; background:var(--surface); flex-shrink:0; }
+.v6h-tools a { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 14px 0 11px; border-radius:999px; color:var(--ink); text-decoration:none; font-size:16px; font-weight:500; white-space:nowrap; }
+.v6h-tools a:hover, .v6h-tools a.is-active { background:var(--accent-tint); }
+.v6h-tools svg, .v6-menu-tools svg { width:20px; height:20px; flex-shrink:0; }
+.v6-menu-tools { display:none; }
+@media (max-width:1240px) {
+  .v6h-tools { display:none; }
+  .v6-menu .v6-menu-tools { display:grid; gap:8px; margin-top:20px; }
+  .v6-menu .v6-menu-tools a { display:flex; gap:14px; align-items:center; min-height:64px; padding:10px 16px; border:1px solid var(--line); border-radius:18px; font-family:var(--font-body); font-size:16px; font-weight:400; letter-spacing:0; }
+  .v6-menu .v6-menu-tools a > span { display:flex; flex-direction:column; gap:2px; }
+  .v6-menu .v6-menu-tools b { font-size:19px; font-weight:600; }
+  .v6-menu .v6-menu-tools a > span > span { color:var(--text-2); font-size:15px; }
+  .v6-menu .v6-menu-tools svg { width:26px; height:26px; }
+}
+/* 09.12: главная — «Два инструмента»: Тетрадь для себя, Группа для тех, кто учит */
+.v6g-tools { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.v6g-tool { display:flex; flex-direction:column; gap:14px; background:var(--surface); border-radius:24px; padding:32px; }
+.v6g-tool-h { display:flex; align-items:center; gap:12px; }
+.v6g-tool-h svg { width:32px; height:32px; }
+.v6g-tool-h b { font-size:26px; letter-spacing:-.01em; }
+.v6g-tool-h .v6t { margin-left:auto; }
+.v6g-tool p { margin:0; color:var(--text-2); font-size:18px; line-height:1.5; }
+.v6g-tool .v6g-mini { list-style:none; margin:6px 0 0 !important; padding:14px; display:flex; flex-direction:column; gap:8px; background:var(--ground); border-radius:18px; }
+.v6g-mini li { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:15px; background:var(--surface); border-radius:12px; padding:10px 14px; }
+.v6g-mini li span:last-child { font-size:13px; font-weight:600; border-radius:999px; padding:4px 10px; background:var(--surface-soft); white-space:nowrap; }
+.v6g-mini li span.is-ok { background:#DFF3E4; color:#14532D; }
+.v6g-mini li span.is-part { background:var(--accent-tint); color:var(--ink); }
+.v6g-tool .v6-btns { margin-top:auto; padding-top:6px; }
+html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C9; }
+@media (max-width:900px) { .v6g-tools { grid-template-columns:1fr; } .v6g-tool { padding:24px 20px; } }
+/* 09.12: 1241–1480 — шапка плотнее, иначе «Спросить Алёшу» уезжала за край (было и до инструментов) */
+@media (min-width:1241px) and (max-width:1480px) {
+  .v6h-in { gap:12px; }
+  .v6h-nav { gap:0; }
+  .v6h-nav a, .v6h-right .v6-link { padding:0 9px; font-size:16px; }
+  .v6h-tools a { padding:0 11px; }
+  .v6h-tools svg { display:none; }
+  .v6h-right .v6b.is-accent { padding:0 14px; font-size:16px; }
+}
+/* 09.12: размытие фона у шапки (backdrop-filter) делает её рамкой для fixed-меню — меню сжималось до полосы 72px; высоту задаём явно */
+@media (max-width:1240px) { .v6-menu.is-open { bottom:auto; height:calc(100vh - 80px); height:calc(100dvh - 80px); } }

@@ -338,7 +338,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // Первый экран есть и в index.html (#v6-prehero): меняете homeHero() — поменяйте и там (тест в qa/stage2-flow).
   const BRUSH = '<svg class="v6g-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 40 9, 120 6, 200 7 C 250 8, 285 9, 298 6 C 290 13, 250 16, 200 16 C 130 16, 50 18, 6 20 C 1 20, 0 17, 3 15 Z"/></svg>';
   function homeHero() {
-    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать ИИ</h1><p class="v6g-lead">Готовые решения на 20 минут: сделали и видите результат. А дальше Путь, где вас ведут шаг за шагом.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
+    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации и смс · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать и обучать</h1><p class="v6g-lead">ИИ, маркетинг, продажи. Готовые решения на 20 минут, Путь шаг за шагом, Тетрадь для себя и Группа, чтобы учить других.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
   }
   // живое окно: шаг задания с промптом, места [в скобках] становятся полями
   // Живое окно (05.12, ревью Codex): вкладки «Ваш запрос» / «Что получится» (учебный пример до и после),
@@ -482,6 +482,20 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     const cards = fresh.map((c) => `<a class="v6g-card v6g-news" ${go(c)} data-track="news-home"><span class="v6g-for">${e(fmtDateRu(c.date))}</span><h3 class="v6g-ch">${e(stripEmoji(c.title))}</h3>${(c.items || [])[0] ? `<span class="v6g-cr">${e(c.items[0].length > 150 ? c.items[0].slice(0, c.items[0].lastIndexOf(' ', 147)) + '…' : c.items[0])}</span>` : ''}</a>`).join('');
     return `<section class="v6-sec v6g-sec"><div class="v6-sec-head"><div><h2 class="v6g-h2">Что нового</h2><p class="v6g-sub">Обновлено ${e(fmtDateRu(fresh[0].date))}. Новые задания, разделы и правки на сайте.</p></div><a class="v6-link" href="#changelog" onclick="openStaticPage('changelog'); return false;">Все изменения →</a></div><div class="v6g-cards v6g-news-row">${cards}</div></section>`;
   }
+  // 09.12: «Два инструмента» — Тетрадь (для себя) и Группа (для тех, кто учит); превью — разметкой, без данных
+  function toolsBlock() {
+    return `<section class="v6-sec v6g-sec" id="tools"><div class="v6-sec-head"><div><h2 class="v6g-h2">Учиться самому и учить других</h2><p class="v6g-sub">Два инструмента под рукой. Без регистрации и смс: всё, что не нужно серверу, остаётся в вашем браузере.</p></div></div>
+      <div class="v6g-tools">
+        <article class="v6g-tool"><div class="v6g-tool-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><b>Тетрадь</b><span class="v6t">для себя</span></div>
+          <p>Пройденные уроки, сделанные задания и ваши заметки в одном месте. Хранится в браузере, скачивается файлом и переносится на другое устройство.</p>
+          <ul class="v6g-mini" aria-hidden="true"><li><span>Урок «Запрос из четырёх частей»</span><span class="is-ok">пройден</span></li><li><span>Ответ на отзыв покупателя</span><span class="is-ok">получилось</span></li><li><span>Заметка: «проверить цифры в таблице»</span><span>заметка</span></li></ul>
+          <div class="v6-btns"><a class="v6b is-soft" href="#notebook" onclick="V6.open('notebook'); return false;">Открыть тетрадь</a></div></article>
+        <article class="v6g-tool"><div class="v6g-tool-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><b>Группа</b><span class="v6t">для тех, кто учит</span></div>
+          <p>Соберите группу из заданий, студенты сдают работы по ссылке, Алёша проверяет по критериям. Вы видите всё в одной таблице: зачесть, поправить балл или вернуть с комментарием.</p>
+          <ul class="v6g-mini" aria-hidden="true"><li><span>Маша К. · План курсовой</span><span class="is-ok">9 из 10</span></li><li><span>Тимур А. · План курсовой</span><span>вернули</span></li><li><span>Лена С. · Тренажёр к защите</span><span class="is-part">6 из 8</span></li></ul>
+          <div class="v6-btns"><a class="v6b" href="#group-demo" onclick="V6.openX('group','demo','home'); return false;">Посмотреть пример</a><a class="v6b is-soft" href="#group-new" onclick="V6.openX('group','new','home'); return false;">Создать группу</a></div></article>
+      </div></section>`;
+  }
   // карта Пути: база и уровни, «вы здесь» — первый незаконченный отрезок
   function pathBlock() {
     const P = D.paths.main; const segs = [{ k: '★', t: P.commonStart.title, ids: P.commonStart.lessons, s: 'для всех' }].concat(P.levels.map((l) => ({ k: String(l.n), t: l.title, ids: l.lessons, s: '' })));
@@ -526,7 +540,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       tryWin(box('v6g-try'));
       const rest = box('v6-home-rest'); rest.innerHTML = '';
       rest.appendChild(startBlock());
-      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + newsBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
+      rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + toolsBlock() + newsBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
       fetch(dataUrl('home-examples.json')).then((x) => x.ok ? x.json() : null).then((X) => {
         const slot = document.getElementById('v6-examples-slot'); if (!slot) return;
         slot.outerHTML = examplesBlock(X);
