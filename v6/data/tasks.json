@@ -367,11 +367,13 @@
       },
       {
        "id": "product.prioritize.release",
-       "title": "Договориться, что войдёт в релиз"
+       "title": "Договориться, что войдёт в релиз",
+       "method": "moscow"
       },
       {
        "id": "product.prioritize.delight",
-       "title": "Найти фичи, которые восхищают"
+       "title": "Найти фичи, которые восхищают",
+       "method": "kano"
       },
       {
        "id": "product.prioritize.slice",
@@ -389,7 +391,8 @@
       },
       {
        "id": "product.metrics.experience",
-       "title": "Выбрать метрики опыта"
+       "title": "Выбрать метрики опыта",
+       "method": "heart"
       },
       {
        "id": "product.metrics.retention",
@@ -397,7 +400,8 @@
       },
       {
        "id": "product.metrics.evals",
-       "title": "Проверять ИИ-функции тестами"
+       "title": "Проверять ИИ-функции тестами",
+       "method": "evals"
       }
      ]
     },
@@ -415,11 +419,13 @@
       },
       {
        "id": "product.manage.cycles",
-       "title": "Работать циклами"
+       "title": "Работать циклами",
+       "method": "shape-up"
       },
       {
        "id": "product.manage.memo",
-       "title": "Написать руководителю"
+       "title": "Написать руководителю",
+       "method": "minto-pyramid"
       },
       {
        "id": "product.manage.premortem",
@@ -479,11 +485,13 @@
       },
       {
        "id": "marketing.growth.intent",
-       "title": "Разложить контент и рекламу по намерению"
+       "title": "Разложить контент и рекламу по намерению",
+       "method": "see-think-do-care"
       },
       {
        "id": "marketing.growth.loops",
-       "title": "Найти, что разгоняет рост"
+       "title": "Найти, что разгоняет рост",
+       "method": "growth-loops"
       },
       {
        "id": "marketing.growth.hypotheses",
@@ -501,7 +509,8 @@
       },
       {
        "id": "marketing.message.homepage",
-       "title": "Переписать главную страницу"
+       "title": "Переписать главную страницу",
+       "method": "storybrand"
       },
       {
        "id": "marketing.message.copy",
@@ -509,7 +518,8 @@
       },
       {
        "id": "marketing.message.repurpose",
-       "title": "Сделать из одной записи девять форматов"
+       "title": "Сделать из одной записи девять форматов",
+       "method": "content-pipeline"
       }
      ]
     },
@@ -523,15 +533,18 @@
       },
       {
        "id": "marketing.measure.incrementality",
-       "title": "Отличить настоящий эффект рекламы от совпадения"
+       "title": "Отличить настоящий эффект рекламы от совпадения",
+       "method": "incrementality"
       },
       {
        "id": "marketing.measure.mmm",
-       "title": "Оценить вклад каналов"
+       "title": "Оценить вклад каналов",
+       "method": "mmm"
       },
       {
        "id": "marketing.measure.retention",
-       "title": "Разделить базу и вернуть клиентов"
+       "title": "Разделить базу и вернуть клиентов",
+       "method": "rfm"
       }
      ]
     }
