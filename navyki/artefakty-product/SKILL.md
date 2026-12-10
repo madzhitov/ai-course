@@ -48,12 +48,14 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 ### Этап 2. Приоритизация: итог «План релиза»
 
 1. задание `zadaniya/u-product-rice.md`: Сравнить задачи бэклога по RICE (45 мин)
-2. метод `metody/moscow.md`: MoSCoW
-3. метод `metody/kano.md`: Модель Кано
+2. задание `zadaniya/u-product-moscow.md`: Договориться, что войдёт в релиз к сроку (40 мин)
+3. задание `zadaniya/u-product-kano.md`: Узнать у клиентов, какие функции их восхищают, а какие просто ожидаются (60 мин)
 4. задание `zadaniya/u-product-slice.md`: Карта пользовательского пути и нарезка на релизы (45 мин)
 5. метод `metody/rice.md`: RICE
-6. метод `metody/impact-mapping.md`: Impact Mapping
-7. метод `metody/user-story-mapping.md`: User Story Mapping (карта пользовательских историй)
+6. метод `metody/moscow.md`: MoSCoW
+7. метод `metody/kano.md`: Модель Кано
+8. метод `metody/impact-mapping.md`: Impact Mapping
+9. метод `metody/user-story-mapping.md`: User Story Mapping (карта пользовательских историй)
 
 Итог этапа «План релиза». Бэклог с оценками и первый релиз, о котором договорились. Проверка:
 
@@ -65,11 +67,13 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 ### Этап 3. Метрики: итог «Карта метрик»
 
 1. задание `zadaniya/u-product-north-star.md`: Главная метрика и контр-метрика с формулой (25 мин)
-2. метод `metody/heart.md`: HEART
+2. задание `zadaniya/u-product-heart.md`: Выбрать метрики опыта для продукта или функции (45 мин)
 3. задание `zadaniya/u-product-cohorts.md`: Удержание по когортам в таблице (50 мин)
-4. метод `metody/evals.md`: Evals для ИИ-фич
+4. задание `zadaniya/u-product-evals.md`: Собрать набор проверок для ИИ-функции (60 мин)
 5. метод `metody/north-star.md`: North Star Metric
-6. метод `metody/cohorts.md`: Когортный анализ
+6. метод `metody/heart.md`: HEART
+7. метод `metody/cohorts.md`: Когортный анализ
+8. метод `metody/evals.md`: Evals для ИИ-фич
 
 Итог этапа «Карта метрик». Главная метрика с контр-метрикой и удержание по когортам. Проверка:
 
@@ -81,13 +85,15 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 
 1. задание `zadaniya/u-product-okr.md`: Цели и ключевые результаты на квартал (45 мин)
 2. задание `zadaniya/u-project-raci.md`: Кто решает, кто делает, кого информируют (25 мин)
-3. метод `metody/shape-up.md`: Shape Up
-4. метод `metody/minto-pyramid.md`: Пирамида Минто
+3. задание `zadaniya/u-project-cycles.md`: Подача одной задачи на цикл с фиксированным сроком (45 мин)
+4. задание `zadaniya/u-project-memo.md`: Письмо руководителю, где решение видно по первым строкам (30 мин)
 5. задание `zadaniya/u-project-premortem.md`: Premortem проекта и три риска в реестре (35 мин)
 6. задание `zadaniya/u-work-process-scheme.md`: Сложный процесс на одном слайде (25 мин)
 7. метод `metody/pre-mortem.md`: Pre-mortem (разбор провала заранее)
 8. метод `metody/okr.md`: OKR
 9. метод `metody/raci-daci.md`: RACI / DACI
+10. метод `metody/shape-up.md`: Shape Up
+11. метод `metody/minto-pyramid.md`: Пирамида Минто
 
 Итог этапа «Правила работы команды». Цели квартала, роли в решениях и риски проекта. Проверка:
 

@@ -50,13 +50,15 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 
 1. задание `zadaniya/u-marketing-funnel.md`: Воронка по пяти шагам и самый узкий переход (40 мин)
 2. задание `zadaniya/u-marketing-channel.md`: Выбор канала привлечения (40 мин)
-3. метод `metody/see-think-do-care.md`: See-Think-Do-Care
-4. метод `metody/growth-loops.md`: Growth loops (петли роста)
+3. задание `zadaniya/u-marketing-intent.md`: Разложить рекламу и контент по намерению покупателей (40 мин)
+4. задание `zadaniya/u-marketing-loops.md`: Найти главную петлю роста и её слабое звено (50 мин)
 5. задание `zadaniya/u-marketing-hypotheses.md`: Гипотезы роста по ICE: что проверять в этом месяце (50 мин)
 6. метод `metody/aarrr.md`: AARRR (пиратские метрики)
 7. метод `metody/ice.md`: ICE
-8. метод `metody/flywheel.md`: Flywheel (маховик)
-9. метод `metody/plg.md`: Product-Led Growth (рост через продукт)
+8. метод `metody/see-think-do-care.md`: See-Think-Do-Care
+9. метод `metody/growth-loops.md`: Growth loops (петли роста)
+10. метод `metody/flywheel.md`: Flywheel (маховик)
+11. метод `metody/plg.md`: Product-Led Growth (рост через продукт)
 
 Итог этапа «План роста на месяц». Узкое место воронки, канал и гипотезы с оценкой. Проверка:
 
@@ -67,11 +69,12 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 ### Этап 3. Сообщения и контент: итог «Главное сообщение»
 
 1. задание `zadaniya/u-marketing-message-house.md`: Дом сообщения: главное, три опоры и доказательства на одном листе (45 мин)
-2. метод `metody/storybrand.md`: StoryBrand
+2. задание `zadaniya/u-marketing-homepage.md`: Переписать первый экран главной, где герой клиент (45 мин)
 3. задание `zadaniya/u-marketing-copy.md`: Продающий текст под одно действие (35 мин)
-4. метод `metody/content-pipeline.md`: Одна запись, много форматов
+4. задание `zadaniya/u-marketing-repurpose.md`: Разложить одну запись на девять публикаций (50 мин)
 5. метод `metody/aida.md`: AIDA
 6. метод `metody/messaging-house.md`: Messaging house (дом сообщения)
+7. метод `metody/storybrand.md`: StoryBrand
 
 Итог этапа «Главное сообщение». Дом сообщения и продающий текст под одно действие. Проверка:
 
@@ -82,12 +85,15 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 ### Этап 4. Измерение эффекта: итог «Расчёт эффекта»
 
 1. задание `zadaniya/u-marketing-ltv-cac.md`: Сколько можно платить за клиента (40 мин)
-2. метод `metody/incrementality.md`: Инкрементальность и holdout-тесты
-3. метод `metody/mmm.md`: MMM (маркетинг-микс моделирование)
-4. метод `metody/rfm.md`: RFM
-5. метод `metody/ltv-cac.md`: LTV / CAC
-6. метод `metody/bowtie.md`: Bowtie (модель «бабочки»)
-7. метод `metody/rule-95-5.md`: Правило 95/5
+2. задание `zadaniya/u-marketing-incrementality.md`: Проверить, сколько продаж правда добавляет канал (50 мин)
+3. задание `zadaniya/u-marketing-mmm-data.md`: Проверить, хватит ли данных для оценки вклада каналов (60 мин)
+4. задание `zadaniya/u-marketing-rfm.md`: Разделить базу покупателей на группы и написать каждой своё (50 мин)
+5. метод `metody/rfm.md`: RFM
+6. метод `metody/ltv-cac.md`: LTV / CAC
+7. метод `metody/bowtie.md`: Bowtie (модель «бабочки»)
+8. метод `metody/rule-95-5.md`: Правило 95/5
+9. метод `metody/incrementality.md`: Инкрементальность и holdout-тесты
+10. метод `metody/mmm.md`: MMM (маркетинг-микс моделирование)
 
 Итог этапа «Расчёт эффекта». Сколько можно платить за клиента и как проверить настоящий эффект рекламы. Проверка:
 
