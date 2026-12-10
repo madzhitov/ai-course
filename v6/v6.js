@@ -1127,12 +1127,13 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
             <div class="v6-kf"><span class="v6-meta">Метка</span><div class="v6-pills">${pill('label', '', 'Все')}${['база', 'тренд', 'авторский'].map((l) => pill('label', l, l)).join('')}</div></div></div>
           ${start ? `<a class="v6-next v6-dark" style="margin:32px 0 0" href="#fw-${start.id}" onclick="V6.openFw('${start.id}','knowledge'); return false;"><span class="v6-next-in"><span class="v6-next-l">Начните с этого · для всех</span><span class="v6-next-t">${e(start.title)}</span><span class="v6-next-p">Без него не работает ни один промпт в заданиях. Пять минут, и первый ответ ИИ становится рабочим.</span></span><span class="v6b is-accent v6-btn-xl">Открыть</span></a>` : ''}
           <a class="v6-learn-s is-ready" style="margin-top:12px" href="#brand-stages" onclick="V6.open('brand-stages'); return false;"><span><b>Стадии бренда</b><span class="v6-meta">метод для бренда: пять стадий, ловушки, первые дела и диагностика</span></span><span class="v6-meta">открыть →</span></a>
+          <a class="v6-learn-s is-ready" style="margin-top:12px" href="navyki/"><span><b>Навык для ИИ-агентов</b><span class="v6-meta">все ${D.fw.filter((x) => x.full).length} полных методов одной установкой для Claude Code и Codex</span></span><span class="v6-meta">открыть →</span></a>
           <div id="v6-fwlist"></div>
           ${preview.length ? `<section class="v6-psec"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Словарь</h2><p class="v6-meta">${DICT.terms.length} ${plural(DICT.terms.length, 'термин', 'термина', 'терминов')}${DICT.terms.some((t) => t.en) ? ' · с английским оригиналом' : ''}</p></div><button class="v6-link" onclick="V6.ktab('dict')">Весь словарь →</button></div><div class="v6-termgrid">${preview.map(termRow).join('')}</div></section>` : ''}`;
       } else if (KT === 'dict') {
         body = `<div class="v6-kf"><span class="v6-meta">Область</span><div class="v6-pills">${pill('area', '', 'Все')}${DICT.areas.filter((a) => DICT.terms.some((t) => t.area === a.id)).map((a) => pill('area', a.id, e(a.title))).join('')}</div></div><div id="v6-dictlist"></div>`;
       } else if (KT === 'tools') {
-        body = `<p class="v6-tools-lead">Таблицы с формулами, калькуляторы и чек-листы, которые можно забрать и пользоваться. У каждой вещи видно, к какому заданию она относится. <a href="kalkulyatory/">Все калькуляторы на отдельных страницах</a>.</p><div id="v6-toollist"></div>`;
+        body = `<p class="v6-tools-lead">Таблицы с формулами, калькуляторы и чек-листы, которые можно забрать и пользоваться. У каждой вещи видно, к какому заданию она относится. <a href="kalkulyatory/">Все калькуляторы на отдельных страницах</a>. Методы для ИИ-агентов: <a href="navyki/">навык «Артефакты»</a>.</p><div id="v6-toollist"></div>`;
       } else {
         body = `<p class="v6-meta" style="margin:0 0 8px">Все уроки по главному пути и мини-курсам. Отметка «пройден» хранится в этом браузере.</p><div id="v6-lessonlist"></div>`;
       }
@@ -1278,6 +1279,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           req.length ? ['Сначала', req.map(fwLink).join(', ')] : null,
           (c.related || []).map(fwById).filter(Boolean).length ? ['Рядом', (c.related || []).map(fwById).filter(Boolean).map(fwLink).join(', ')] : null,
           tasks.length ? ['Задачи', tasks.map((t) => `<a href="#task-${e(t.id)}" onclick="V6.openTask('${e(t.id)}','fw'); return false;">${e(t.title)}</a>`).join(', ')] : null,
+          c.full ? ['ИИ-агентам', `<a href="navyki/">Метод есть в навыке «Артефакты» для Claude Code и Codex</a>`] : null, // 10.12: навык виден из карточки
           lessons.length ? ['Уроки', lessons.map((l) => `<a href="#lesson-${e(l)}" onclick="openLesson(${lessonArg(l)}); return false;">${e(lessonOf(l).title)}</a>`).join(', ')] : null,
           (c.sources || []).filter((u) => /^https?:\/\//.test(u)).length ? ['Источники', c.sources.filter((u) => /^https?:\/\//.test(u)).map((u) => `<a href="${e(u)}" target="_blank" rel="noopener">${e(u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0])}</a>`).join(', ') + (c.checked && c.checked.date ? ` <span class="v6-meta">· сверено ${e(c.checked.date.split('-').reverse().join('.'))}</span>` : '')] : null,
         ].filter(Boolean);
