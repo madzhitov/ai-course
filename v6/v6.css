@@ -1941,3 +1941,12 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 .v6-cobuy-p { max-width:760px; }
 .v6-cobuy-l { margin:0; padding-left:22px; display:grid; gap:10px; font-size:18px; line-height:1.5; }
 @media (max-width:720px) { #co-buy .v6-ktabs { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; } #co-buy .v6-ktab { white-space:nowrap; } .v6-cobuy-l { font-size:16px; } }
+
+/* «Подойдёт / не подойдёт» и «Что обычно останавливает» (10.12): две карточки .v6-task и раскрывающиеся строки */
+.v6-fit-l { margin:12px 0 0; padding-left:22px; display:grid; gap:8px; font-size:16px; line-height:1.5; }
+.v6-fit-h { margin-top:48px !important; }
+.v6-fitq { margin-top:16px; border-top:1px solid var(--line); }
+.v6-fitq details { border-bottom:1px solid var(--line); }
+.v6-fitq summary { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; min-height:56px; padding:12px 0; cursor:pointer; list-style:none; font-size:18px; }
+.v6-fitq summary::-webkit-details-marker { display:none; }
+.v6-fitq details p { margin:0 0 20px; max-width:760px; font-size:16px; line-height:1.6; color:var(--text-2); }

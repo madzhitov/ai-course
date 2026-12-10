@@ -773,6 +773,13 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
 
   // ---------- главный путь (Path.dc.html: уровни и главы) ----------
+  // «Вам подойдёт, если» и «Что обычно останавливает» (10.12): данные путей в paths.json → fit, у «Для бизнеса» — CO_FIT ниже
+  function fitBlock(fit, id) {
+    if (!fit) return '';
+    const li = (a) => a.map((x) => `<li>${e(x)}</li>`).join('');
+    return `<section class="v6-psec v6-fit" id="${id}"><div class="v6-grid2"><div class="v6-task"><h3>Подойдёт, если</h3><ul class="v6-fit-l">${li(fit.yes)}</ul></div><div class="v6-task"><h3>Не подойдёт, если</h3><ul class="v6-fit-l">${li(fit.no)}</ul></div></div>
+      <h2 class="v6-psec-h v6-fit-h">Что обычно останавливает</h2><div class="v6-fitq">${fit.faq.map(([q, a]) => `<details ontoggle="if (this.open) V6.coTrack('fit-faq', '${id}')"><summary><b>${e(q)}</b><span class="v6-more-cue" aria-hidden="true">Ответ</span></summary><p>${e(a)}</p></details>`).join('')}</div></section>`;
+  }
   function openMainPath(from) {
     go('path-main', () => {
       shell('<div class="v6c" id="v6-pm"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
@@ -818,6 +825,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
               <article class="v6-card v6-chapter">${head('Основы · для всех', isHere(m.commonStart.lessons))}<h3 class="v6-h3">${e(m.commonStart.title)}</h3><p class="v6-chap-desc">${e(m.commonStart.description)}</p>${startRows()}${foot('после урока 5 — развилка', 1)}</article>
               ${m.levels.map(level).join('')}
             </div></section>
+          ${fitBlock(m.fit, 'fit-main')}
           ${methodsBlock('creator', 'Методы работы с ИИ')}`;
       }).catch(() => fail('v6-pm'));
     }, 'paths');
@@ -910,6 +918,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
               return go ? `<a class="v6-prep-i" href="#" onclick="${go}; return false;">${inner}</a>` : `<span class="v6-prep-i">${inner}</span>`; }).join('')}</div></section>
             ${(() => { const us = (sp.start || []).map(unitById).filter(Boolean); return us.length ? `<section class="v6-psec v6-sp-start"><h2 class="v6-psec-h">С чего начать сегодня</h2>
               <div class="v6-grid3" style="margin-top:24px">${us.map((u) => `<div class="v6-task"><span class="v6-meta">${u.minutes} мин · ${e(u.level || 'с нуля')}</span><h3>${e(u.title)}</h3><p>${e(u.result || '')}</p><a class="v6b is-soft is-sm" href="#unit-${e(u.id)}" onclick="V6.openUnit('${e(u.id)}','seller-start'); return false;">Начать</a></div>`).join('')}</div></section>` : ''; })()}
+            ${fitBlock(sp.fit, 'fit-seller')}
             ${sp.stages.map(stage).join('')}
             ${sp.author ? `<section class="v6-psec"><div class="v6-card v6-sp-who"><h2 class="v6-psec-h">Кто собрал</h2><p>${e(sp.author)}</p><a class="v6-link" href="https://madzhitov.ru" target="_blank" rel="noopener">Подробнее о Руслане →</a></div></section>` : ''}
             ${sp.bridge ? `<section class="v6-psec"><div class="v6-card v6-sp-who"><h2 class="v6-psec-h">${e(sp.bridge.title)}</h2><p>${e(sp.bridge.text)}</p><span class="v6-btns">${sp.bridge.links.map((l, i) => /^#/.test(l.href) ? `<a class="v6b is-soft is-sm" href="${e(l.href)}" onclick="V6.open('${e(l.href.slice(1))}'); return false;">${e(l.label)}</a>` : `<a class="v6b ${i ? 'is-soft' : 'is-accent'} is-sm" href="${e(l.href)}" target="_blank" rel="noopener" onclick="umTrack('bird-door', { from: 'seller-path' })">${e(l.label)} ↗</a>`).join('')}</span></div></section>` : ''}
@@ -1791,6 +1800,11 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     ['letter', 'Письмо руководителю', null],
     ['no', 'Чего не обещаем', `<ul class="v6-cobuy-l"><li>Рост продаж в процентах: мы считаем сэкономленные часы, а не выручку.</li><li>Замену сотрудников ИИ: учим тех, кто есть, делать работу быстрее.</li><li>Документ об образовании.</li><li>Работу в сервисах, которые из России недоступны.</li></ul>`],
   ];
+  const CO_FIT = {
+    yes: ['Отдел маркетплейсов или маркетинга из 3–6 человек тратит часы на рутину: отчёты, карточки, ответы, сводки', 'Хотите, чтобы ИИ в отделе использовали по общим правилам, а не каждый как умеет', 'Руководству нужны цифры: сколько часов вернули'],
+    no: ['Нужна лекция о трендах без работы на своих задачах', 'Нужно обучить сразу сотни людей: пилот рассчитан на группу из 3–6 человек'],
+    faq: [['Сотрудникам некогда учиться', 'Встречи по часу, задания на их же рабочих задачах: работа делается во время учёбы.'], ['Наши данные уйдут наружу', 'До старта подписываем NDA, учимся на обезличенных выгрузках. Подробно во вкладке «Данные и безопасность» выше.'], ['А если не сработает?', 'Часы на рутину замеряем до старта и в конце. Результат виден в цифрах, а не в отзывах.'], ['Как оплатить', 'По счёту от ИП, закрывающие документы через ЭДО. Готовое письмо руководителю есть во вкладке выше.']],
+  };
   function coBuyTab(id) {
     document.querySelectorAll('#co-buy [role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
     document.querySelectorAll('#co-buy [role="tabpanel"]').forEach((x) => { x.hidden = x.dataset.t !== id; });
@@ -1839,6 +1853,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           </div>
           <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
         ${buyBlock()}
+        ${fitBlock(CO_FIT, 'fit-co')}
         <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
