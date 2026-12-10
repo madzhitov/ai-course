@@ -925,7 +925,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
             <section class="v6-kit"><div class="v6-sec-head"><h2 class="v6-psec-h">Набор продавца</h2><p>Пришли не учиться, а забрать таблицу? Всё полезное из пути — здесь, без порядка.</p></div>
               <div class="v6-kit-g">${groups.map(([t, rs]) => `<div class="v6-kit-c"><span class="v6-kit-h"><span>${e(t)}</span><span class="v6-meta">${rs.length}</span></span><div class="v6-kit-l">${rs.map((r) => { const fw = /^framework:/.test(r.link || '') && fwById(r.link.slice(10)); const ok = resReady(r) || fw; const inner = `<span class="v6-kit-t">${e(r.title)}</span><span class="v6-kit-g2">${e(r.gives || '')}</span>${ok ? '<span class="v6-kit-s is-go">открыть →</span>' : '<span class="v6-kit-s">скоро</span>'}`;
                 return resReady(r) ? `<a class="v6-kit-i" href="#res-${e(r.id)}" onclick="V6.openRes('${e(r.id)}','kit'); return false;">${inner}</a>` : fw ? `<a class="v6-kit-i" href="#fw-${e(fw.id)}" onclick="V6.openFw('${e(fw.id)}','kit'); return false;">${inner}</a>` : `<span class="v6-kit-i">${inner}</span>`; }).join('')}</div></div>`).join('')}</div>
-              ${sp.note ? `<p class="v6-sp-note">${e(sp.note)}</p>` : ''}</section>
+              ${sp.note ? `<p class="v6-sp-note">${e(sp.note)}</p>` : ''}<a class="v6-learn-s is-ready" style="margin-top:16px" href="navyki/#seller"><span><b>Весь путь для ИИ-агента</b><span class="v6-meta">набор для Claude Code и Codex: этапы, задания с запросами, метрики и проверки</span></span><span class="v6-meta">открыть →</span></a></section>
           </div>`;
       }).catch(() => fail('v6-sp'));
     }, 'paths');
@@ -1856,6 +1856,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
         ${buyBlock()}
         ${fitBlock(CO_FIT, 'fit-co')}
+        <section class="v6-psec"><a class="v6-learn-s is-ready" style="margin-top:16px" href="navyki/#team"><span><b>ИИ-практика для команды как навык</b><span class="v6-meta">набор для Claude Code и Codex: как ставить задачу ИИ, проверять ответ и считать вернувшиеся часы</span></span><span class="v6-meta">открыть →</span></a></section>
         <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
           <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
             <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
