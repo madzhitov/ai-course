@@ -74,7 +74,9 @@
   if (c === 'yes') start();
   else if (!c) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
 
-  var GOALS = { 'unit-open': ['unit', 'from'], 'kd-copy': ['unit'], 'unit-result': ['unit', 'result'] };
+  var GOALS = { 'unit-open': ['unit', 'from'], 'kd-copy': ['unit'], 'unit-result': ['unit', 'result'],
+    // главная (11.12.2026): ротация живого окна (v — вариант) и окно «Что тут можно сделать»
+    'home-try-view': ['unit', 'v'], 'home-try-copy': ['unit', 'v'], 'home-try-done': ['unit', 'v'], 'home-what-open': [], 'home-what-try': [] };
   window.ymView = function (hash) {
     if (!on) { if (choice() === 'yes') start(); return; }
     var u = url(screen(hash));
