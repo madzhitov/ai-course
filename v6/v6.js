@@ -920,7 +920,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
         const stage = (st) => `<section class="v6-stage"><div class="v6-stage-head"><div><span class="v6-pcard-label">Этап ${st.n}${st.tasks.some((t) => taskReady(t.id) || t.method) ? '' : ' · скоро'}${pp.both && pp.both.test(st.id) ? ' · и для проджекта' : ''}</span><h2 class="v6-pmain-h">${e(st.title)}</h2></div><span class="v6-pcard-label">${st.tasks.length} ${plural(st.tasks.length, 'задача', 'задачи', 'задач')}${(() => { const r = st.tasks.filter((t) => taskReady(t.id)).length; return r && r < st.tasks.length ? `, готово ${r}` : ''; })()} · ${st.fws.length} ${plural(st.fws.length, 'метод', 'метода', 'методов')}</span></div>
           <div class="v6-steps-list">${st.tasks.map((t) => `<div class="v6-step"><span class="v6-dotc${taskDone(t.id) ? ' is-done' : ''}">${taskDone(t.id) ? '✓' : ''}</span><div class="v6-step-b"><span class="v6-step-tags"><span class="v6t is-sm">задача</span><span class="v6-step-s">${taskReady(t.id) ? (() => { const su = unitsOf(t.id).find(hasSteps); if (su) return `задание · ${su.steps.length} ${plural(su.steps.length, 'шаг', 'шага', 'шагов')}${su.review ? ' · черновик' : ''}`; const l = lessonOf((unitsOf(t.id).find((u) => u.fromLesson) || {}).fromLesson); return l ? `по уроку «${e(l.title.split(':')[0])}»` : 'по уроку'; })() : t.method && fwById(t.method) ? `метод «${e(fwById(t.method).title)}»` : 'способ решения скоро'}</span></span>${!taskReady(t.id) && t.method && fwById(t.method) ? `<a class="v6-step-t" href="#fw-${e(t.method)}" onclick="V6.openFw('${e(t.method)}','${key}-path'); return false;">${e(t.title)}</a>` : `<a class="v6-step-t" href="#task-${e(t.id)}" onclick="V6.openTask('${e(t.id)}','${key}-path'); return false;">${e(t.title)}</a>`}</div><span class="v6-step-m"></span></div>`).join('')}</div>
           ${st.fws.length ? `<div class="v6-stage-fw"><span class="v6-pcard-label">Методы этапа</span><span class="v6-rchips">${st.fws.map((c) => `<a class="v6-rchip" href="#fw-${e(c.id)}" onclick="V6.openFw('${e(c.id)}','${key}-path'); return false;">${e(c.title)}</a>`).join('')}</span></div>` : ''}
-          ${st.milestone ? `<div class="v6-mile"><div class="v6-mile-l"><span class="v6-mile-e">Веха этапа ${st.n} · проверьте себя по критериям</span><span class="v6-mile-t">${e(st.milestone.title)}</span><span class="v6-mile-g">${e(st.milestone.gives || '')}</span></div><div class="v6-mile-r">${st.milestone.rubric.map((c) => `<span><span class="v6-mile-dot">${c.must ? '●' : '○'}</span>${e(c.criterion)}</span>`).join('')}</div></div>` : ''}</section>`;
+          ${st.milestone ? `<div class="v6-mile"><div class="v6-mile-l"><span class="v6-mile-e">Веха этапа ${st.n} · Алёша проверит по критериям</span><span class="v6-mile-t">${e(st.milestone.title)}</span><span class="v6-mile-g">${e(st.milestone.gives || '')}</span><span><a class="v6-mile-b" href="#veha-${key}-${st.n}" onclick="V6.openVeha(${st.n},'path','${key}'); return false;">Собрать и показать Алёше</a></span></div><div class="v6-mile-r">${st.milestone.rubric.map((c) => `<span><span class="v6-mile-dot">${c.must ? '●' : '○'}</span>${e(c.criterion)}</span>`).join('')}</div></div>` : ''}</section>`;
         document.getElementById('v6-pp').innerHTML = `<nav class="v6-crumbs" aria-label="Где вы"><a onclick="V6.open('paths')">Обучение</a><span>/</span><a onclick="V6.openRole('${pp.role}','${key}-path')">${e(role(pp.role).title)}</a><span>/</span><span>${e(pp.title)}</span></nav>
           <section class="v6-phero" style="padding-top:24px;padding-bottom:56px"><div class="v6-phero-text"><span class="v6-eyebrow">Путь роли · ${e(pp.label)}</span><h1 class="v6-d">${e(pp.title)}</h1>
             <p class="v6-phero-lead">${pp.stages.length} ${plural(pp.stages.length, 'этап', 'этапа', 'этапов')} в том порядке, в каком идёт работа: ${pp.stages.map((x) => x.title.toLowerCase()).join(', ')}. </p>${pp.dp.lead ? `<p class="v6-phero-lead">${e(pp.dp.lead)}</p>` : ''}
@@ -1648,7 +1648,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     const checks = jget(KEY.checks);
     Object.keys(checks).forEach((k) => { const c = checks[k]; const [kind, ref] = k.split(':');
       out.push({ type: 'check', id: k, title: (c.title || '').replace(/^(Веха|Калитка|Практика): /, ''), label: (kind === 'veha' ? 'Веха' : 'Проверка') + (c.verdict ? ` · Алёша: ${c.verdict}` : ' · без проверки'), date: c.date, text: c.text || '', reply: c.reply || '',
-        open: kind === 'veha' ? `V6.openVeha(${ref.split('-').pop()},'notebook')` : `V6.openFw('${ref}','notebook')` }); });
+        open: kind === 'veha' ? `V6.openVeha(${ref.split('-').pop()},'notebook','${ref.split('-')[0]}')` : `V6.openFw('${ref}','notebook')` }); });
     return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
   }
   function nbList() {
@@ -1760,19 +1760,31 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       out.innerHTML = `<span class="v6-meta">${err.message === 'limit' ? 'Алёша на сегодня устал: лимит проверок в час. Работа сохранена в тетрадь, покажите позже.' : 'Алёша сейчас не смог проверить. Работа сохранена в тетрадь, покажите позже.'}</span>`;
     } finally { btn.disabled = false; }
   }
-  // Веха пути продавца: #veha-seller-<n>
-  function openVeha(n, from) {
-    go('veha-seller-' + n, () => {
+  // Веха пути: #veha-<путь>-<n>. Путь продавца (seller) из rolePaths, продакт и маркетолог (11.12.2026) из dataPaths.
+  // Проверка у всех одна: rubricBox → alesha-vercel /api/check; ключ в тетради veha:<путь>-<n>.
+  const VEHA_PATHS = ['seller', 'product', 'marketing'];
+  function openVeha(n, from, path) {
+    const pk = VEHA_PATHS.includes(path) ? path : 'seller';
+    go('veha-' + pk + '-' + n, () => {
       shell('<div class="v6c" id="v6-veha"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
       load().then(() => {
-        const sp = D.paths.rolePaths.find((p) => p.role === 'seller'); const st = sp.stages.find((x) => String(x.n) === String(n));
+        let sp, st, crumbs, todo;
+        if (pk === 'seller') {
+          sp = D.paths.rolePaths.find((p) => p.role === 'seller'); st = sp.stages.find((x) => String(x.n) === String(n));
+          crumbs = `<a onclick="V6.open('paths')">Обучение</a><span>/</span><a onclick="V6.openSellerPath('veha')">${e(sp.title)}</a>`;
+          todo = st && `Соберите документ по шагам этапа: ${st.steps.filter((x) => !x.optional).map((x) => x.title).join(', ')}.`;
+        } else {
+          sp = dataPath(pk); st = sp.stages.find((x) => String(x.n) === String(n));
+          crumbs = `<a onclick="V6.open('paths')">Обучение</a><span>/</span><a onclick="V6.openRole('${sp.role}','veha')">${e(role(sp.role).title)}</a><span>/</span><a onclick="V6.open${pk === 'product' ? 'Product' : 'Marketing'}Path('veha')">${e(sp.title)}</a>`;
+          todo = st && `Соберите документ по задачам этапа: ${st.tasks.map((t) => t.title.charAt(0).toLowerCase() + t.title.slice(1)).join(', ')}.`;
+        }
         if (!st || !st.milestone) { document.getElementById('v6-veha').innerHTML = '<h1 class="v6-d" style="padding-top:56px">Такой Вехи нет</h1>'; return; }
-        const m = st.milestone; track('veha-open', { stage: n, from: from || 'link' });
-        document.getElementById('v6-veha').innerHTML = `<nav class="v6-crumbs" aria-label="Где вы"><a onclick="V6.open('paths')">Обучение</a><span>/</span><a onclick="V6.openSellerPath('veha')">${e(sp.title)}</a><span>/</span><span>Веха этапа ${e(n)}</span></nav>
+        const m = st.milestone; track('veha-open', { stage: n, path: pk, from: from || 'link' });
+        document.getElementById('v6-veha').innerHTML = `<nav class="v6-crumbs" aria-label="Где вы">${crumbs}<span>/</span><span>Веха этапа ${e(n)}</span></nav>
           <section class="v6-uhead"><span class="v6-eyebrow">Веха этапа ${e(n)} · ${e(st.title)}</span><h1 class="v6-d">${e(m.title)}</h1><p class="v6-phero-lead">${e(m.gives || '')}</p></section>
           <div class="v6-ugrid"><aside class="v6-lside"><span class="v6-lside-t">Критерии</span>${(m.rubric || []).map((c) => `<span class="v6-lstep"><span class="v6-mile-dot">${c.must ? '●' : '○'}</span><span>${e(c.criterion)}${c.must ? '' : ' <i>по желанию</i>'}</span></span>`).join('')}<span class="v6-lside-f">● обязательно · ○ по желанию</span></aside>
-            <div class="v6-ucard"><span class="v6-pcard-label">Соберите и покажите</span><h2 class="v6-ucard-t">${e(m.title)}</h2><p>Соберите документ по шагам этапа: ${st.steps.filter((x) => !x.optional).map((x) => x.title).join(', ')}. Вставьте его сюда, и Алёша проверит по критериям.</p>
-              ${rubricBox('veha:seller-' + n, `Веха: ${m.title}`, m.gives || m.title, m.rubric || [])}
+            <div class="v6-ucard"><span class="v6-pcard-label">Соберите и покажите</span><h2 class="v6-ucard-t">${e(m.title)}</h2><p>${e(todo)} Вставьте его сюда, и Алёша проверит по критериям.</p>
+              ${rubricBox('veha:' + pk + '-' + n, `Веха: ${m.title}`, m.gives || m.title, m.rubric || [])}
               ${m.agencyDoor ? `<p class="v6-meta">${e(m.agencyDoor)} · <a href="#companies" onclick="umTrack('agency-door', { from: 'veha' }); V6.open(\'companies\'); return false;">Узнать</a></p>` : ''}</div></div>`;
       }).catch(() => fail('v6-veha'));
     }, 'paths');
@@ -2246,7 +2258,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     if (hash === 'path-marketing') { openMarketingPath('link'); return true; }
     m = hash.match(/^fw-([a-z0-9-]+)$/); if (m) { openFw(m[1], 'link'); return true; }
     m = hash.match(/^unit-([a-z0-9-]+)$/); if (m) { openUnit(m[1], 'link'); return true; }
-    m = hash.match(/^veha-seller-(\d)$/); if (m) { openVeha(m[1], 'link'); return true; }
+    m = hash.match(/^veha-(seller|product|marketing)-(\d)$/); if (m) { openVeha(m[2], 'link', m[1]); return true; }
     m = hash.match(/^res-([a-z0-9-]+)$/); if (m) { openRes(m[1], 'link'); return true; }
     m = hash.match(/^(setup|fake)(?:-([a-z0-9]+))?$/); if (m) { openX(m[1], m[2], 'link'); return true; }
     m = hash.match(/^group(?:-([A-Za-z0-9._-]+))?$/); if (m) { openX('group', m[1], 'link'); return true; } // группа: #group, #group-<код>, #group-t.<код>.<ключ>
