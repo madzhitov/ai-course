@@ -1950,3 +1950,40 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 .v6-fitq summary { display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; min-height:56px; padding:12px 0; cursor:pointer; list-style:none; font-size:18px; }
 .v6-fitq summary::-webkit-details-marker { display:none; }
 .v6-fitq details p { margin:0 0 20px; max-width:760px; font-size:16px; line-height:1.6; color:var(--text-2); }
+
+/* «Что тут можно сделать» (11.12.2026): кнопка под кнопками первого экрана и окно-экскурсия */
+.v6g-what { display:inline-flex; align-items:center; gap:10px; margin-top:18px; padding:6px 2px; border:0; background:none; font:inherit; font-size:var(--fs-small); color:var(--ink); cursor:pointer; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:5px; }
+.v6g-what:hover { text-decoration-color:var(--accent); }
+.v6g-what svg circle { fill:var(--accent-fill); } .v6g-what svg path { fill:var(--ink); }
+.v6w { position:fixed; inset:0; margin:auto; height:fit-content; width:min(560px, calc(100vw - 32px)); max-height:calc(100dvh - 32px); padding:0; border:0; border-radius:var(--r-xl); background:var(--surface); color:var(--ink); box-shadow:0 24px 60px rgba(22,22,26,.22); }
+.v6w::backdrop { background:rgba(11,11,13,.45); }
+.v6w-top { display:flex; justify-content:space-between; align-items:center; padding:16px 16px 0 28px; }
+.v6w-x { width:44px; height:44px; border:0; border-radius:var(--r-pill); background:var(--surface-soft); font-size:26px; line-height:1; color:var(--ink); cursor:pointer; }
+.v6w-stage { display:grid; padding:4px 28px 0; }
+.v6w-s { grid-area:1/1; opacity:0; transform:translateX(16px); visibility:hidden; transition:opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+.v6w-s.is-on { opacity:1; transform:none; visibility:visible; transition:opacity .25s ease, transform .25s ease; }
+.v6w-h { margin:0 0 8px; font-size:var(--fs-h4); line-height:1.25; letter-spacing:-0.01em; }
+.v6w-t { margin:0 0 18px; font-size:var(--fs-small); line-height:1.5; color:var(--text-2); }
+.v6w-pic { min-height:170px; padding:18px; border-radius:var(--r-lg); background:var(--surface-soft); font-size:var(--fs-meta); }
+.v6w-chips { display:flex; flex-wrap:wrap; gap:8px; }
+.v6w-chip { padding:8px 14px; border-radius:var(--r-pill); background:var(--surface); border:1px solid var(--line); }
+.v6w-chip:first-child { background:var(--accent-tint); border-color:var(--accent-fill); }
+.v6w-field { display:grid; gap:4px; padding:10px 12px; border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface); }
+.v6w-fl { color:var(--text-3); }
+.v6w-prompt { margin:12px 0 0; line-height:1.5; color:var(--text-2); }
+.v6w-prompt mark { background:var(--accent-tint); color:var(--ink); padding:0 3px; border-radius:4px; }
+.v6w-copy { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.v6w-svc { padding:8px 14px; border-radius:var(--r-pill); border:1px solid var(--line); background:var(--surface); }
+.v6w-chk, .v6w-more { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+.v6w-chk li { position:relative; padding-left:30px; }
+.v6w-chk li::before { content:""; position:absolute; left:0; top:1px; width:18px; height:18px; border-radius:5px; background:var(--accent-fill); }
+.v6w-chk li::after { content:""; position:absolute; left:6px; top:4px; width:5px; height:9px; border:solid var(--ink); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.v6w-more b { display:block; font-size:var(--fs-small); color:var(--ink); }
+.v6w-foot { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 28px 24px; flex-wrap:wrap; }
+.v6w-dots { display:flex; gap:2px; }
+.v6w-dots button { width:24px; height:24px; border:0; padding:0; background:none; cursor:pointer; position:relative; }
+.v6w-dots button::after { content:""; position:absolute; inset:8px; border-radius:50%; background:var(--line); }
+.v6w-dots button[aria-current="true"]::after { background:var(--accent); }
+.v6w [data-w="prev"]:disabled { opacity:.4; cursor:default; }
+@media (prefers-reduced-motion: reduce) { .v6w-s, .v6w-s.is-on { transition:none; transform:none; } }
+@media (max-width:720px) { .v6w-top { padding-left:20px; } .v6w-stage { padding:4px 20px 0; } .v6w-foot { padding:16px 20px 20px; } }

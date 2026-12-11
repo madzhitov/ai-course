@@ -5,7 +5,7 @@
    после основного скрипта и до разбора адреса. */
 (function () {
   'use strict';
-  const KEY = { brandStage: 'v6-brand-stage', role: 'v6-role', channels: 'v6-channels', last: 'v6-last-visit', activity: 'v6-last-activity', units: 'v6-units', notes: 'v6-notes', dates: 'v6-done-dates', tgOffer: 'v6-tg-offer', checks: 'v6-checks', tryHome: 'v6-try' };
+  const KEY = { brandStage: 'v6-brand-stage', role: 'v6-role', channels: 'v6-channels', last: 'v6-last-visit', activity: 'v6-last-activity', units: 'v6-units', notes: 'v6-notes', dates: 'v6-done-dates', tgOffer: 'v6-tg-offer', checks: 'v6-checks', tryHome: 'v6-try', tryVar: 'v6-try-var' };
   const jget = (k) => { try { return JSON.parse(ls.get(k) || '{}') || {}; } catch (_) { return {}; } };
   const jset = (k, v) => ls.set(k, JSON.stringify(v));
   const LONG_AWAY_DAYS = 21;
@@ -338,25 +338,40 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // Первый экран есть и в index.html (#v6-prehero): меняете homeHero() — поменяйте и там (тест в qa/stage2-flow).
   const BRUSH = '<svg class="v6g-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 40 9, 120 6, 200 7 C 250 8, 285 9, 298 6 C 290 13, 250 16, 200 16 C 130 16, 50 18, 6 20 C 1 20, 0 17, 3 15 Z"/></svg>';
   function homeHero() {
-    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации и смс · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать и обучать</h1><p class="v6g-lead">ИИ, маркетинг, продажи. Готовые решения на 20 минут, Путь шаг за шагом, Тетрадь для себя и Группа, чтобы учить других.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
+    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации и смс · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать и обучать</h1><p class="v6g-lead">ИИ, маркетинг, продажи. Готовые решения на 20 минут, Путь шаг за шагом, Тетрадь для себя и Группа, чтобы учить других.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><button type="button" class="v6g-what" data-g-what aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg>Что тут можно сделать · 30 секунд</button><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
   }
   // живое окно: шаг задания с промптом, места [в скобках] становятся полями
   // Живое окно (05.12, ревью Codex): вкладки «Ваш запрос» / «Что получится» (учебный пример до и после),
   // после копирования — куда вставить, проверка своими глазами и «Письмо готово» → следующий шаг задания.
   // Поля помнятся в этом браузере (KEY.tryHome) и переходят в полное задание (inputs шагов с input).
+  // Ротация (11.12.2026): home.try — контроль «Трудное письмо», home.tries — другие варианты.
+  // Вариант выпадает случайно и закрепляется в браузере (KEY.tryVar); ?try=<id> — посмотреть нужный.
+  // Номер варианта (поле v) идёт во все события home-try-*, показ окна — home-try-view.
+  function tryPick() {
+    const hm = D.koloda.home || {}; if (!hm.try) return null;
+    const all = [{ id: 'letter', ...hm.try }, ...(hm.tries || []).map((t) => ({ services: hm.try.services, ...t }))].filter((t) => unitById(t.unit));
+    const q = (location.search.match(/[?&]try=([\w-]+)/) || [])[1]; const by = (id) => all.find((t) => t.id === id);
+    if (q && by(q)) return by(q);
+    let id = localStorage.getItem(KEY.tryVar);
+    if (!by(id)) { const sv = jget(KEY.tryHome); const mid = all.find((t) => t.unit === sv.unit && Array.isArray(sv.v));
+      id = (mid || all[Math.floor(Math.random() * all.length)]).id; try { localStorage.setItem(KEY.tryVar, id); } catch (_) {} }
+    return by(id);
+  }
   function tryWin(box) {
-    const H = (D.koloda.home || {}).try; const u = H && unitById(H.unit); if (!u || !box) return;
+    const H = tryPick(); const u = H && unitById(H.unit); if (!u || !box) return;
+    const vid = H.id; const tv = (o) => ({ unit: u.id, v: vid, ...o });
     const st = (u.steps || []).find((x) => x.prompt && /\[[^\]]+\]/.test(x.prompt)); if (!st) return;
     const parts = st.prompt.split(/(\[[^\]]+\])/);
-    const label = (i) => { const before = parts[i - 1] || ''; const line = before.split('\n').pop().replace(/[:\s]+$/, '').trim(); return line || before.trim().split('\n').filter(Boolean).pop().replace(/[:\s]+$/, '') || parts[i].slice(1, -1); };
+    const label0 = (i) => { const before = parts[i - 1] || ''; const line = before.split('\n').pop().replace(/[:\s]+$/, '').trim(); return line || before.trim().split('\n').filter(Boolean).pop().replace(/[:\s]+$/, '') || parts[i].slice(1, -1); };
     const holes = parts.map((p, i) => (/^\[[^\]]+\]$/.test(p) ? i : -1)).filter((i) => i >= 0);
+    const label = (i) => (H.labels || [])[holes.indexOf(i)] || label0(i);
     const saved = jget(KEY.tryHome); const mine = saved.unit === u.id && Array.isArray(saved.v) ? saved.v : [];
     const val = (n) => (typeof mine[n] === 'string' ? mine[n] : (H.values || [])[n] || '');
     const X = H.example; const svc = H.services || [];
     const mins = `${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}`;
-    const fields = holes.map((i, n) => { const long = /черновик/i.test(parts[i]); const id = 'v6g-f' + n; return `<label class="v6g-l" for="${id}">${e(label(i))}</label>${long ? `<textarea id="${id}" rows="2" data-hole="${i}" data-n="${n}">${e(val(n))}</textarea>` : `<input id="${id}" data-hole="${i}" data-n="${n}" value="${e(val(n))}">`}`; }).join('');
-    const ex = X ? `<div class="v6g-pane" data-pane="ex" aria-hidden="true"><p class="v6g-exk">Учебный пример: черновик из окна и письмо, которое из него собрал чат-ИИ</p>
-        <div class="v6g-ba"><div class="v6g-before"><span class="v6g-bal">Ваш черновик</span><p>${e(X.before)}</p></div>
+    const fields = holes.map((i, n) => { const long = /черновик|вставьте|о человеке/i.test(parts[i]); const id = 'v6g-f' + n; return `<label class="v6g-l" for="${id}">${e(label(i))}</label>${long ? `<textarea id="${id}" rows="2" data-hole="${i}" data-n="${n}">${e(val(n))}</textarea>` : `<input id="${id}" data-hole="${i}" data-n="${n}" value="${e(val(n))}">`}`; }).join('');
+    const ex = X ? `<div class="v6g-pane" data-pane="ex" aria-hidden="true"><p class="v6g-exk">${e(X.kicker || 'Учебный пример: черновик из окна и письмо, которое из него собрал чат-ИИ')}</p>
+        <div class="v6g-ba"><div class="v6g-before"><span class="v6g-bal">${e(X.beforeLabel || 'Ваш черновик')}</span><p>${e(X.before)}</p></div>
         <div class="v6g-after"><span class="v6g-bal">Что пришло из чата</span><p>${e(X.after).replace(e(X.mark), `<mark>${e(X.mark)}</mark>`).replace(/\n/g, '<br>')}</p></div></div>
         <div class="v6g-note"><img src="v6/art/alesha/sticker.svg" alt="" width="44" height="44"><p><b>Алёша:</b> ${e(X.note)}</p></div></div>` : '';
     box.innerHTML = `<div class="v6g-wtop"><h3 class="v6g-wh">${e(u.title)}</h3><span class="v6t">${mins}</span></div><p class="v6g-wmeta">${e(u.result)}</p>
@@ -374,6 +389,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       const s = unitState(u.id); const v = values(); const def = H.values || [];
       const di = u.steps.findIndex((x) => x.inputKey === 'draft'); const si = u.steps.findIndex((x) => x.input != null && !x.inputKey);
       const own = (n) => v[n].trim() && v[n].trim() !== (def[n] || '').trim();
+      if (H.into) { holes.forEach((i, n) => { const k = H.into[n]; if (k != null && own(n)) s.inputs[k] = v[n].trim(); }); if (step != null) s.step = Math.max(s.step || 0, step); unitSave(u.id, s); return; }
       holes.forEach((i, n) => { if (/черновик/i.test(parts[i]) && di >= 0 && own(n)) s.inputs[di] = v[n].trim(); });
       const sit = holes.map((i, n) => (!/черновик/i.test(parts[i]) && own(n) ? `${label(i)}: ${v[n].trim()}` : '')).filter(Boolean).join('\n');
       if (sit && si >= 0) s.inputs[si] = sit;
@@ -381,7 +397,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       unitSave(u.id, s);
     };
     const openAll = (step) => { toUnit(step); V6.openUnit(u.id, 'home-try'); };
-    const tools = `Подойдут: ${e((u.tools || []).slice(0, 2).join(', '))}`;
+    const tools = `Подойдут: ${e((H.tools || u.tools || []).slice(0, 2).join(", "))}`;
     let copied = false, away = false;
     const stage = (n) => {
       if (n === 0) flow.innerHTML = `<div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" data-f="copy">Скопировать запрос</button><span class="v6-meta" id="v6g-done">${tools}</span><a class="v6-link" href="#unit-${e(u.id)}" data-f="all">Все шаги</a></div>`;
@@ -389,30 +405,72 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <p class="v6g-sh2"><button type="button" class="v6-link" data-f="back">Ответ пришёл, проверить</button> · <button type="button" class="v6-link" data-f="copy">Скопировать ещё раз</button></p></div>`;
       if (n === 2) flow.innerHTML = `<div class="v6g-step"><p class="v6g-sh"><b>Проверьте ответ своими глазами.</b> ИИ мог ошибиться, решаете вы.</p>
           ${(H.check || []).map((c, j) => `<label class="v6g-chk"><input type="checkbox" data-c="${j}"> ${e(c)}</label>`).join('')}
-          <div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" data-f="done">Письмо готово</button><a class="v6-link" href="#unit-${e(u.id)}" data-f="all">Не то вышло: разбор в полном задании</a></div></div>`;
-      if (n === 3) flow.innerHTML = `<div class="v6g-step is-done"><p class="v6g-sh"><b>Готово, письмо у вас.</b> Это и есть первое «я\u00a0смог».</p>
+          <div class="v6g-wfoot"><button type="button" class="v6b is-accent is-sm" data-f="done">${e(H.doneLabel || 'Письмо готово')}</button><a class="v6-link" href="#unit-${e(u.id)}" data-f="all">Не то вышло: разбор в полном задании</a></div></div>`;
+      if (n === 3) flow.innerHTML = `<div class="v6g-step is-done"><p class="v6g-sh"><b>${e(H.doneText || 'Готово, письмо у вас.')}</b> Это и есть первое «я\u00a0смог».</p>
           <a class="v6g-go is-sm" href="#unit-${e(u.id)}" data-f="next">${e(H.nextLabel || 'Следующий шаг')} <i aria-hidden="true">→</i></a></div>`;
       // фокус на заголовок нового шага (без рамки при мыши), а не на первую кнопку: скринридер прочтёт, что сменилось
       const sh = n && flow.querySelector('.v6g-sh'); if (sh) { sh.tabIndex = -1; sh.focus({ preventScroll: true }); }
     };
-    stage(0);
+    stage(0); track('home-try-view', tv());
     const copy = () => { const t = box.querySelector('#v6g-prompt').textContent;
-      const ok = () => { if (!copied) { copied = true; track('home-try-copy', { unit: u.id }); } jset(KEY.tryHome, { unit: u.id, v: values() }); stage(1); };
+      const ok = () => { if (!copied) { copied = true; track('home-try-copy', tv()); } jset(KEY.tryHome, { unit: u.id, v: values() }); stage(1); };
       const bad = () => { const m = flow.querySelector('#v6g-done, .v6g-sh'); if (m) m.textContent = 'Не получилось скопировать: выделите текст запроса вручную'; };
       try { navigator.clipboard.writeText(t).then(ok, bad); } catch (_) { bad(); } };
     flow.addEventListener('click', (ev) => { const b = ev.target.closest('[data-f]'); if (!b) return; const f = b.dataset.f;
       if (f === 'copy') copy();
-      if (f === 'svc') { away = true; track('home-try-svc', { unit: u.id, s: b.dataset.s }); }
+      if (f === 'svc') { away = true; track('home-try-svc', tv({ s: b.dataset.s })); }
       if (f === 'back') stage(2);
-      if (f === 'done') { toUnit(H.nextStep); track('home-try-done', { unit: u.id }); stage(3); }
+      if (f === 'done') { toUnit(H.nextStep); track('home-try-done', tv()); stage(3); }
       if (f === 'all' || f === 'next') { ev.preventDefault(); openAll(f === 'next' ? H.nextStep : null); } });
     // вернулся из чата — сразу проверка (вкладка снова видна после ухода по ссылке сервиса)
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && away && flow.isConnected && flow.querySelector('[data-f="back"]')) { away = false; stage(2); } });
     if (X) box.querySelector('.v6g-tabs').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tab]'); if (!b) return;
       box.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       box.querySelectorAll('.v6g-pane').forEach((p) => { const on = p.dataset.pane === b.dataset.tab; p.classList.toggle('is-off', !on); p.setAttribute('aria-hidden', String(!on)); p.inert = !on; });
-      if (b.dataset.tab === 'ex') track('home-try-example', { unit: u.id }); });
+      if (b.dataset.tab === 'ex') track('home-try-example', tv()); });
     if (X) { const exP = box.querySelector('[data-pane="ex"]'); exP.classList.add('is-off'); exP.inert = true; }
+  }
+  // «Что тут можно сделать» (11.12.2026): окно на 30 секунд, пять карточек с листанием, в конце «Попробовать».
+  // Нативный <dialog>: фокус внутри, Esc закрывает. События: home-what-open, home-what-step (n), home-what-try.
+  function whatTour() {
+    let dlg = document.getElementById('v6-what');
+    const K = D.koloda; const nU = D.units.filter((u) => hasSteps(u) && !u.review).length;
+    const nL = [...LESSONS, ...TRACK_LESSONS].filter((l) => l.content).length;
+    const verbs = K.verbs.slice(0, 6).map((x) => `<span class="v6w-chip">${e(x.title)}</span>`).join('');
+    const S = [
+      ['Выберите, что нужно сделать', `${nU} ${plural(nU, 'готовое решение', 'готовых решения', 'готовых решений')} на 10–60 минут: письмо, расчёт, план, картинка. Ищите по действию.`, `<div class="v6w-chips">${verbs}</div>`],
+      ['Впишите свои данные', 'Запрос для ИИ уже написан. Вы дополняете его своими фактами, и он становится вашим.', '<div class="v6w-field"><span class="v6w-fl">Кому</span><span class="v6w-in">клиенту, который не платит второй месяц</span></div><p class="v6w-prompt">Помоги дописать письмо. Кому: <mark>клиенту, который не платит второй месяц</mark>. Сохрани мои факты…</p>'],
+      ['Отправьте в чат-ИИ', 'Скопируйте запрос и вставьте в ГигаЧат или Алису. Работает из России, без VPN и без регистрации у нас.', '<div class="v6w-copy"><span class="v6b is-accent is-sm" aria-hidden="true">Скопировать запрос</span><span class="v6w-svc">Алиса AI</span><span class="v6w-svc">ГигаЧат</span></div>'],
+      ['Проверьте своими глазами', 'ИИ может ошибиться. У каждого решения короткий список, по которому видно, годится ли ответ.', '<ul class="v6w-chk"><li>Просьба и срок понятны с первой фразы</li><li>Факты ваши, модель ничего не добавила</li><li>Так вы сказали бы вслух</li></ul>'],
+      ['А ещё тут можно', 'Учиться по шагам, складывать результаты в одно место и учить других.', `<ul class="v6w-more"><li><b>Путь</b>${nL} ${plural(nL, 'урок', 'урока', 'уроков')} от первого запроса до своих агентов</li><li><b>Тетрадь</b>ваши задания и записи в этом браузере</li><li><b>Группа</b>учить класс или команду по одной ссылке</li></ul>`],
+    ];
+    if (!dlg) {
+      dlg = document.createElement('dialog'); dlg.id = 'v6-what'; dlg.className = 'v6w'; dlg.setAttribute('aria-labelledby', 'v6w-h');
+      dlg.innerHTML = `<div class="v6w-top"><span class="v6-meta" id="v6w-n"></span><button type="button" class="v6w-x" data-w="x" aria-label="Закрыть">×</button></div>
+        <div class="v6w-stage">${S.map((x, i) => `<section class="v6w-s" data-i="${i}" aria-hidden="true"><h2 class="v6w-h" ${i ? '' : 'id="v6w-h"'}>${e(x[0])}</h2><p class="v6w-t">${e(x[1])}</p><div class="v6w-pic">${x[2]}</div></section>`).join('')}</div>
+        <div class="v6w-foot"><div class="v6w-dots" role="group" aria-label="Карточки">${S.map((_, i) => `<button type="button" data-w="${i}" aria-label="Карточка ${i + 1}"></button>`).join('')}</div>
+        <div class="v6-btns"><button type="button" class="v6b is-soft is-sm" data-w="prev">Назад</button><button type="button" class="v6b is-accent is-sm" data-w="next">Дальше</button></div></div>`;
+      document.body.appendChild(dlg);
+      let cur = 0;
+      const show = (i) => { cur = Math.max(0, Math.min(S.length - 1, i));
+        dlg.querySelectorAll('.v6w-s').forEach((x, j) => { const on = j === cur; x.classList.toggle('is-on', on); x.setAttribute('aria-hidden', String(!on)); });
+        dlg.querySelectorAll('.v6w-dots button').forEach((b, j) => b.setAttribute('aria-current', String(j === cur)));
+        dlg.querySelector('#v6w-n').textContent = `${cur + 1} из ${S.length}`;
+        dlg.querySelector('[data-w="prev"]').disabled = cur === 0;
+        const nx = dlg.querySelector('[data-w="next"]'); nx.textContent = cur === S.length - 1 ? 'Попробовать сейчас' : 'Дальше';
+        track('home-what-step', { n: cur + 1 }); };
+      dlg.v6show = show;
+      const shut = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
+      dlg.addEventListener('click', (ev) => { if (ev.target === dlg) return shut(); const b = ev.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w;
+        if (w === 'x') shut();
+        else if (w === 'prev') show(cur - 1);
+        else if (w === 'next') { if (cur < S.length - 1) show(cur + 1); else { track('home-what-try', {}); shut(); const t = document.querySelector('#try [data-hole], #try'); const win = document.getElementById('try');
+          if (win) scrollTo({ top: scrollY + win.getBoundingClientRect().top - 110, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (t && t.focus) setTimeout(() => t.focus({ preventScroll: true }), 400); } }
+        else show(+w); });
+      dlg.addEventListener('keydown', (ev) => { if (ev.key === 'ArrowRight') dlg.v6show(+dlg.querySelector('[aria-current="true"]').dataset.w + 1); if (ev.key === 'ArrowLeft') dlg.v6show(+dlg.querySelector('[aria-current="true"]').dataset.w - 1); });
+    }
+    track('home-what-open', {}); dlg.v6show(0);
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
   }
   // «С чего мне начать» (05.12, ревью Codex): по одному вопросу, сначала задача, потом где пригодится, потом опыт.
   // Подбор учитывает уровень решения; если подходящего нет, честно говорит, почему предлагает другое.
@@ -538,6 +596,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       if (!box('v6-home-rest')) return;
       box('v6-strip').innerHTML = strip;
       tryWin(box('v6g-try'));
+      document.querySelectorAll('[data-g-what]').forEach((x) => { x.onclick = whatTour; });
       const rest = box('v6-home-rest'); rest.innerHTML = '';
       rest.appendChild(startBlock());
       rest.insertAdjacentHTML('beforeend', solutionsBlock() + pathBlock() + toolsBlock() + newsBlock() + '<div id="v6-examples-slot"></div>' + communityBlock() + authorBlock());
