@@ -39,12 +39,7 @@
 <link rel="stylesheet" href="v6/v6.css?v=a0b32481">
 <link rel="stylesheet" id="kd-css" href="v6/koloda.css?v=a0b32481">
 
-<!-- GoatCounter Analytics. Дашборд: https://mltply.goatcounter.com -->
-<script data-goatcounter="https://mltply.goatcounter.com/count" async src="//gc.zgo.at/count.js">
-</script>
-<!-- Umami Analytics. data-domains: события только с прод-домена (отсекает превью/зеркало) -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="6f3f68ad-05ae-459c-a066-ac47b39d266e" data-domains="ai.madzhitov.ru,artfcts.ru" data-exclude-hash="true"></script>
-<script id="ym-js" src="/v6/ym.js?v=2"></script>
+<script id="ym-js" src="/v6/ym.js?v=3"></script>
 <style>
 :root {
   /* ===== Палитра ХВОЯ (Тропа), светлая. Дефолт. =====
@@ -35050,24 +35045,12 @@ function closeSidebar() {
   document.body.classList.remove('sidebar-open');
 }
 
-// Umami: безопасный враппер кастомных событий (no-op если скрипт не загружен/домен не тот)
+// События сайта → Яндекс Метрика (v6/ym.js, только после согласия на cookies). Имя umTrack осталось с Umami (снят 16.12.2026).
 function umTrack(name, data) {
-  try { if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data); } catch (e) { /* silent */ }
   try { if (typeof window.ymGoal === 'function') window.ymGoal(name, data); } catch (e) { /* silent */ }
 }
 
 function trackEvent(eventName, eventTitle = null) {
-  // GoatCounter custom event (если подключен)
-  try {
-    if (window.goatcounter && window.goatcounter.count) {
-      window.goatcounter.count({
-        path: eventName,
-        title: eventTitle || eventName,
-        event: true
-      });
-    }
-  } catch (e) { /* silent */ }
-
   // Локальный fallback — в localStorage для админки
   try {
     const events = JSON.parse(localStorage.getItem('events') || '[]');
@@ -35338,13 +35321,13 @@ function renderAdmin() {
     <h1>📊 Админка</h1>
     <p style="color: var(--text-muted); margin-bottom: 2rem;">
       Личная статистика. Что видно тут — только в этом браузере.
-      Глобальная статистика — на дашборде GoatCounter (когда настроишь).
+      Глобальная статистика — в Яндекс Метрике.
     </p>
 
     <div class="callout callout-info">
       <strong>📈 Глобальная аналитика подключена.</strong>
-      <a href="https://mltply.goatcounter.com" target="_blank">Открыть дашборд GoatCounter →</a><br>
-      Там видны все посетители, страницы, страны, устройства, кастомные события (lesson-open, lesson-complete, section-*).
+      <a href="https://metrika.yandex.ru/dashboard?id=114954358" target="_blank">Открыть Яндекс Метрику →</a><br>
+      Там посетители, давшие согласие на cookies: страницы, источники, устройства и события сайта (отчёт «Конверсии» и параметры визитов).
     </div>
 
     <h2>Общий прогресс</h2>
@@ -35371,16 +35354,6 @@ function renderAdmin() {
     <div class="quiz-card">
       ${subscribers.length === 0 ? '<p style="color: var(--text-muted);">Пока никто не подписался.</p>' :
         '<p>' + subscribers.map(e => `<code>${e}</code>`).join(', ') + '</p>'}
-    </div>
-
-    <div class="callout callout-success" style="margin-top: 2rem;">
-      <h3>✅ Аналитика работает</h3>
-      <p>Подключен GoatCounter (поддомен <code>mltply</code>). Бесплатно, без cookies, без баннера согласия.</p>
-      <p><strong>Что нужно сделать однократно в дашборде GoatCounter:</strong></p>
-      <ol>
-        <li>Зайди в <a href="https://mltply.goatcounter.com/settings/main" target="_blank">Settings → Sites</a> и добавь домен <code>madzhitov.github.io</code>, чтобы события не отбрасывались.</li>
-        <li>В <a href="https://mltply.goatcounter.com/settings/main#tab-allow_admin" target="_blank">Settings → Domain</a> можно добавить псевдонимы, если будешь использовать свой домен.</li>
-      </ol>
     </div>
 
     <div style="margin-top: 2rem;">
@@ -36193,6 +36166,15 @@ function fmtDate(isoDate) {
 }
 
 const CHANGELOG = [
+  {
+    date: "2026-12-16",
+    title: "Статистика только в Яндекс Метрике",
+    tag: "update",
+    items: [
+      "Сняли счётчики Umami и GoatCounter: без вашего согласия на cookies сайт не загружает ни одного счётчика",
+      "Политика данных в редакции от 16 декабря"
+    ]
+  },
   {
     date: "2026-12-11",
     title: "Алёша проверяет Вехи продакта и маркетолога",

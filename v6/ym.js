@@ -1,11 +1,11 @@
-/* Яндекс Метрика для artfcts.ru (08.12.2026). Umami работает параллельно.
+/* Яндекс Метрика для artfcts.ru (08.12.2026). С 16.12.2026 единственный счётчик сайта.
  * Cookies: Метрика запускается только после «Принять» в окне согласия (как на birdtold.ru);
  * выбор хранится в браузере 12 месяцев, «Настройки cookies» в подвале открывают окно снова.
  * Приватность: в адресах экранов лежат коды и ключи групп (#group-<код>, #group-t.<код>.<ключ>),
  * в параметрах поиска — запросы. Поэтому:
  *  - Метрика не пишет адрес сама (defer, trackHash выключен), просмотр шлём сами: путь + только метки utm и yclid + имя экрана;
  *  - без Вебвизора, карты кликов и внешних ссылок (в ссылках на чат-боты может лежать текст запроса);
- *  - цели только из белого списка и только с короткими параметрами-идентификаторами;
+ *  - любое событие сайта (имя через дефис), параметры только короткие идентификаторы, поля с текстом (question, answer, comment, code, key, url, q) отрезаются;
  *  - Метрика при запуске сама шлёт полный адрес страницы (проверено 08.12), а в запрос цели — текущий адрес.
  *    Поэтому запускаем её только на безопасном адресе (не экран группы, в адресе только метки utm, yclid, ysclid, erid
  *    и фильтры каталога), а на экранах группы цели не шлём. Пришёл по ссылке группы — Метрика стартует на следующем экране. */
@@ -74,9 +74,10 @@
   if (c === 'yes') start();
   else if (!c) { if (document.body) show(); else document.addEventListener('DOMContentLoaded', show); }
 
-  var GOALS = { 'unit-open': ['unit', 'from'], 'kd-copy': ['unit'], 'unit-result': ['unit', 'result'],
-    // главная (11.12.2026): ротация живого окна (v — вариант) и окно «Что тут можно сделать»
-    'home-try-view': ['unit', 'v'], 'home-try-copy': ['unit', 'v'], 'home-try-done': ['unit', 'v'], 'home-what-open': [], 'home-what-try': [] };
+  // События в Метрику (16.12.2026, Umami и GoatCounter сняты): любое событие сайта, кроме просмотров (их считает ymView).
+  // Параметры — только короткие значения [\w.-] и без полей со свободным текстом или кодами групп:
+  // в политике данных обещано, что тексты, коды и ключи групп в Метрику не уходят.
+  var DROP = { url: 1, question: 1, q: 1, answer: 1, comment: 1, code: 1, key: 1 };
   window.ymView = function (hash) {
     if (!on) { if (choice() === 'yes') start(); return; }
     var u = url(screen(hash));
@@ -85,10 +86,12 @@
     last = u;
   };
   window.ymGoal = function (name, data) {
-    var keys = GOALS[name];
-    if (!on || !keys || !safe()) return;
+    if (!on || !safe() || name === 'view' || !/^[a-z][a-z0-9-]{1,40}$/.test(String(name))) return;
     var p = {};
-    keys.forEach(function (k) { var v = data && data[k]; if (v != null && /^[\w.-]{1,60}$/.test(String(v))) p[k] = String(v); });
+    if (data && typeof data === 'object') Object.keys(data).forEach(function (k) {
+      var v = data[k];
+      if (!DROP[k] && /^[a-z]\w{0,20}$/i.test(k) && v != null && /^[\w.-]{1,60}$/.test(String(v))) p[k] = String(v);
+    });
     ym(ID, 'reachGoal', name, p);
   };
 })();
