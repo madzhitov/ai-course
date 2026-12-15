@@ -1,6 +1,44 @@
-MIT License
+Артефакты (artfcts.ru) — лицензия
 
-Copyright (c) 2026 AI Course
+Автор и правообладатель: Руслан Маджитов, 2026.
+С 16.12.2026 в репозитории действуют три режима.
+
+1. Код — MIT
+   Программы и оформление: файлы *.js, *.cjs, *.mjs, *.css, *.sh, *.py
+   и конфигурация. Тексты внутри этих файлов (уроки, карточки, данные
+   в *.json) относятся к разделам 2 и 3.
+   Полный текст MIT — ниже.
+
+2. Тексты — CC BY-NC 4.0
+   Уроки, задания, словарь, карточки методов других авторов, статьи «Почитать»,
+   навык «Артефакты» для ИИ-агентов и остальные тексты сайта.
+   Можно копировать, переводить и переделывать для некоммерческих целей
+   с указанием автора (Руслан Маджитов, artfcts.ru) и ссылкой на страницу.
+   Продавать, включать в платные курсы и продукты нельзя без письменного
+   согласия автора.
+   https://creativecommons.org/licenses/by-nc/4.0/deed.ru
+
+3. Авторские методики — все права защищены
+   Карточки методов, где автором указан Руслан Маджитов
+   (на странице: «Автор метода: Руслан Маджитов»). На 16.12.2026:
+   - /metody/brand-stages.html — стадии бренда
+   - /metody/ecom-pnl.html — P&L интернет-магазина
+   - /metody/geo-visibility.html — видимость бренда в ответах ИИ
+   - /metody/listing-as-landing.html — карточка товара как продающая страница
+   - /metody/reputation-reviews.html — репутация и отзывы
+   Цитировать в объёме, оправданном целью, со ссылкой на источник можно
+   (ст. 1274 ГК РФ). Остальное использование — только с письменного согласия.
+
+Версии, опубликованные до 16.12.2026 под MIT, остаются под MIT у тех,
+кто получил их до этой даты.
+
+Вопросы и разрешения: https://madzhitov.ru
+
+-------------------------------------------------------------------------------
+
+MIT License (для кода, раздел 1)
+
+Copyright (c) 2026 Руслан Маджитов
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,9 +57,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
-Contains content adapted from Microsoft's open educational materials:
-- generative-ai-for-beginners (MIT)
-- ai-agents-for-beginners (MIT)
-- AI-For-Beginners (MIT)
-- ML-For-Beginners (MIT)
