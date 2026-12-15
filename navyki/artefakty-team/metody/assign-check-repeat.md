@@ -71,8 +71,7 @@
 
 ## Рядом
 
-- `four-part-request`: Запрос из четырёх частей
-- `goal-acceptance-criteria`: Задача с критериями приёмки
+- `four-part-request`: Как поставить задачу ИИ
 - `reverse-interview`: Обратное интервью
 - `progressive-trust`: Уровни доверия ИИ
 - `verb-or-profession`: Делегировать задачи, а не профессии

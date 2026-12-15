@@ -74,8 +74,7 @@
 
 - `jtbd`: JTBD (работа, которую нанимают)
 - `cjm`: Customer Journey Map (карта пути клиента)
-- `opportunity-solution-tree`: Opportunity Solution Tree
-- `continuous-discovery`: Continuous Discovery и продуктовая тройка
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 - `value-proposition-canvas`: Value Proposition Canvas
 - `lean-canvas`: Lean Canvas
 

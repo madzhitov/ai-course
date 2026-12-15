@@ -61,7 +61,6 @@
      "promise": "ответ ИИ годится с первого раза чаще",
      "methods": [
       "four-part-request",
-      "goal-acceptance-criteria",
       "reverse-interview",
       "dear"
      ],
@@ -120,7 +119,7 @@
      "promise": "ИИ в отделе по общим правилам, а польза видна в часах",
      "methods": [
       "verb-or-profession",
-      "rule-1995",
+      "jagged-frontier",
       "progressive-trust",
       "assign-check-repeat",
       "content-pipeline"

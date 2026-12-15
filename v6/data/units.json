@@ -1722,7 +1722,7 @@
    ],
    "basedOn": [
     "own-draft",
-    "goal-acceptance-criteria",
+    "four-part-request",
     "answer-check"
    ],
    "fromLesson": "e5",
@@ -2643,8 +2643,7 @@
    ],
    "basedOn": [
     "reverse-interview",
-    "four-part-request",
-    "goal-acceptance-criteria"
+    "four-part-request"
    ],
    "fromLesson": null,
    "status": "ready",
@@ -2901,7 +2900,7 @@
     "Разбор подтверждает всё, что вы думали. Попросите модель отдельно выписать только то, что догадке противоречит, и сверьте с заметками"
    ],
    "basedOn": [
-    "continuous-discovery",
+    "opportunity-solution-tree",
     "jtbd"
    ],
    "fromLesson": "i14",
@@ -4625,7 +4624,6 @@
     "Модель добавила «средние конверсии по рынку»: попросите «убери цифры, которых нет в моих данных, и поставь [нужны данные]»"
    ],
    "basedOn": [
-    "ice",
     "rice"
    ],
    "fromLesson": null,
@@ -4717,7 +4715,6 @@
    ],
    "basedOn": [
     "four-part-request",
-    "goal-acceptance-criteria",
     "answer-check"
    ],
    "fromLesson": null,
@@ -5305,8 +5302,7 @@
    ],
    "basedOn": [
     "socratic",
-    "four-part-request",
-    "goal-acceptance-criteria"
+    "four-part-request"
    ],
    "next": "u-study-hint-ladder",
    "gate": {
@@ -5993,7 +5989,7 @@
    "basedOn": [
     "own-draft",
     "answer-check",
-    "goal-acceptance-criteria"
+    "four-part-request"
    ],
    "gate": {
     "task": "Вставьте тему, исследовательский вопрос, структуру курсовой и план поиска литературы по неделям.",
@@ -6598,7 +6594,6 @@
     "В плане определение, которого нет в учебнике. Замените его формулировкой из учебника"
    ],
    "basedOn": [
-    "goal-acceptance-criteria",
     "four-part-request",
     "hard-reviewer"
    ],
@@ -6689,7 +6684,6 @@
     "В задании правило, которого нет в учебнике. Уберите задание или замените формулировкой из учебника"
    ],
    "basedOn": [
-    "goal-acceptance-criteria",
     "four-part-request",
     "answer-check"
    ],
@@ -6892,7 +6886,7 @@
     "Модель цитирует фразу, которой нет в работе. Отбросьте этот вывод и проверьте остальные цитаты по тексту"
    ],
    "basedOn": [
-    "goal-acceptance-criteria",
+    "four-part-request",
     "hard-reviewer",
     "answer-check"
    ],
@@ -7074,8 +7068,7 @@
     "Модель сразу выполнила задачу вместо вопросов. Напишите: «сначала вопросы, задачу пока не выполняй»"
    ],
    "basedOn": [
-    "four-part-request",
-    "goal-acceptance-criteria"
+    "four-part-request"
    ],
    "next": "u-ai-learn-plan"
   },
@@ -8566,7 +8559,7 @@
     "В правила попал пароль или адрес сервера. Уберите и замените на «ключи в .env, см. .env.example»"
    ],
    "basedOn": [
-    "goal-acceptance-criteria",
+    "four-part-request",
     "progressive-trust"
    ],
    "fromLesson": null,
@@ -8752,7 +8745,6 @@
    ],
    "basedOn": [
     "four-part-request",
-    "goal-acceptance-criteria",
     "assign-check-repeat"
    ],
    "fromLesson": null,
@@ -9666,7 +9658,7 @@
    ],
    "basedOn": [
     "assign-check-repeat",
-    "goal-acceptance-criteria",
+    "four-part-request",
     "progressive-trust"
    ],
    "fromLesson": null,

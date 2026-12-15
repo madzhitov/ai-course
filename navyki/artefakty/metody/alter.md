@@ -73,7 +73,7 @@
 
 - `socratic`: Сократовский диалог
 - `answer-check`: Проверка ответа ИИ
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 - `reverse-interview`: Обратное интервью
 
 ## Источники

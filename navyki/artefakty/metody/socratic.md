@@ -74,7 +74,7 @@
 - `alter`: Учебный план с ИИ
 - `answer-check`: Проверка ответа ИИ
 - `reverse-interview`: Обратное интервью
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 
 ## Источники
 

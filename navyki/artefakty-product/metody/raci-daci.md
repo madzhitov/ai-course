@@ -77,7 +77,7 @@
 - `okr`: OKR
 - `pre-mortem`: Pre-mortem (разбор провала заранее)
 - `shape-up`: Shape Up
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 
 ## Источники
 

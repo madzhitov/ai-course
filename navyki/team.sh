@@ -7,7 +7,7 @@ set -euo pipefail
 BASE="https://artfcts.ru/navyki/artefakty-team"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/artefakty-team" "$TMP/artefakty-team/metody"
-for f in SKILL.md metody/four-part-request.md metody/goal-acceptance-criteria.md metody/reverse-interview.md metody/dear.md metody/answer-check.md metody/own-draft.md metody/voice.md metody/hard-reviewer.md metody/adversarial-validation.md metody/verb-or-profession.md metody/rule-1995.md metody/progressive-trust.md metody/assign-check-repeat.md metody/content-pipeline.md; do
+for f in SKILL.md metody/four-part-request.md metody/reverse-interview.md metody/dear.md metody/answer-check.md metody/own-draft.md metody/voice.md metody/hard-reviewer.md metody/adversarial-validation.md metody/verb-or-profession.md metody/jagged-frontier.md metody/progressive-trust.md metody/assign-check-repeat.md metody/content-pipeline.md; do
   curl -fsSL "$BASE/$f" -o "$TMP/artefakty-team/$f"
 done
 TARGETS=()

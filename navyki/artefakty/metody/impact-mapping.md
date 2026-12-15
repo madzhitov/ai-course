@@ -74,11 +74,11 @@
 
 ## Рядом
 
-- `opportunity-solution-tree`: Opportunity Solution Tree
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 - `okr`: OKR
 - `north-star`: North Star Metric
 - `user-story-mapping`: User Story Mapping (карта пользовательских историй)
-- `rice`: RICE
+- `rice`: RICE и упрощённый ICE
 
 ## Источники
 

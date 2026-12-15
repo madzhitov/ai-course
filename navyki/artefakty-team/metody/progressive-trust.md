@@ -75,8 +75,8 @@
 
 - `verb-or-profession`: Делегировать задачи, а не профессии
 - `assign-check-repeat`: Поручить, проверить, закрепить
-- `goal-acceptance-criteria`: Задача с критериями приёмки
-- `rule-1995`: Когда ИИ не нужен
+- `four-part-request`: Как поставить задачу ИИ
+- `jagged-frontier`: Когда ИИ не нужен
 - `answer-check`: Проверка ответа ИИ
 
 ## Источники

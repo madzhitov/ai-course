@@ -71,7 +71,7 @@
 
 - `reverse-interview`: Обратное интервью
 - `idea-batches`: Идеи пачками
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 - `answer-check`: Проверка ответа ИИ
 
 ## Источники

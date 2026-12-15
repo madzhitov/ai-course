@@ -90,5 +90,5 @@
 
 - `lean-canvas`: Lean Canvas
 - `dear`: Разбор задачи и карта допущений
-- `hard-reviewer`: Режим жёсткого рецензента
+- `hard-reviewer`: Критика ответа
 

@@ -21,7 +21,7 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 
 ## Подготовка
 
-- метод `metody/four-part-request.md`: Запрос из четырёх частей
+- метод `metody/four-part-request.md`: Как поставить задачу ИИ
 
 ## Этапы
 
@@ -34,9 +34,8 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 5. метод `metody/lean-canvas.md`: Lean Canvas
 6. метод `metody/value-proposition-canvas.md`: Value Proposition Canvas
 7. метод `metody/double-diamond.md`: Double Diamond (двойной ромб)
-8. метод `metody/opportunity-solution-tree.md`: Opportunity Solution Tree
-9. метод `metody/continuous-discovery.md`: Continuous Discovery и продуктовая тройка
-10. метод `metody/pmf-40.md`: Product-Market Fit по Шону Эллису (тест 40%)
+8. метод `metody/opportunity-solution-tree.md`: Дерево возможностей и еженедельные интервью
+9. метод `metody/pmf-40.md`: Product-Market Fit по Шону Эллису (тест 40%)
 
 Итог этапа «Проверенная идея». Одна страница: проблема, кому больно, гипотеза и порог провала, подтверждённые разговорами. Проверка:
 
@@ -51,7 +50,7 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 2. задание `zadaniya/u-product-moscow.md`: Договориться, что войдёт в релиз к сроку (40 мин)
 3. задание `zadaniya/u-product-kano.md`: Узнать у клиентов, какие функции их восхищают, а какие просто ожидаются (60 мин)
 4. задание `zadaniya/u-product-slice.md`: Карта пользовательского пути и нарезка на релизы (45 мин)
-5. метод `metody/rice.md`: RICE
+5. метод `metody/rice.md`: RICE и упрощённый ICE
 6. метод `metody/moscow.md`: MoSCoW
 7. метод `metody/kano.md`: Модель Кано
 8. метод `metody/impact-mapping.md`: Impact Mapping
@@ -105,5 +104,5 @@ description: Набор Артефактов (artfcts.ru) «Продакт и п
 ## Метрики
 
 - **Product-Market Fit по Шону Эллису (тест 40%).** Доля = ответы «очень расстроюсь» / все ответившие на главный вопрос × 100. Ориентир Шона Эллиса: около 40%. Посчитайте долю и для каждой группы пользователей отдельно. Метод: `metody/pmf-40.md`.
-- **RICE.** Балл RICE = охват × влияние × уверенность / трудозатраты. Уверенность вводится в процентах (80 = 80%) и в формуле делится на 100. Метод: `metody/rice.md`.
+- **RICE и упрощённый ICE.** Балл RICE = охват × влияние × уверенность / трудозатраты. Уверенность вводится в процентах (80 = 80%) и в формуле делится на 100. Метод: `metody/rice.md`.
 

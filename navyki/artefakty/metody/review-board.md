@@ -73,8 +73,8 @@
 
 ## Рядом
 
-- `five-roles`: Шесть шляп с ИИ
-- `hard-reviewer`: Режим жёсткого рецензента
+- `six-hats`: Шесть шляп с ИИ
+- `hard-reviewer`: Критика ответа
 - `adversarial-validation`: Перекрёстная проверка моделями
 - `pre-mortem`: Pre-mortem (разбор провала заранее)
 - `answer-check`: Проверка ответа ИИ

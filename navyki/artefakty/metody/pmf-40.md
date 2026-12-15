@@ -70,7 +70,7 @@
 - `jtbd`: JTBD (работа, которую нанимают)
 - `north-star`: North Star Metric
 - `lean-canvas`: Lean Canvas
-- `continuous-discovery`: Continuous Discovery и продуктовая тройка
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 
 ## Источники
 

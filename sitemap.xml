@@ -772,12 +772,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/discovery.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/mvp.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -792,7 +792,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/hypothesis.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -812,12 +812,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/jagged-frontier.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/context.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -832,7 +832,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/sycophancy.html</loc>
-    <lastmod>2026-10-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -967,7 +967,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/slovar/prompt.html</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
@@ -1387,7 +1387,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/aarrr.html</loc>
-    <lastmod>2026-10-04</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1426,11 +1426,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://artfcts.ru/metody/ice.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://artfcts.ru/metody/see-think-do-care.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
@@ -1457,12 +1452,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/growth-loops.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/flywheel.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1507,22 +1497,17 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/double-diamond.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/opportunity-solution-tree.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/continuous-discovery.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/pmf-40.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1532,12 +1517,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/rice.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/moscow.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1572,7 +1557,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/evals.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1642,17 +1627,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/four-part-request.html</loc>
-    <lastmod>2026-10-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/goal-acceptance-criteria.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/reverse-interview.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1662,16 +1642,11 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/ai-decision-5-steps.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/edge.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/how-make-better.html</loc>
     <lastmod>2026-12-09</lastmod>
     <priority>0.8</priority>
   </url>
@@ -1682,12 +1657,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/own-draft.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/idea-batches.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1697,22 +1672,22 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/verb-or-profession.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/assign-check-repeat.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/progressive-trust.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://artfcts.ru/metody/rule-1995.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://artfcts.ru/metody/jagged-frontier.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1721,13 +1696,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://artfcts.ru/metody/five-roles.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <loc>https://artfcts.ru/metody/six-hats.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/review-board.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1737,17 +1712,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/hard-reviewer.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/metody/bite.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/ephemeral-html.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1877,7 +1847,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-self-resume.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1937,7 +1907,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-ai-routine-brief.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1952,7 +1922,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-product-interview.html</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2067,12 +2037,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-marketing-hypotheses.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-test.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2107,7 +2077,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-study-tutor-setup.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2142,7 +2112,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-study-coursework.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2172,12 +2142,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-lesson-plan.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-worksheet.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2187,7 +2157,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-essay-check.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2197,7 +2167,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-prompt-parts.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2272,7 +2242,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-pro-project-rules.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2282,7 +2252,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-pro-subagent-brief.html</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2327,7 +2297,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/zadaniya/u-teacher-assistant.html</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2442,12 +2412,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/rice.html</loc>
-    <lastmod>2026-10-26</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://artfcts.ru/kalkulyatory/ice.html</loc>
-    <lastmod>2026-10-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

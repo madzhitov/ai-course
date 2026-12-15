@@ -74,6 +74,5 @@
 
 ## Метод в основе
 
-- `ice`: ICE
-- `rice`: RICE
+- `rice`: RICE и упрощённый ICE
 

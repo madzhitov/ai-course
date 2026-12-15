@@ -73,7 +73,7 @@
 
 ## Рядом
 
-- `growth-loops`: Growth loops (петли роста)
+- `growth-loops`: Петли роста и маховик
 - `north-star`: North Star Metric
 - `aarrr`: AARRR (пиратские метрики)
 - `hook-model`: Hook Model
