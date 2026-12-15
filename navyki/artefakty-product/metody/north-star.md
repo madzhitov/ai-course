@@ -2,7 +2,7 @@
 
 Что решает: Выбрать одну метрику, которая показывает, сколько ценности клиенты получают от продукта, и собрать вокруг неё команду
 Группа: Маркетинг и рост
-Источник: Шон Эллис популяризировал понятие (Hacking Growth, 2017, с Морганом Брауном); фреймворк описан Amplitude в The North Star Playbook (Джон Катлер и соавторы), The North Star Playbook (Amplitude)
+Источник: Шон Эллис популяризировал понятие (Hacking Growth, 2017, с Морганом Брауном); фреймворк описали Джон Катлер и Джейсон Шершлигт (Amplitude), The North Star Playbook (Amplitude, 2019)
 Карточка на сайте: https://artfcts.ru/metody/north-star.html
 
 ## Когда применять
@@ -79,4 +79,5 @@
 - https://info.amplitude.com/rs/138-CDN-550/images/Amplitude-The-North-Star-Playbook.pdf
 - https://andrewclark.co.uk/product-book-summaries/hacking-growth
 - https://magazine.startus.cc/sean-ellis-on-the-backbone-of-successful-growth-teams-the-north-star-metric/
+- https://amplitude.com/books/north-star/authors-and-contributors
 

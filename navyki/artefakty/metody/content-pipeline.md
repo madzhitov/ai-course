@@ -70,6 +70,7 @@
 
 ## Рядом
 
+- `listing-as-landing`: Карточка товара как продающая страница
 - `see-think-do-care`: See-Think-Do-Care
 - `aida`: AIDA
 - `four-part-request`: Как поставить задачу ИИ

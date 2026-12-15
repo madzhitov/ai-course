@@ -1397,7 +1397,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/stp.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1407,7 +1407,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/cjm.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1417,12 +1417,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/rfm.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/ltv-cac.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1442,12 +1442,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/storybrand.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/north-star.html</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1457,12 +1457,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/bowtie.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/plg.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1477,12 +1477,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/incrementality.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/mmm.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1492,7 +1492,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/value-proposition-canvas.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1547,7 +1547,7 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/cohorts.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1587,22 +1587,22 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/unit-economics-sku.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/contribution-margin-channels.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/drr-romi.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/listing-funnel.html</loc>
-    <lastmod>2026-11-08</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1612,12 +1612,17 @@
   </url>
   <url>
     <loc>https://artfcts.ru/metody/assortment-matrix.html</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/stock-turnover.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/listing-as-landing.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -1731,9 +1736,39 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://artfcts.ru/metody/listing-as-landing.html</loc>
-    <lastmod>2026-10-04</lastmod>
-    <priority>0.6</priority>
+    <loc>https://artfcts.ru/metody/geo-visibility.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/brand-stages.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/brand-activation.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/brand-availability.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/agent-patterns.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/context-engineering.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://artfcts.ru/metody/price-architecture.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/metody/</loc>
@@ -2382,12 +2417,12 @@
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/yunit-ekonomika-tovara.html</loc>
-    <lastmod>2026-10-29</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/drr-romi.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -2397,17 +2432,17 @@
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/marzhinalnyy-dohod-kanala.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/ltv-cac.html</loc>
-    <lastmod>2026-10-09</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://artfcts.ru/kalkulyatory/oborachivaemost-zapasov.html</loc>
-    <lastmod>2026-10-06</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>

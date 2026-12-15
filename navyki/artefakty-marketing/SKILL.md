@@ -38,6 +38,8 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 9. метод `metody/jtbd.md`: JTBD (работа, которую нанимают)
 10. метод `metody/positioning-dunford.md`: Позиционирование «Obviously Awesome»
 11. метод `metody/category-entry-points.md`: Category Entry Points и ментальная доступность
+12. метод `metody/brand-stages.md`: Стадии бренда и ловушка стадии
+13. метод `metody/brand-availability.md`: Доступность бренда и отличительные активы
 
 Итог этапа «Портрет покупки». Кому продаём, зачем покупают и чем мы лучше, на одном листе. Проверка:
 
@@ -57,6 +59,8 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 7. метод `metody/see-think-do-care.md`: See-Think-Do-Care
 8. метод `metody/growth-loops.md`: Петли роста и маховик
 9. метод `metody/plg.md`: Product-Led Growth (рост через продукт)
+10. метод `metody/geo-visibility.md`: Видимость бренда в ответах ИИ
+11. метод `metody/brand-activation.md`: Бренд и активация
 
 Итог этапа «План роста на месяц». Узкое место воронки, канал и гипотезы с оценкой. Проверка:
 
