@@ -65,6 +65,6 @@
 ## Метод в основе
 
 - `user-story-mapping`: User Story Mapping (карта пользовательских историй)
-- `rice`: RICE
+- `rice`: RICE и упрощённый ICE
 - `kano`: Модель Кано
 

@@ -2,7 +2,7 @@
 
 Что решает: Считать выручку после продажи: подключение, удержание и расширение, а не только путь до оплаты
 Группа: Маркетинг и рост
-Источник: Winning by Design, Якко ван дер Кой, The Bowtie Standard (2026)
+Источник: Winning by Design, Якко ван дер Кой, Revenue Architecture (Якко ван дер Кой, 2023); отчёт The Bowtie Standard (2026)
 Карточка на сайте: https://artfcts.ru/metody/bowtie.html
 
 ## Когда применять
@@ -75,6 +75,7 @@
 
 ## Источники
 
+- https://winningbydesign.com/resources/books/revenue-architecture/
 - https://winningbydesign.com/bowtie/
 - https://winningbydesign.com/resources/research/bowtie-standard/
 - https://winningbydesign.com/design/bowtie-data-model

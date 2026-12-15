@@ -70,7 +70,7 @@
 - `value-proposition-canvas`: Value Proposition Canvas
 - `jtbd`: JTBD (работа, которую нанимают)
 - `pmf-40`: Product-Market Fit по Шону Эллису (тест 40%)
-- `opportunity-solution-tree`: Opportunity Solution Tree
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 
 ## Источники
 

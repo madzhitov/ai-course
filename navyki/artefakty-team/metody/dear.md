@@ -76,7 +76,7 @@
 - `lean-canvas`: Lean Canvas
 - `pre-mortem`: Pre-mortem (разбор провала заранее)
 - `ai-decision-5-steps`: Решение с ИИ: варианты, критерии, выбор
-- `opportunity-solution-tree`: Opportunity Solution Tree
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 
 ## Источники
 

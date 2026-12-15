@@ -66,5 +66,5 @@
 
 ## Метод в основе
 
-- `growth-loops`: Growth loops (петли роста)
+- `growth-loops`: Петли роста и маховик
 

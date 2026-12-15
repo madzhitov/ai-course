@@ -21,7 +21,7 @@ description: Набор Артефактов (artfcts.ru) «Продавец м�
 
 ## Подготовка
 
-- метод `metody/four-part-request.md`: Запрос из четырёх частей
+- метод `metody/four-part-request.md`: Как поставить задачу ИИ
 
 ## Этапы
 

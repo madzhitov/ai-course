@@ -74,10 +74,10 @@
 ## Рядом
 
 - `answer-check`: Проверка ответа ИИ
-- `goal-acceptance-criteria`: Задача с критериями приёмки
+- `four-part-request`: Как поставить задачу ИИ
 - `heart`: HEART
 - `north-star`: North Star Metric
-- `hard-reviewer`: Режим жёсткого рецензента
+- `hard-reviewer`: Критика ответа
 
 ## Источники
 

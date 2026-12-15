@@ -77,7 +77,7 @@
 ## Рядом
 
 - `messaging-house`: Messaging house (дом сообщения)
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 - `own-draft`: Сначала свой черновик
 - `storybrand`: StoryBrand
 

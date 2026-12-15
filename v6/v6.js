@@ -62,7 +62,7 @@
         paths.rolePaths.forEach((rp) => (rp.stages || []).forEach((st) => {
           st.tasks = [...new Set((st.steps || []).filter((x) => x.kind === 'unit').map((x) => unitTask(x.ref)).filter(Boolean))];
         }));
-        D = { koloda, materialDates: dates.pages, roles: roles.roles, paths, groups: tasks.groups, units: units.units, tasks: allTasks, resources: resources.resources, fw: frameworks.cards };
+        D = { koloda, materialDates: dates.pages, roles: roles.roles, paths, groups: tasks.groups, units: units.units, tasks: allTasks, resources: resources.resources, fw: frameworks.cards, fwMerged: frameworks.merged || {} };
         return D;
       }).catch((err) => { loading = null; throw err; });
     }
@@ -90,7 +90,7 @@
   };
 
   // ---------- фреймворки (v6-brief/frameworks: каталог 79 карточек, полные — full: true) ----------
-  const fwById = (id) => D.fw.find((c) => c.id === id);
+  const fwById = (id) => D.fw.find((c) => c.id === id) || D.fw.find((c) => c.id === (D.fwMerged || {})[id]); // слитые карточки (15.12) открывают ту, куда их влили
   const EXEC = ['промпт', 'инструмент', 'калькулятор', 'шаблон', 'чек-лист'];
   const GROUP_T = { 'E-commerce и селлер (авторский блок)': 'E-commerce и селлер', 'ИИ-практика: четыре книги': 'ИИ-практика' };
   const AI_ROLES = ['creator', 'self', 'specialist'];
@@ -546,7 +546,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       <div class="v6g-tools">
         <article class="v6g-tool"><div class="v6g-tool-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 8h6"/></svg><b>Тетрадь</b><span class="v6t">для себя</span></div>
           <p>Пройденные уроки, сделанные задания и ваши заметки в одном месте. Хранится в браузере, скачивается файлом и переносится на другое устройство.</p>
-          <ul class="v6g-mini" aria-hidden="true"><li><span>Урок «Запрос из четырёх частей»</span><span class="is-ok">пройден</span></li><li><span>Ответ на отзыв покупателя</span><span class="is-ok">получилось</span></li><li><span>Заметка: «проверить цифры в таблице»</span><span>заметка</span></li></ul>
+          <ul class="v6g-mini" aria-hidden="true"><li><span>Метод «Как поставить задачу ИИ»</span><span class="is-ok">пройден</span></li><li><span>Ответ на отзыв покупателя</span><span class="is-ok">получилось</span></li><li><span>Заметка: «проверить цифры в таблице»</span><span>заметка</span></li></ul>
           <div class="v6-btns"><a class="v6b is-soft" href="#notebook" onclick="V6.open('notebook'); return false;">Открыть тетрадь</a></div></article>
         <article class="v6g-tool"><div class="v6g-tool-h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/></svg><b>Группа</b><span class="v6t">для тех, кто учит</span></div>
           <p>Соберите группу из заданий, студенты сдают работы по ссылке, Алёша проверяет по критериям. Вы видите всё в одной таблице: зачесть, поправить балл или вернуть с комментарием.</p>
@@ -1249,7 +1249,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
   // блок результата калькулятора: несколько результатов (executor.results) или один; формулы отдельным заметным списком
   // Калькуляторы на отдельных страницах (для ссылки «поделиться»). Тот же список в build_pages.js (CALC_SLUG).
-  const CALC_PAGE = { 'unit-economics-sku': 'yunit-ekonomika-tovara', 'drr-romi': 'drr-romi', 'r-ads-threshold': 'porog-reklamy', 'contribution-margin-channels': 'marzhinalnyy-dohod-kanala', 'ltv-cac': 'ltv-cac', 'stock-turnover': 'oborachivaemost-zapasov', rice: 'rice', ice: 'ice' };
+  const CALC_PAGE = { 'unit-economics-sku': 'yunit-ekonomika-tovara', 'drr-romi': 'drr-romi', 'r-ads-threshold': 'porog-reklamy', 'contribution-margin-channels': 'marzhinalnyy-dohod-kanala', 'ltv-cac': 'ltv-cac', 'stock-turnover': 'oborachivaemost-zapasov', rice: 'rice' };
   const calcPage = (id) => (CALC_PAGE[id] ? `<p class="v6-meta v6-noprint v6-calc-page">Ссылка, чтобы поделиться: <a href="kalkulyatory/${CALC_PAGE[id]}.html">калькулятор на отдельной странице</a></p>` : '');
   function calcOut(ex) {
     const fx = (list) => list.length ? `<div class="v6-calc-fx"><span class="v6-meta">${list.length > 1 ? 'Формулы' : 'Формула'}</span><ul>${list.map((t) => `<li>${e(t)}</li>`).join('')}</ul></div>` : '';

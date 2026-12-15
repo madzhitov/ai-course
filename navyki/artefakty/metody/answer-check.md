@@ -73,9 +73,9 @@
 
 ## Рядом
 
-- `hard-reviewer`: Режим жёсткого рецензента
+- `hard-reviewer`: Критика ответа
 - `adversarial-validation`: Перекрёстная проверка моделями
-- `four-part-request`: Запрос из четырёх частей
+- `four-part-request`: Как поставить задачу ИИ
 - `progressive-trust`: Уровни доверия ИИ
 
 ## Источники

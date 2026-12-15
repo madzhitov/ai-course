@@ -74,6 +74,7 @@
 - `messaging-house`: Messaging house (дом сообщения)
 - `see-think-do-care`: See-Think-Do-Care
 - `positioning-dunford`: Позиционирование «Obviously Awesome»
+- `listing-as-landing`: Карточка товара как продающая страница
 - `cjm`: Customer Journey Map (карта пути клиента)
 
 ## Источники

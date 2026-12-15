@@ -68,6 +68,6 @@
 
 ## Метод в основе
 
-- `continuous-discovery`: Continuous Discovery и продуктовая тройка
+- `opportunity-solution-tree`: Дерево возможностей и еженедельные интервью
 - `jtbd`: JTBD (работа, которую нанимают)
 

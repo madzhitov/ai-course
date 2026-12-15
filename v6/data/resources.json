@@ -2755,7 +2755,7 @@
     "product.discovery.value"
    ],
    "basedOn": [
-    "continuous-discovery"
+    "opportunity-solution-tree"
    ],
    "units": [
     "u-product-interview",

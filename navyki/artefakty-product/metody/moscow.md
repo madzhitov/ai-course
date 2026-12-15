@@ -73,8 +73,7 @@
 
 ## Рядом
 
-- `rice`: RICE
-- `ice`: ICE
+- `rice`: RICE и упрощённый ICE
 - `kano`: Модель Кано
 - `user-story-mapping`: User Story Mapping (карта пользовательских историй)
 - `shape-up`: Shape Up

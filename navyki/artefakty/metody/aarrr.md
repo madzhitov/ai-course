@@ -72,10 +72,10 @@
 - `cohorts`: Когортный анализ
 - `see-think-do-care`: See-Think-Do-Care
 - `north-star`: North Star Metric
-- `ice`: ICE
+- `rice`: RICE и упрощённый ICE
 - `ltv-cac`: LTV / CAC
 - `listing-funnel`: Воронка карточки маркетплейса
-- `growth-loops`: Growth loops (петли роста)
+- `growth-loops`: Петли роста и маховик
 
 ## Источники
 

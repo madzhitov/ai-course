@@ -2,7 +2,7 @@
 
 Что решает: Продавать через сам продукт: человек пробует сам, получает результат и платит без звонка менеджера
 Группа: Маркетинг и рост
-Источник: Термин ввёл венчурный фонд OpenView (Блейк Бартлетт); книга Уэса Буша «Product-Led Growth» (2019), 2016
+Источник: Уэс Буш (книга); термин в 2016 году ввёл фонд OpenView (Блейк Бартлетт), фонд перестал инвестировать в декабре 2023 года, Product-Led Growth: How to Build a Product That Sells Itself (2019)
 Карточка на сайте: https://artfcts.ru/metody/plg.html
 
 ## Когда применять
@@ -73,7 +73,7 @@
 
 ## Рядом
 
-- `growth-loops`: Growth loops (петли роста)
+- `growth-loops`: Петли роста и маховик
 - `north-star`: North Star Metric
 - `aarrr`: AARRR (пиратские метрики)
 - `hook-model`: Hook Model
@@ -82,6 +82,8 @@
 
 ## Источники
 
+- https://www.goodreads.com/en/book/show/46033247
+- https://www.axios.com/2023/12/06/openview-venture-partners-stops-investing
 - https://sacra.com/research/blake-bartlett-openview-future-product-led-growth/
 - https://www.growthunhinged.com/p/inventing-product-led-growth
 - https://productled.com/what-is-product-led-growth/

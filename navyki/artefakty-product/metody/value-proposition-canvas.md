@@ -2,7 +2,7 @@
 
 Что решает: Собрать черновик ценностного предложения для одного сегмента на основе его задач, болей и желаемых результатов
 Группа: Продукт и управление
-Источник: Остервальдер, Strategyzer
+Источник: Александр Остервальдер, Ив Пинье, Грег Бернарда, Алан Смит (Strategyzer), Value Proposition Design (2014)
 Карточка на сайте: https://artfcts.ru/metody/value-proposition-canvas.html
 
 ## Когда применять
@@ -57,4 +57,5 @@
 ## Источники
 
 - https://www.strategyzer.com/library/the-value-proposition-canvas
+- https://www.wiley.com/en-us/Value+Proposition+Design:+How+to+Create+Products+and+Services+Customers+Want-p-9781118968055
 

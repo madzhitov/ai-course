@@ -73,7 +73,7 @@
 
 - `assign-check-repeat`: Поручить, проверить, закрепить
 - `progressive-trust`: Уровни доверия ИИ
-- `rule-1995`: Когда ИИ не нужен
+- `jagged-frontier`: Когда ИИ не нужен
 - `raci-daci`: RACI / DACI
 
 ## Источники

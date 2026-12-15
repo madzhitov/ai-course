@@ -76,7 +76,7 @@
 ## Рядом
 
 - `moscow`: MoSCoW
-- `rice`: RICE
+- `rice`: RICE и упрощённый ICE
 - `kano`: Модель Кано
 - `jtbd`: JTBD (работа, которую нанимают)
 - `cjm`: Customer Journey Map (карта пути клиента)

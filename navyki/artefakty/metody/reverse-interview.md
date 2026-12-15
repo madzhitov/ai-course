@@ -69,8 +69,7 @@
 
 ## Рядом
 
-- `four-part-request`: Запрос из четырёх частей
-- `goal-acceptance-criteria`: Задача с критериями приёмки
+- `four-part-request`: Как поставить задачу ИИ
 - `socratic`: Сократовский диалог
 - `answer-check`: Проверка ответа ИИ
 

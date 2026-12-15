@@ -2,7 +2,7 @@
 
 Что решает: Выбрать приоритетный сегмент и сформулировать рабочую гипотезу позиционирования
 Группа: Маркетинг и рост
-Источник: OpenStax
+Источник: сегментация: Уэнделл Смит; схему STP популяризировал Филип Котлер, Product Differentiation and Market Segmentation as Alternative Marketing Strategies (статья, Journal of Marketing, 1956)
 Карточка на сайте: https://artfcts.ru/metody/stp.html
 
 ## Когда применять
@@ -39,5 +39,6 @@
 
 ## Источники
 
+- https://doi.org/10.1177/002224295602100102
 - https://openstax.org/books/principles-marketing/pages/5-6-product-positioning
 

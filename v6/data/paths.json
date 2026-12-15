@@ -297,7 +297,7 @@
     {
      "kind": "framework",
      "ref": "four-part-request",
-     "title": "Запрос из четырёх частей",
+     "title": "Как поставить задачу ИИ",
      "minutes": 5,
      "optional": false,
      "status": "ready"

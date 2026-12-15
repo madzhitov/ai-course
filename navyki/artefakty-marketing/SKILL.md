@@ -21,7 +21,7 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 
 ## Подготовка
 
-- метод `metody/four-part-request.md`: Запрос из четырёх частей
+- метод `metody/four-part-request.md`: Как поставить задачу ИИ
 
 ## Этапы
 
@@ -38,6 +38,8 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 9. метод `metody/jtbd.md`: JTBD (работа, которую нанимают)
 10. метод `metody/positioning-dunford.md`: Позиционирование «Obviously Awesome»
 11. метод `metody/category-entry-points.md`: Category Entry Points и ментальная доступность
+12. метод `metody/brand-stages.md`: Стадии бренда и ловушка стадии
+13. метод `metody/brand-availability.md`: Доступность бренда и отличительные активы
 
 Итог этапа «Портрет покупки». Кому продаём, зачем покупают и чем мы лучше, на одном листе. Проверка:
 
@@ -54,11 +56,11 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 4. задание `zadaniya/u-marketing-loops.md`: Найти главную петлю роста и её слабое звено (50 мин)
 5. задание `zadaniya/u-marketing-hypotheses.md`: Гипотезы роста по ICE: что проверять в этом месяце (50 мин)
 6. метод `metody/aarrr.md`: AARRR (пиратские метрики)
-7. метод `metody/ice.md`: ICE
-8. метод `metody/see-think-do-care.md`: See-Think-Do-Care
-9. метод `metody/growth-loops.md`: Growth loops (петли роста)
-10. метод `metody/flywheel.md`: Flywheel (маховик)
-11. метод `metody/plg.md`: Product-Led Growth (рост через продукт)
+7. метод `metody/see-think-do-care.md`: See-Think-Do-Care
+8. метод `metody/growth-loops.md`: Петли роста и маховик
+9. метод `metody/plg.md`: Product-Led Growth (рост через продукт)
+10. метод `metody/geo-visibility.md`: Видимость бренда в ответах ИИ
+11. метод `metody/brand-activation.md`: Бренд и активация
 
 Итог этапа «План роста на месяц». Узкое место воронки, канал и гипотезы с оценкой. Проверка:
 
@@ -103,7 +105,6 @@ description: Набор Артефактов (artfcts.ru) «Маркетолог
 
 ## Метрики
 
-- **ICE.** ICE = (Impact + Confidence + Ease) / 3, как в книге «Hacking Growth». Каждая оценка от 1 до 10, итог тоже от 1 до 10; чем выше, тем раньше проверять. Встречается и произведение трёх оценок (так считает, например, Итамар Гилад): оно сильнее наказывает гипотезы с одной низкой оценкой. Выберите один способ и не смешивайте их в одном списке. Метод: `metody/ice.md`.
 - **LTV / CAC.** LTV / CAC = LTV / стоимость привлечения клиента. Метод: `metody/ltv-cac.md`.
 - **LTV по марже.** LTV = средний чек × маржинальность × число покупок. Метод: `metody/ltv-cac.md`.
 - **Годовая выручка когорты через год.** Выручка через год = клиенты × годовой платёж × подключение × удержание × (1 + расширение). Метод: `metody/bowtie.md`.

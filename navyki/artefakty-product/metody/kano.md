@@ -68,7 +68,7 @@
 
 ## Рядом
 
-- `rice`: RICE
+- `rice`: RICE и упрощённый ICE
 - `moscow`: MoSCoW
 - `jtbd`: JTBD (работа, которую нанимают)
 - `impact-mapping`: Impact Mapping
