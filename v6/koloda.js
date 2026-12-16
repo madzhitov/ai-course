@@ -131,11 +131,11 @@
       <section class="v6-sec"><div class="kd-work"><div><span class="kd-eye">Для бизнеса</span><h2>ИИ в работе компании</h2>
         <p>Обучим команду работать с ИИ на своих данных или сделаем под ключ. Ведёт Руслан Маджитов с командой.</p>
         <div class="kd-wb"><button type="button" class="is-main" data-kd-work="1">Что делаем для бизнеса</button><a href="#companies-sample" onclick="V6.open('companies-sample'); return false;">Образец разбора</a></div></div>
-        <ul class="kd-wl">${[['co-leaks', 'Где сайт теряет деньги', 'Разбор сайта или магазина: воронка, карточки, цены, видимость в ответах ИИ. Выводы письменно, с первым шагом.'],
-          ['co-system', 'Обучение команды', 'Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ. Замер часов до и после.'],
-          ['co-system', 'Дашборды и отчёты', 'Под ваши процессы и данные, под ключ. Пример: сервис «Птичка напела».'],
-          ['co-system', 'Финмодель и юнит-экономика', 'P&amp;L, деньги товаров и каналов на ваших данных.'],
-          ['co-system', 'Разбор бренда', 'Стадия бренда, слабые места и план на 90 дней.']].map(([id, t, x]) => `<li><a href="#companies" data-kd-co="${id}"><b>${t}</b><span>${x}</span><i>Подробнее →</i></a></li>`).join('')}</ul></div></section>`;
+        <ul class="kd-wl">${[['services', 'Где сайт теряет деньги', 'Разбор сайта или магазина: воронка, карточки, цены, видимость в ответах ИИ. Выводы письменно, с первым шагом.'],
+          ['pilot', 'Обучение команды', 'Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ. Замер часов до и после.'],
+          ['services', 'Дашборды и отчёты', 'Под ваши процессы и данные, под ключ. Пример: сервис «Птичка напела».'],
+          ['services', 'Финмодель и юнит-экономика', 'P&amp;L, деньги товаров и каналов на ваших данных.'],
+          ['brand', 'Разбор бренда', 'Стадия бренда, слабые места и план на 90 дней.']].map(([id, t, x]) => `<li><a href="https://madzhitov.ru/biznes/?utm_source=artfcts&utm_medium=referral&utm_campaign=home-deck#${id}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'home-deck-${id}' })"><b>${t}</b><span>${x}</span><i>Подробнее ↗</i></a></li>`).join('')}</ul></div></section>`;
   }
   function services() {
     const box = document.getElementById('kd-svc');
@@ -157,8 +157,6 @@
       const done = (txt) => { cp.textContent = txt; setTimeout(() => { cp.textContent = 'Скопировать запрос'; }, 1600); };
       try { navigator.clipboard.writeText(c.p).then(() => done('Скопировано'), () => done('Не вышло, откройте шаги')); } catch (_) { done('Не вышло, откройте шаги'); }
       return; }
-    const co = t.closest('[data-kd-co]'); if (co) { ev.preventDefault(); track('kd-co', { to: co.dataset.kdCo }); V6.open('companies');
-      const go = (n) => { const el = document.getElementById(co.dataset.kdCo); if (el) scrollToEl(el); else if (n) setTimeout(() => go(n - 1), 150); }; setTimeout(() => go(20), 50); return; }
     const pre = t.closest('[data-kd-preset]'); if (pre) { ev.preventDefault(); const onCat = !!document.getElementById('kd-cat-list'); applyPreset(onCat ? pre.dataset.kdPreset : (CAT.p = '', pre.dataset.kdPreset));
       track('kd-preset', { id: pre.dataset.kdPreset, from: onCat ? 'catalog' : 'home' });
       // выбрали подборку — показываем результат: прокрутка к «Найдено N»; сняли подборку — остаёмся на месте
