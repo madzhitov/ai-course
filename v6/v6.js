@@ -832,7 +832,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
 
   // ---------- главный путь (Path.dc.html: уровни и главы) ----------
-  // «Вам подойдёт, если» и «Что обычно останавливает» (10.12): данные путей в paths.json → fit, у «Для бизнеса» — CO_FIT ниже
+  // «Вам подойдёт, если» и «Что обычно останавливает» (10.12): данные путей в paths.json → fit, у «Для бизнеса» своего блока нет (16.12)
   function fitBlock(fit, id) {
     if (!fit) return '';
     const li = (a) => a.map((x) => `<li>${e(x)}</li>`).join('');
@@ -1861,122 +1861,48 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
 
   // ---------- маршрутизация ----------
-  // ---------- Для компаний (Companies.dc.html). Заявки пока ведём на сайт агентства (решение Руслана 05.10), форма — позже ----------
-  // ---------- Для компаний (этап 5 ТЗ 2026-11: g2–g5, g7, g8). Связь — Telegram с готовой первой фразой ----------
-  const TG_URL = 'https://t.me/madzhitov';
-  const CO_PHRASE = 'Здравствуйте, Руслан! Пишу с Артефактов. Интересует: ___ (обучение команды, дашборды и отчёты, финмодель и юнит-экономика, разбор бренда). Компания и задача: ___.';
-  // блок «написать в Telegram»: фраза текстом, кнопка «Скопировать», ссылка на чат
-  function tgBox(id, phrase, from, dark) {
-    return `<div class="v6-co-tg${dark ? ' is-dark' : ''}"><span class="v6-meta">Первая фраза, можно скопировать</span><p class="v6-co-phrase" id="${id}">${e(phrase)}</p>
-      <span class="v6-btns"><a class="v6b is-accent${dark ? '' : ' is-sm'}" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Написать в Telegram ↗</a><button type="button" class="v6b is-soft${dark ? '' : ' is-sm'}" onclick="V6.copyText('${id}', this); V6.coTrack('co-copy', '${from}')">Скопировать</button></span></div>`;
+  // ---------- Для бизнеса (16.12): на Артефактах только бесплатное и дверь. Обучение команды, отчёты, финмодели и разборы — на madzhitov.ru/biznes/ (решение Руслана 16.12) ----------
+  const BIZ_URL = 'https://madzhitov.ru/biznes/';
+  const bizHref = (from, hash) => `${BIZ_URL}?utm_source=artfcts&utm_medium=referral&utm_campaign=${from}${hash ? '#' + hash : ''}`;
+  // дверь на форму madzhitov.ru/biznes; с фразой (итог замера) — текст и «Скопировать», чтобы вставить в заявку
+  function bizBox(id, phrase, from, dark) {
+    const sm = dark ? '' : ' is-sm';
+    const btn = `<a class="v6b is-accent${sm}" href="${bizHref('companies-' + from, 'contact')}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Оставить заявку ↗</a>`;
+    if (!phrase) return `<div class="v6-co-tg${dark ? ' is-dark' : ''}"><span class="v6-btns">${btn}</span><span class="v6-meta">Форма на madzhitov.ru, сайте Руслана Маджитова</span></div>`;
+    return `<div class="v6-co-tg${dark ? ' is-dark' : ''}"><span class="v6-meta">Итог, можно скопировать в заявку</span><p class="v6-co-phrase" id="${id}">${e(phrase)}</p>
+      <span class="v6-btns">${btn}<button type="button" class="v6b is-soft${sm}" onclick="V6.copyText('${id}', this); V6.coTrack('co-copy', '${from}')">Скопировать</button></span></div>`;
   }
   function coTrack(n, from) { track(n, { from }); }
-  // ---------- «Как согласовать пилот» (09.12): то, что спрашивают бухгалтерия, безопасность и руководитель. Условия подтвердил Руслан 09.12: ИП, договор, счёт и акт, ЭДО, NDA, отчёт с замером ----------
-  const CO_LETTER = 'Прошу согласовать пилот обучения команды работе с ИИ на 4 недели. Ведёт Руслан Маджитов с командой (Артефакты, artfcts.ru). Группа: ___ человек из отдела ___. Формат: старт на 90 минут, три встречи по 60 минут, чат группы между встречами. Учимся на наших рабочих задачах и обезличенных данных, исполнитель подписывает NDA. Результат: три процесса отдела делаются с ИИ, замер часов до и после, отчёт руководителю. Документы: договор, счёт и акт от ИП, закрывающие через ЭДО. Стоимость: ___.';
-  const CO_BUY = [
-    ['docs', 'Документы и оплата', `<ul class="v6-cobuy-l"><li>Работаем как ИП: договор, счёт и акт.</li><li>Оплата по счёту с расчётного счёта компании.</li><li>Закрывающие документы отправляем через ЭДО.</li><li>Стоимость и состав группы фиксируем в договоре до старта.</li></ul>`],
-    ['data', 'Данные и безопасность', `<ul class="v6-cobuy-l"><li>До старта подписываем NDA компании.</li><li>Учимся на ваших задачах и обезличенных выгрузках: имена, телефоны и реквизиты клиентов заменяем до занятий.</li><li>Сайт Артефактов не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</li><li>На старте разбираем, что можно отправлять в нейросети, а что нельзя.</li></ul>`],
-    ['report', 'Отчёт руководителю', `<ul class="v6-cobuy-l"><li>Часы на рутинные задачи отдела до и после пилота, по замеру недели 0.</li><li>Кто из группы сдал какие Вехи.</li><li>Три процесса отдела, которые теперь делаются с ИИ, с описанием, как именно.</li><li>Тетради участников файлами.</li></ul>`],
-    ['letter', 'Письмо руководителю', null],
-    ['no', 'Чего не обещаем', `<ul class="v6-cobuy-l"><li>Рост продаж в процентах: мы считаем сэкономленные часы, а не выручку.</li><li>Замену сотрудников ИИ: учим тех, кто есть, делать работу быстрее.</li><li>Документ об образовании.</li><li>Работу в сервисах, которые из России недоступны.</li></ul>`],
-  ];
-  const CO_FIT = {
-    yes: ['Отдел маркетплейсов или маркетинга из 3–6 человек тратит часы на рутину: отчёты, карточки, ответы, сводки', 'Хотите, чтобы ИИ в отделе использовали по общим правилам, а не каждый как умеет', 'Руководству нужны цифры: сколько часов вернули'],
-    no: ['Нужна лекция о трендах без работы на своих задачах', 'Нужно обучить сразу сотни людей: пилот рассчитан на группу из 3–6 человек'],
-    faq: [['Сотрудникам некогда учиться', 'Встречи по часу, задания на их же рабочих задачах: работа делается во время учёбы.'], ['Наши данные уйдут наружу', 'До старта подписываем NDA, учимся на обезличенных выгрузках. Подробно во вкладке «Данные и безопасность» выше.'], ['А если не сработает?', 'Часы на рутину замеряем до старта и в конце. Результат виден в цифрах, а не в отзывах.'], ['Как оплатить', 'По счёту от ИП, закрывающие документы через ЭДО. Готовое письмо руководителю есть во вкладке выше.']],
-  };
-  function coBuyTab(id) {
-    document.querySelectorAll('#co-buy [role="tab"]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === id)));
-    document.querySelectorAll('#co-buy [role="tabpanel"]').forEach((x) => { x.hidden = x.dataset.t !== id; });
-    track('co-buy-tab', { tab: id });
-  }
-  function buyBlock() {
-    const letter = `<span class="v6-meta" style="display:block">Готовый текст служебной записки. Впишите отдел, число людей и стоимость.</span><div class="v6-co-tg"><p class="v6-co-phrase" id="co-letter">${e(CO_LETTER)}</p><span class="v6-btns"><button type="button" class="v6b is-soft is-sm" onclick="V6.copyText('co-letter', this); V6.coTrack('co-copy', 'letter')">Скопировать</button></span></div>`;
-    return `<section class="v6-psec" id="co-buy"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Как согласовать пилот внутри компании</h2><p class="v6-meta">То, что обычно спрашивают бухгалтерия, безопасность и руководитель.</p></div></div>
-      <div class="v6-ktabs" role="tablist" aria-label="Условия пилота">${CO_BUY.map(([id, t], i) => `<button type="button" role="tab" class="v6-ktab" data-t="${id}" id="co-buy-t-${id}" aria-controls="co-buy-p-${id}" aria-selected="${i === 0}" onclick="V6.coBuyTab('${id}')">${t}</button>`).join('')}</div>
-      ${CO_BUY.map(([id, , html], i) => `<div class="v6-cobuy-p" role="tabpanel" data-t="${id}" id="co-buy-p-${id}" aria-labelledby="co-buy-t-${id}"${i ? ' hidden' : ''}>${html === null ? letter : html}</div>`).join('')}</section>`;
-  }
   function companiesPage() {
     shell('<div class="v6c" id="v6-co"><p class="v6-lead" style="padding-top:56px">Загружается…</p></div>');
-    Promise.all([load(), loadBS()]).then(() => {
+    load().then(() => {
       const l3 = lessonOf(3);
-      const sp = (D.paths.rolePaths || []).find((x) => x.id === 'seller');
-      const vehi = sp ? sp.stages.map((st) => st.milestone && st.milestone.title).filter(Boolean) : [];
-      const talk = `<a class="v6b is-accent v6-btn-lg" href="#co-talk" onclick="document.getElementById('co-talk').scrollIntoView({ behavior: 'smooth' }); return false;">Обсудить задачу</a>`;
       document.getElementById('v6-co').innerHTML = `<section class="v6-phero"><div class="v6-phero-text"><span class="v6-eyebrow">Для бизнеса</span><h1 class="v6-d">ИИ в работе компании</h1>
-          <p class="v6-phero-lead">Обучим команду работать с ИИ на своих данных или сделаем под ключ: дашборды и отчёты, финмодель и юнит-экономику, разбор бренда. Ведёт Руслан Маджитов с командой.</p>
-          <span class="v6-btns" style="margin-top:20px">${talk}<a class="v6b is-text v6-btn-lg" href="#co-audit" onclick="V6.open('co-audit'); return false;">Посчитать часы отдела · 10 минут →</a></span></div>${art('icon-kompanii', 'v6-phero-art')}</section>
-        ${leaksBlock()}
-        <section class="v6-psec"><h2 class="v6-psec-h">Что делаем</h2>
+          <p class="v6-phero-lead">На Артефактах всё бесплатно и без регистрации: задания для отдела, замер рутины, диагностика бренда и урок о правилах ИИ. Обучение команды и работу под ключ ведёт Руслан Маджитов с командой.</p>
+          <span class="v6-btns" style="margin-top:20px"><a class="v6b is-accent v6-btn-lg" href="#co-audit" onclick="V6.open('co-audit'); return false;">Посчитать часы отдела · 10 минут</a><a class="v6b is-text v6-btn-lg" href="${bizHref('companies-hero')}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-hero' })">Обучение и внедрение под ключ ↗</a></span></div>${art('icon-kompanii', 'v6-phero-art')}</section>
+        <section class="v6-psec"><h2 class="v6-psec-h">Своими силами</h2>
           <div class="v6-grid2" style="margin-top:28px">
-            <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Обучение команды</h3><p>Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ на своих данных. Замер часов до и после.</p><a class="v6b is-soft is-sm" href="#co-pilot" onclick="document.getElementById('co-pilot').scrollIntoView({ behavior: 'smooth' }); return false;">Как устроено</a></div>
-            <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Дашборды и отчёты</h3><p>Дашборд или регулярный отчёт под ваши процессы и данные, под ключ. Пример — сервис «Птичка напела».</p><a class="v6b is-soft is-sm" href="https://birdtold.ru/demo" target="_blank" rel="noopener" onclick="umTrack('bird-door', { from: 'companies-services' })">Посмотреть пример ↗</a></div>
-            <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Финмодель и юнит-экономика</h3><p>Финмодель, P&amp;L и юнит-экономика товаров и каналов на ваших данных: видно, что приносит деньги, а что их съедает.</p><a class="v6b is-soft is-sm" href="#unit-u-seller-pnl" onclick="V6.openUnit('u-seller-pnl','companies'); return false;">Сначала сами: P&amp;L магазина</a></div>
-            <div class="v6-task"><span class="v6-meta">Цена по запросу</span><h3>Разбор бренда</h3><p>Стадия бренда, слабые места и план на 90 дней. От снимка видимости до сопровождения.</p><a class="v6b is-soft is-sm" href="#co-system" onclick="const d=document.querySelector('#co-system details'); if (d) d.open = true; document.getElementById('co-system').scrollIntoView({ behavior: 'smooth' }); return false;">Пакеты разбора</a></div>
+            <div class="v6-task"><span class="v6-meta">10 минут</span><h3>Замер рутины отдела</h3><p>Отметьте задачи отдела и часы на каждую. Получите карту: с чего начать и какое задание пройти первым.</p><a class="v6b is-soft is-sm" href="#co-audit" onclick="V6.open('co-audit'); return false;">Посчитать</a></div>
+            <div class="v6-task"><span class="v6-meta">Для всей команды</span><h3>Решения по шагам</h3><p>Отправьте команде ссылку на «Решения». Каждый проходит задания на своих рабочих задачах и уносит результат.</p><a class="v6b is-soft is-sm" href="#tasks" onclick="V6.open('tasks'); return false;">Открыть решения</a></div>
+            <div class="v6-task"><span class="v6-meta">3 минуты</span><h3>Диагностика стадии бренда</h3><p>Пять стадий бренда, 13 вопросов. На выходе три самых слабых места и первые дела.</p><a class="v6b is-soft is-sm" href="#brand-stages" onclick="V6.open('brand-stages'); return false;">Пройти</a></div>
+            <div class="v6-task"><span class="v6-meta">Сайт или магазин</span><h3>Где сайт теряет деньги</h3><p>Самопроверка сайта или магазина по шагам и образец разбора на вымышленном бренде.</p><span class="v6-btns"><a class="v6b is-soft is-sm" href="#companies-sample" onclick="V6.open('companies-sample'); return false;">Образец разбора</a>${leaksSelfLink('companies')}</span></div>
           </div></section>
-        <section class="v6-psec" id="co-cases"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Из практики</h2><p class="v6-meta">Без названий компаний.</p></div></div>
-          <div class="v6-grid2" style="margin-top:28px">
-            <div class="v6-task"><span class="v6-meta">Дашборды и отчёты</span><h3>Кто на самом деле покупает</h3><p>Бренд женской одежды, сайт и офлайн-магазины. 40 779 карточек клиентов оказались 12 505 реальными покупателями. 446 выкупов на 19,2 млн ₽ за год отчёт показывал нулём. Нашли 393 ценных покупателя под риском ухода: на них 53,8 млн ₽ выручки.</p></div>
-            <div class="v6-task"><span class="v6-meta">Дашборды и отчёты</span><h3>Ежедневный отчёт собирается сам</h3><p>Отчёт собирается из CRM и учётной системы и утром приходит владельцу в Telegram. Сверка с бухгалтерией за месяц сошлась до рубля. Подготовка отчёта: было 3 часа, стало 3 минуты.</p></div>
-            <div class="v6-task"><span class="v6-meta">Финмодель и юнит-экономика</span><h3>P&amp;L маркетплейса и неликвид</h3><p>P&amp;L маркетплейса за полгода и прогноз в двух сценариях. Одна категория давала 46% заказов, но выкупалась вдвое хуже среднего. Пересобрали список неликвида: сумма за хранение сократилась в пять раз.</p></div>
-            <div class="v6-task"><span class="v6-meta">Финмодель и юнит-экономика</span><h3>P&amp;L к встрече с аудитором и выход на новые рынки</h3><p>Фэшн-проект. P&amp;L за 10 месяцев и план на квартал в трёх сценариях; расхождение в методике нашли до встречи с аудитором. Финмодель запуска на 36 месяцев и пилот на четырёх рынках.</p></div>
-          </div></section>
-        <section class="v6-psec" id="co-pilot"><div class="v6-sec-head"><div><h2 class="v6-psec-h">Обучение команды: пилот на 4 недели</h2><p class="v6-meta">Сейчас — для отделов маркетплейсов и маркетинга. Ведёт Руслан Маджитов с командой.</p></div></div>
-          <ol class="v6-copk">
-            <li class="v6-copk-i"><span class="v6-copk-n">0</span><div class="v6-copk-b"><b>Замер рутины</b><p>Отмечаем задачи отдела и часы на каждую. Отсюда видно, где ИИ вернёт больше всего времени, и с чем сравнивать в конце.</p></div><div class="v6-copk-m"><span class="v6-meta">неделя 0</span><a class="v6b is-soft is-sm" href="#co-audit" onclick="V6.open('co-audit'); return false;">Начать сами</a></div></li>
-            ${(vehi.length === 3 ? vehi : ['первая Веха', 'вторая Веха', 'третья Веха']).map((v, i) => `<li class="v6-copk-i"><span class="v6-copk-n">${i + 1}</span><div class="v6-copk-b"><b>Веха «${e(v)}»</b><p>${e(sp && sp.stages[i] ? 'Этап «' + sp.stages[i].title + '» пути «' + sp.title + '», на ваших товарах и данных.' : 'Этап пути продавца на ваших товарах.')}</p></div><div class="v6-copk-m"><span class="v6-meta">неделя ${i + 1}</span></div></li>`).join('')}
-          </ol>
-          <div class="v6-facts">
-            <div><span class="v6-meta">Формат</span><p>Старт на 90 минут, три встречи по 60 минут, чат группы между встречами.</p></div>
-            <div><span class="v6-meta">Данные</span><p>Сайт не хранит ваши данные. Тетрадь каждого участника выгружается файлом руководителю.</p></div>
-            <div><span class="v6-meta">Результат</span><p>70% группы сдали три Вехи. Три процесса отдела делаются с ИИ, экономия времени подтверждена замером.</p></div>
-          </div>
-          <p class="v6-meta" style="margin-top:16px">Стоимость — по запросу: зависит от состава группы и задач.</p></section>
-        ${buyBlock()}
-        ${fitBlock(CO_FIT, 'fit-co')}
-        <section class="v6-psec"><a class="v6-learn-s is-ready" style="margin-top:16px" href="navyki/#team"><span><b>ИИ-практика для команды как навык</b><span class="v6-meta">набор для Claude Code и Codex: как ставить задачу ИИ, проверять ответ и считать вернувшиеся часы</span></span><span class="v6-meta">открыть →</span></a></section>
-        <section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
-          <div class="v6-author-t"><h2 class="v6-h2">Кто ведёт</h2>
-            <p>Руслан Маджитов. 25 лет в e-commerce и ритейле: CMO и e-commerce-директор. Работал с Mixit, HomeMe, Ангстремом, СберЕаптекой. Задания Артефактов — то, что он сам делает каждую неделю, разложенное по шагам.</p></div></section>
         <section class="v6-psec"><h2 class="v6-psec-h">Для каких отделов</h2>
           <div class="v6-grid2" style="margin-top:28px">${[['Маркетплейсы и e-commerce', 'seller'], ['Маркетинг', 'marketing']].map(([t, r]) => `<button type="button" class="v6-role-row has-thumb" onclick="V6.openRole('${r}','companies')">${roleThumb(r)}<span><b>${e(t)}</b><small>роль «${e(roleName(r))}»</small></span>${CHEV}</button>`).join('')}</div>
-          <p class="v6-meta" style="margin-top:16px">Скоро: продукт, проекты, HR, финансы и юристы, руководство. Пока их задания можно проходить самостоятельно в <a href="#tasks" onclick="V6.open('tasks'); return false;">Решениях</a>.</p></section>
-        <section class="v6-psec"><div class="v6-grid2">
-          <div class="v6-task"><span class="v6-meta">Бесплатно</span><h3>Своими силами</h3><p>Отправьте команде ссылку на «Решения». Каждый проходит задания сам и уносит результат. Без регистрации.</p><button class="v6b is-soft is-sm" onclick="V6.open('tasks')">Открыть решения</button></div>
-          <div class="v6-task"><span class="v6-meta">Когда учиться некогда</span><h3>Внедрение под ключ</h3><p>Отчёты и автоматизации под ваши процессы делает Руслан Маджитов с командой. Пример — сервис «Птичка напела».</p><a class="v6b is-soft is-sm" href="https://birdtold.ru/demo" target="_blank" rel="noopener" onclick="umTrack('bird-door', { from: 'companies' })">Посмотреть пример ↗</a></div>
-        </div></section>
-        <section class="v6-psec" id="co-system"><details class="v6-co-more"><summary><h3 class="v6-h3">Если нужен разбор бренда, а не обучение</h3><span class="v6-meta">${e(BS.packages.lead)}</span></summary>
-          <ol class="v6-copk" style="margin-top:20px">
-            <li class="v6-copk-i is-free"><span class="v6-copk-n">0</span><div class="v6-copk-b"><b>Диагностика стадии</b><p>Пять стадий бренда, 13 вопросов, три самых слабых места и первые дела. Сами, за 3 минуты.</p></div><div class="v6-copk-m"><span class="v6-meta">бесплатно</span><a class="v6b is-soft is-sm" href="#brand-stages" onclick="V6.open('brand-stages'); return false;">Пройти</a></div></li>
-            ${BS.packages.items.map((x, n) => `<li class="v6-copk-i"><span class="v6-copk-n">${n + 1}</span><div class="v6-copk-b"><b>${e(x.name)}</b><p>${e(x.text)}</p><p class="v6-copk-r">${e(x.result)}</p></div><div class="v6-copk-m"><span class="v6-meta">${e(x.time)}</span><small>${e(x.data)}</small><a class="v6b is-sm" href="${TG_URL}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-system-${e(x.id)}' })">Обсудить ↗</a></div></li>`).join('')}
-          </ol></details></section>
+          <p class="v6-meta" style="margin-top:16px">Скоро: продукт, проекты, HR, финансы и юристы, руководство. Пока их задания можно проходить в <a href="#tasks" onclick="V6.open('tasks'); return false;">Решениях</a>.</p></section>
         <section class="v6-psec"><div class="v6-card v6-co-safe"><span class="v6-meta">Безопасность</span><h3 class="v6-h3">Правила использования ИИ в компании</h3>
           <p>Что можно отправлять в модели, а что нельзя, какие инструменты разрешить и как проверять ответы.</p>
-          <span class="v6-co-safe-l">${l3 && l3.content ? `<a class="v6-link" href="#lesson-3" onclick="openLesson(3); return false;">Урок для сотрудников · бесплатно →</a>` : ''}<span class="v6-meta">Правила под вашу компанию — в пилоте</span></span></div></section>
-        <section class="v6-sec" id="co-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta">Обсудить задачу</span><h2 class="v6-h2" style="margin-top:16px !important">Напишите Руслану в Telegram</h2></div>
-          <div><p>Расскажите о компании и задаче. Ответим и предложим формат и сроки.</p>${tgBox('co-phrase', CO_PHRASE, 'bottom', true)}</div></div></section>`;
+          ${l3 && l3.content ? `<span class="v6-co-safe-l"><a class="v6-link" href="#lesson-3" onclick="openLesson(3); return false;">Урок для сотрудников →</a></span>` : ''}</div></section>
+        <section class="v6-psec"><a class="v6-learn-s is-ready" style="margin-top:16px" href="navyki/#team"><span><b>ИИ-практика для команды как навык</b><span class="v6-meta">набор для Claude Code и Codex: как ставить задачу ИИ, проверять ответ и считать вернувшиеся часы</span></span><span class="v6-meta">открыть →</span></a></section>
+        <section class="v6-sec" id="co-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta">Когда нужно на ваших данных</span><h2 class="v6-h2" style="margin-top:16px !important">Обучение команды и работа под&nbsp;ключ</h2></div>
+          <div><p>Пилот на 4 недели для отдела, дашборды и отчёты, финмодель, разбор сайта и бренда. Ведёт Руслан Маджитов с командой. Условия, примеры работ и заявка на его сайте.</p>${bizBox('', '', 'bottom', true)}</div></div></section>`;
     }).catch(() => fail('v6-co'));
   }
   // ---------- Услуга «Где сайт теряет деньги» и образец разбора (вектор 2 плана 27.11). Бренд «Сонный лён» и цифры вымышлены ----------
   const LEAKS_UNIT = 'u-seller-site-leaks';
-  const LEAKS_PHRASE = 'Здравствуйте, Руслан! Пишу с Артефактов. Интересует разбор «Где сайт теряет деньги». Сайт: ___. Что продаём и кому: ___.';
-  const LEAKS_PARTS = [
-    ['Воронка и оформление заказа', 'Где покупатель уходит между карточкой и оплатой, особенно с телефона.'],
-    ['Карточки товаров', 'Отвечают ли они на вопросы о размере, составе, уходе, доставке и возврате.'],
-    ['Цены против конкурентов', 'Снимок цен ваших ходовых товаров и тех же у конкурентов. Собирает наш Парсер цен.'],
-    ['Видимость бренда в ответах ИИ', 'Называют ли вас Алиса AI, ГигаЧат и DeepSeek, когда покупатель просит совета. Проверяет наш GEO-сервис.'],
-    ['Стадия бренда', 'Что чинить сейчас, а до чего бизнес ещё не дорос. По методу Системы Стейдж.'],
-  ];
   function leaksSelfLink(from) {
     const u = unitById(LEAKS_UNIT);
     return u ? `<a class="v6b is-text is-sm" href="#unit-${LEAKS_UNIT}" onclick="V6.openUnit('${LEAKS_UNIT}','${from}'); return false;">Самопроверка сами · ${u.minutes} мин →</a>` : '';
-  }
-  function leaksBlock() {
-    return `<section class="v6-psec" id="co-leaks"><div class="v6-card v6-leaks"><div><span class="v6-meta">Разбор · цена по запросу</span><h2 class="v6-h2" style="margin-top:10px !important">Где сайт теряет деньги</h2>
-        <p>Разбираем ваш сайт или интернет-магазин и пишем выводы. У каждой находки статус «подтверждено» или «проверить на ваших данных», первый шаг и кто его делает. В конце план на 30 дней.</p>
-        <ol class="v6-leaks-l">${LEAKS_PARTS.map(([t, x]) => `<li><b>${e(t)}</b><span>${e(x)}</span></li>`).join('')}</ol>
-        <span class="v6-btns" style="margin-top:20px"><a class="v6b is-soft is-sm" href="#companies-sample" onclick="V6.open('companies-sample'); return false;">Образец разбора</a>${leaksSelfLink('companies')}</span></div>
-      <div><p class="v6-meta">Ведёт Руслан Маджитов с командой. Срок и стоимость зависят от размера сайта и числа каналов.</p>${tgBox('co-leaks-phrase', LEAKS_PHRASE, 'leaks')}</div></div></section>`;
   }
   const SMP = {
     facts: [['Что продают', 'Постельное бельё и пледы из льна'], ['Каналы', 'Свой сайт и Ozon'], ['Сайт за месяц', '38 000 визитов, 72% с телефона'], ['Заказы с сайта', 'около 300 в месяц, средний чек 7 900 ₽']],
@@ -2042,7 +1968,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <span class="v6-btns" style="margin-top:16px"><button type="button" class="v6b is-accent" onclick="V6.smpAsk()">Получить мини-разбор</button><button type="button" class="v6b is-soft" onclick="V6.smpCopy(this)">Скопировать запрос</button>${leaksSelfLink('co-sample')}</span>
           <p class="v6-meta" id="v6-smp-hint" aria-live="polite"></p></div></section>
         <section class="v6-sec" id="smp-talk"><div class="v6-dark v6-companies has-art"><div class="v6-co-art" aria-hidden="true"><img src="${artSrc('companies')}" alt="" loading="lazy"></div><div><span class="v6-meta" style="font-size:17px;color:#C9CACF">Разбор вашего сайта</span><h2 class="v6-h2" style="margin-top:16px !important">Такой же отчёт на ваших данных</h2></div>
-          <div><p>Напишите Руслану в Telegram: сайт, что продаёте и кому. Ответим и предложим срок и стоимость.</p>${tgBox('smp-phrase', LEAKS_PHRASE, 'sample', true)}</div></div></section>`;
+          <div><p>Разбор ведёт Руслан Маджитов с командой. В заявке напишите сайт, что продаёте и кому. Ответим и предложим срок и стоимость.</p>${bizBox('', '', 'sample', true)}</div></div></section>`;
     }).catch(() => fail('v6-smp'));
   }
   function smpQuery() {
@@ -2105,12 +2031,12 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     const month = Math.round(week * 52 / 12);
     const top = rows.filter((x) => x.h > 0).slice(0, 3);
     track('co-audit-result', { tasks: rows.length, hours: Math.round(week) });
-    const phrase = `Здравствуйте, Руслан! Посчитали на Артефактах: отдел тратит около ${month} ч в месяц на ${rows.length} ${plural(rows.length, 'задачу', 'задачи', 'задач')}${top.length ? ', больше всего — ' + top.map((x) => x.u.title.toLowerCase()).join('; ') : ''}. Хочу обсудить пилот.`;
+    const phrase = `Посчитали на Артефактах: отдел тратит около ${month} ч в месяц на ${rows.length} ${plural(rows.length, 'задачу', 'задачи', 'задач')}${top.length ? ', больше всего — ' + top.map((x) => x.u.title.toLowerCase()).join('; ') : ''}. Хочу обсудить пилот.`;
     box.innerHTML = `<div class="v6-ca-sum"><div><span class="v6-meta">Сейчас уходит</span><b>${fmtH(week)} ч в неделю</b><small>около ${month} ч в месяц</small></div><div><span class="v6-meta">Задач отмечено</span><b>${rows.length}</b><small>по каждой есть задание по шагам</small></div></div>
       <h3 class="v6-h3" style="margin-top:32px">Карта: с чего начать</h3>
       <ol class="v6-ca-map">${rows.map((x) => `<li><span class="v6-ca-hh">${x.h ? fmtH(x.h) + ' ч/нед' : 'часы не указаны'}</span><span><b>${e(x.u.title)}</b><small>${e(x.u.result || '')}</small></span><a class="v6-link" href="#unit-${e(x.u.id)}" onclick="V6.openUnit('${e(x.u.id)}','co-audit'); return false;">Задание · ${x.u.minutes} мин →</a></li>`).join('')}</ol>
       <p class="v6-meta" style="margin-top:16px">Сколько времени сэкономит ИИ, зависит от ваших данных и процесса. Задание показывает, за сколько минут его проходят по шагам; в пилоте замеряем до и после на ваших задачах.</p>
-      <div class="v6-card" style="margin-top:28px"><h3 class="v6-h3">Разобрать карту с командой</h3><p>Пилот начинается с этого замера. Скопируйте фразу с итогом и отправьте Руслану.</p>${tgBox('ca-phrase', phrase, 'audit')}</div>`;
+      <div class="v6-card" style="margin-top:28px"><h3 class="v6-h3">Разобрать карту с командой</h3><p>Пилот обучения начинается с этого замера. Скопируйте итог и вставьте в заявку на сайте Руслана Маджитова.</p>${bizBox('ca-phrase', phrase, 'audit')}</div>`;
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // ---------- Стадии бренда: перенесено из Stage 06.10 (диагностика, пять стадий, метод). Аудит и внедрение — формат «Внедрение» для компаний ----------
@@ -2163,10 +2089,10 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       <span class="v6-btns"><button type="button" class="v6b is-accent" onclick="V6.bsGo('${e(S[BSC.rev].id)}')">К делам стадии «${e(S[BSC.rev].name)}»</button><button type="button" class="v6b is-soft" onclick="V6.bsReset()">Пройти заново</button></span>
       <div class="v6-tdoor"><span>Разобрать результат вместе с вашей командой.</span><a href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'brand-check-result' })">${e(consultation)} ↗</a></div>`;
   }
+  // услуги разбора бренда — на madzhitov.ru/biznes/#brand (16.12)
   function coSystem() {
-    open('companies');
-    let n = 0;
-    const t = setInterval(() => { const el = document.getElementById('co-system'); if (el || ++n > 40) { clearInterval(t); if (el) setTimeout(() => window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 90, behavior: 'instant' }), 300); } }, 50);
+    track('agency-door', { from: 'brand-stages' });
+    window.open(bizHref('brand-stages', 'brand'), '_blank', 'noopener');
   }
   function bsGo(id) {
     const d = document.getElementById('bs-' + id);
@@ -2212,7 +2138,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <div class="v6-bs-cont">${m.contours.map((x) => `<div class="v6-bs-c"><span class="v6-meta">${e(x.kind)}</span><b>${e(x.name)}</b><p>${e(x.text)}</p><small>${x.tracks.map(e).join(' · ')}</small></div>`).join('')}</div>
           <p class="v6-meta" style="margin-top:28px">Основа метода: ${m.sources.map((x) => `${e(x.author)}, ${e(x.title)}`).join('; ')}.</p></section>
         <section class="v6-sec"><div class="v6-dark v6-dark-row"><div><span class="v6-meta">Аудит и внедрение</span><h2 class="v6-h2" style="margin-top:12px !important">Разобрать бренд на ваших данных</h2><p style="margin-top:12px">Аудит по шести контурам, план на 90 дней и внедрение вместе с вашей командой.</p></div>
-          <button type="button" class="v6b is-white v6-btn-lg" onclick="V6.coSystem()">Как это устроено →</button></div></section>`;
+          <button type="button" class="v6b is-white v6-btn-lg" onclick="V6.coSystem()">Как это устроено ↗</button></div></section>`;
       bsCheck();
     }).catch(() => fail('v6-bs'));
   }
@@ -2355,5 +2281,5 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     });
   }
 
-  window.V6 = { ext, openX, coSystem, coTrack, coBuyTab, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, postcard, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
+  window.V6 = { ext, openX, coSystem, coTrack, smpAsk, smpCopy, coAuditSet, coAuditRun, bsRev, bsAns, bsBack, bsReset, bsGo, install, route, open, lessonDone, lessonNote, openRes, resCheck, funnel, openVeha, rubricRun, rubricSave, openUnit, unitGo, unitInput, unitCheck, unitResult, unitNote, unitHelp, askAlesha, copyText, showForm, showSend, postcard, tgLater, nbFilter, nbSearch, nbExport, nbImport, nbReset, openTask, openRole, openSellerPath, openMainPath, openProductPath, openMarketingPath, openFw, fwPrint, openKnowledge, openDict, ktab, ksearch, kf, calc, copyPrompt, chooseRole, fork, ask, channels, toggleMenu, closeMenu };
 })();
