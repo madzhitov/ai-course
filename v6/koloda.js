@@ -135,7 +135,7 @@
           ['pilot', 'Обучение команды', 'Группа из 3–6 человек за 4 недели осваивает рабочие процессы с ИИ. Замер часов до и после.'],
           ['services', 'Дашборды и отчёты', 'Под ваши процессы и данные, под ключ. Пример: сервис «Птичка напела».'],
           ['services', 'Финмодель и юнит-экономика', 'P&amp;L, деньги товаров и каналов на ваших данных.'],
-          ['brand', 'Разбор бренда', 'Стадия бренда, слабые места и план на 90 дней.']].map(([id, t, x]) => `<li><a href="https://madzhitov.ru/biznes/?utm_source=artfcts&utm_medium=referral&utm_campaign=home-deck#${id}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'home-deck-${id}' })"><b>${t}</b><span>${x}</span><i>Подробнее ↗</i></a></li>`).join('')}</ul></div></section>`;
+          ['brand', 'Разбор бренда', 'Стадия бренда, слабые места и план на 90 дней.']].map(([id, t, x]) => `<li><a href="https://madzhitov.ru/business/?utm_source=artfcts&utm_medium=referral&utm_campaign=home-deck#${id}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'home-deck-${id}' })"><b>${t}</b><span>${x}</span><i>Подробнее ↗</i></a></li>`).join('')}</ul></div></section>`;
   }
   function services() {
     const box = document.getElementById('kd-svc');
