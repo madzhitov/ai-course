@@ -1861,10 +1861,10 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
 
   // ---------- маршрутизация ----------
-  // ---------- Для бизнеса (16.12): на Артефактах только бесплатное и дверь. Обучение команды, отчёты, финмодели и разборы — на madzhitov.ru/biznes/ (решение Руслана 16.12) ----------
-  const BIZ_URL = 'https://madzhitov.ru/biznes/';
+  // ---------- Для бизнеса (16.12): на Артефактах только бесплатное и дверь. Обучение команды, отчёты, финмодели и разборы — на madzhitov.ru/business/ (решение Руслана 16.12) ----------
+  const BIZ_URL = 'https://madzhitov.ru/business/';
   const bizHref = (from, hash) => `${BIZ_URL}?utm_source=artfcts&utm_medium=referral&utm_campaign=${from}${hash ? '#' + hash : ''}`;
-  // дверь на форму madzhitov.ru/biznes; с фразой (итог замера) — текст и «Скопировать», чтобы вставить в заявку
+  // дверь на форму madzhitov.ru/business; с фразой (итог замера) — текст и «Скопировать», чтобы вставить в заявку
   function bizBox(id, phrase, from, dark) {
     const sm = dark ? '' : ' is-sm';
     const btn = `<a class="v6b is-accent${sm}" href="${bizHref('companies-' + from, 'contact')}" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'companies-${from}' })">Оставить заявку ↗</a>`;
@@ -2089,7 +2089,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       <span class="v6-btns"><button type="button" class="v6b is-accent" onclick="V6.bsGo('${e(S[BSC.rev].id)}')">К делам стадии «${e(S[BSC.rev].name)}»</button><button type="button" class="v6b is-soft" onclick="V6.bsReset()">Пройти заново</button></span>
       <div class="v6-tdoor"><span>Разобрать результат вместе с вашей командой.</span><a href="https://t.me/madzhitov" target="_blank" rel="noopener" onclick="umTrack('agency-door', { from: 'brand-check-result' })">${e(consultation)} ↗</a></div>`;
   }
-  // услуги разбора бренда — на madzhitov.ru/biznes/#brand (16.12)
+  // услуги разбора бренда — на madzhitov.ru/business/#brand (16.12)
   function coSystem() {
     track('agency-door', { from: 'brand-stages' });
     window.open(bizHref('brand-stages', 'brand'), '_blank', 'noopener');
