@@ -1987,3 +1987,13 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 .v6w [data-w="prev"]:disabled { opacity:.4; cursor:default; }
 @media (prefers-reduced-motion: reduce) { .v6w-s, .v6w-s.is-on { transition:none; transform:none; } }
 @media (max-width:720px) { .v6w-top { padding-left:20px; } .v6w-stage { padding:4px 20px 0; } .v6w-foot { padding:16px 20px 20px; } }
+
+/* 3D-Алёша (18.12.2026): выглядывает из-за карточки на главной и машет; сидит на краю плашки «Путь» */
+.v6g-peek { top:-86px; height:86px; overflow:hidden; } /* низ картинки срезан по краю карточки: будто стоит за ней, а кнопка остаётся нажимаемой */
+@media (prefers-reduced-motion:no-preference) { .v6g-peek img { content:url(art/alesha/3d/peek-wave.webp); } }
+.v6g-sit { top:-146px; }
+.v6g-path { margin-top:150px; }
+.v6-pmap-sit { top:-146px; }
+.v6-pmap { margin-top:150px; }
+@media (max-width:720px) { .v6g-sit { top:-117px; } .v6g-path { margin-top:126px; } }
+@media (max-width:700px) { .v6-pmap-sit { top:-117px; } .v6-pmap { margin-top:126px; } }
