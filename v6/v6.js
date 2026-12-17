@@ -446,7 +446,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     ];
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.id = 'v6-what'; dlg.className = 'v6w'; dlg.setAttribute('aria-labelledby', 'v6w-h');
-      dlg.innerHTML = `<div class="v6w-top"><span class="v6-meta" id="v6w-n"></span><button type="button" class="v6w-x" data-w="x" aria-label="Закрыть">×</button></div>
+      dlg.innerHTML = `<div class="v6w-top"><div class="v6w-al"><button type="button" class="v6w-ring" data-w="al" aria-label="Алёша: включить приветствие"><video src="v6/art/alesha/3d/tour.mp4" poster="v6/art/alesha/3d/tour-poster.webp" playsinline preload="none" width="64" height="64"></video><img alt="" width="64" height="64" hidden></button><p class="v6w-say" id="v6w-say" aria-live="polite"></p></div><div class="v6w-r"><span class="v6-meta" id="v6w-n"></span><button type="button" class="v6w-x" data-w="x" aria-label="Закрыть">×</button></div></div>
         <div class="v6w-stage">${S.map((x, i) => `<section class="v6w-s" data-i="${i}" aria-hidden="true"><h2 class="v6w-h" ${i ? '' : 'id="v6w-h"'}>${e(x[0])}</h2><p class="v6w-t">${e(x[1])}</p><div class="v6w-pic">${x[2]}</div></section>`).join('')}</div>
         <div class="v6w-foot"><div class="v6w-dots" role="group" aria-label="Карточки">${S.map((_, i) => `<button type="button" data-w="${i}" aria-label="Карточка ${i + 1}"></button>`).join('')}</div>
         <div class="v6-btns"><button type="button" class="v6b is-soft is-sm" data-w="prev">Назад</button><button type="button" class="v6b is-accent is-sm" data-w="next">Дальше</button></div></div>`;
@@ -456,13 +456,26 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
         dlg.querySelectorAll('.v6w-s').forEach((x, j) => { const on = j === cur; x.classList.toggle('is-on', on); x.setAttribute('aria-hidden', String(!on)); });
         dlg.querySelectorAll('.v6w-dots button').forEach((b, j) => b.setAttribute('aria-current', String(j === cur)));
         dlg.querySelector('#v6w-n').textContent = `${cur + 1} из ${S.length}`;
+        alCard(cur);
         dlg.querySelector('[data-w="prev"]').disabled = cur === 0;
         const nx = dlg.querySelector('[data-w="next"]'); nx.textContent = cur === S.length - 1 ? 'Попробовать сейчас' : 'Дальше';
         track('home-what-step', { n: cur + 1 }); };
+      // Алёша кружком (18.12.2026): на первой карточке здоровается со звуком, дальше картинка и фраза в облачке
+      const AL = [['', 'Привет, я Алёша! Сейчас покажу, как тут всё устроено.'], ['sticker', 'Пишите свои факты: без них ответ будет общим.'], ['sticker', 'Подойдёт любой чат-ИИ, который у вас открывается.'], ['adjust', 'ИИ ошибается. Я всегда проверяю сам.'], ['peek-wave', 'Пробуйте, а если застрянете, спрашивайте меня.']];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const vid = dlg.querySelector('.v6w-ring video'), pic = dlg.querySelector('.v6w-ring img');
+      const alCard = (i) => { const [f, t] = AL[i]; dlg.querySelector('#v6w-say').textContent = t;
+        if (!f) { pic.hidden = true; vid.hidden = false; return; }
+        vid.pause(); vid.hidden = true; pic.hidden = false; pic.src = `v6/art/alesha/3d/${still && f === 'peek-wave' ? 'sticker' : f}.webp`; };
+      const playAl = () => { pic.hidden = true; vid.hidden = false; vid.currentTime = 0; vid.muted = false;
+        vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); track('home-what-alesha', { n: cur + 1 }); };
+      dlg.v6al = () => { if (!still) playAl(); };
+      dlg.addEventListener('close', () => vid.pause());
       dlg.v6show = show;
       const shut = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
       dlg.addEventListener('click', (ev) => { if (ev.target === dlg) return shut(); const b = ev.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w;
         if (w === 'x') shut();
+        else if (w === 'al') playAl();
         else if (w === 'prev') show(cur - 1);
         else if (w === 'next') { if (cur < S.length - 1) show(cur + 1); else { track('home-what-try', {}); shut(); const t = document.querySelector('#try [data-hole], #try'); const win = document.getElementById('try');
           if (win) scrollTo({ top: scrollY + win.getBoundingClientRect().top - 110, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (t && t.focus) setTimeout(() => t.focus({ preventScroll: true }), 400); } }
@@ -471,6 +484,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     }
     track('home-what-open', {}); dlg.v6show(0);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.v6al();
   }
   // «С чего мне начать» (05.12, ревью Codex): по одному вопросу, сначала задача, потом где пригодится, потом опыт.
   // Подбор учитывает уровень решения; если подходящего нет, честно говорит, почему предлагает другое.

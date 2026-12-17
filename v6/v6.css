@@ -1999,3 +1999,14 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 @media (max-width:700px) { .v6-pmap-sit { top:-117px; } .v6-pmap { margin-top:126px; } }
 /* 3D-портрет автора стоит на нижнем краю плашки: срез по рукам совпадает с краем, а не висит посередине */
 @media (min-width:901px) { .v6-author-img { align-self:end; margin-bottom:calc(-1 * clamp(20px,3vw,32px)); border-radius:0; } }
+/* Алёша кружком в «Что тут можно сделать» (18.12.2026) */
+.v6w-top { padding-left:20px; gap:12px; }
+.v6w-al { display:flex; align-items:center; gap:10px; min-width:0; }
+.v6w-r { display:flex; align-items:center; gap:12px; flex-shrink:0; }
+.v6w-ring { flex:0 0 64px; width:64px; height:64px; padding:0; border:3px solid var(--accent-fill); border-radius:50%; overflow:hidden; background:#F6EEDF; cursor:pointer; }
+.v6w-ring video, .v6w-ring img { display:block; width:100%; height:100%; object-fit:cover; }
+.v6w-ring img { object-position:50% 20%; transform:scale(1.15); }
+.v6w-ring:focus-visible { outline:3px solid var(--ink); outline-offset:3px; }
+.v6w-say { position:relative; margin:0; padding:8px 12px; border-radius:14px; background:var(--surface-soft); font-size:var(--fs-meta); line-height:1.35; color:var(--ink); }
+.v6w-say::before { content:""; position:absolute; left:-6px; top:50%; margin-top:-6px; border:6px solid transparent; border-left:0; border-right-color:var(--surface-soft); }
+@media (max-width:480px) { .v6w-ring { flex-basis:52px; width:52px; height:52px; } .v6w-say { padding:6px 10px; } .v6w-r .v6-meta { display:none; } }
