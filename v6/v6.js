@@ -325,7 +325,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   }
 
   function authorBlock() {
-    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
+    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author-3d.webp" alt="Руслан Маджитов, 3D-портрет" loading="lazy" width="520" height="520">
       <div class="v6-author-t"><h2 class="v6-h2">Кто это собирает</h2>
         <p>Меня зовут <a href="https://madzhitov.ru" target="_blank" rel="noopener">Руслан Маджитов</a>. Предприниматель и руководитель в ритейле и e-commerce, больше двадцати лет запускаю бизнесы, развиваю продажи и собираю команды, последние годы вместе с ИИ. Артефакты: то, что я сам делаю каждую неделю, разложенное по шагам так, чтобы получилось и у вас.</p>
         <h3>Почему бесплатно</h3>

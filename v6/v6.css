@@ -1997,3 +1997,5 @@ html[data-theme=dark] .v6g-mini li span.is-ok { background:#1E3A28; color:#BFE8C
 .v6-pmap { margin-top:150px; }
 @media (max-width:720px) { .v6g-sit { top:-117px; } .v6g-path { margin-top:126px; } }
 @media (max-width:700px) { .v6-pmap-sit { top:-117px; } .v6-pmap { margin-top:126px; } }
+/* 3D-портрет автора стоит на нижнем краю плашки: срез по рукам совпадает с краем, а не висит посередине */
+@media (min-width:901px) { .v6-author-img { align-self:end; margin-bottom:calc(-1 * clamp(20px,3vw,32px)); border-radius:0; } }
