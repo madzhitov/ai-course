@@ -310,7 +310,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
           <p class="v6x-h">На входе</p><ul class="v6x-list">${(t.input || []).map((x) => `<li>${e(x)}</li>`).join('')}</ul>
           ${t.process ? `<p class="v6x-h">Что делали</p><p class="v6x-p">${e(t.process)}</p>` : ''}
           ${u ? `<button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-example')">Сделать на своих данных <i aria-hidden="true">→</i></button>` : ''}</div>
-        <div class="v6x-out"><span class="v6x-tag">Результат${u ? ` · ${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}` : ''}</span>${res}${t.alesha ? `<p class="v6x-al"><img src="v6/art/alesha/sticker.svg" alt="" width="40" height="40"><span>${e(t.alesha)}</span></p>` : ''}</div></div>`;
+        <div class="v6x-out"><span class="v6x-tag">Результат${u ? ` · ${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')}` : ''}</span>${res}${t.alesha ? `<p class="v6x-al"><img src="v6/art/alesha/3d/sticker.webp" alt="" width="40" height="40"><span>${e(t.alesha)}</span></p>` : ''}</div></div>`;
     };
     return `<section class="v6-sec v6x" id="v6-examples"><div class="v6-sec-head"><h2 class="v6-h2">Как это выглядит на деле</h2><p>Что человек приносит, что делает за 15–30 минут и что получает на выходе.</p></div>
       <div class="v6x-tabs" role="tablist">${X.tabs.map((t, i) => `<button type="button" role="tab" class="v6-pill" id="v6x-t-${e(t.id)}" aria-controls="v6x-${e(t.id)}" aria-selected="${!i}" aria-pressed="${!i}" data-x="${e(t.id)}">${e(t.label)}</button>`).join('')}</div>
@@ -321,11 +321,11 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     return `<section class="v6-sec v6-comm"><div class="v6-comm-t"><h2 class="v6-h2">Делитесь сделанным</h2>
         <p>В канале «Артефакты, а не сертификаты» выходят новые задания, рабочие запросы и разборы. Сделали задание — покажите результат через форму в конце задания: с вашего согласия расскажем о нём в канале, без вашего контакта.</p>
         <div class="v6-btns"><a class="v6g-go" href="https://t.me/artefakty_ai" target="_blank" rel="noopener" data-track="tg-click">Канал в Telegram <i aria-hidden="true">→</i></a><button type="button" class="v6b is-soft" onclick="V6.open('tasks')">Выбрать задание</button></div></div>
-      <img class="v6-comm-art" src="v6/art/alesha/show.svg" alt="" width="120" height="132" loading="lazy"></section>`;
+      <img class="v6-comm-art" src="v6/art/alesha/3d/show.webp" alt="" width="120" height="132" loading="lazy"></section>`;
   }
 
   function authorBlock() {
-    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author.svg" alt="Руслан Маджитов, рисунок в линию" loading="lazy" width="520" height="520">
+    return `<section class="v6-sec v6-author"><img class="v6-author-img" src="v6/art/author-3d.webp" alt="Руслан Маджитов, 3D-портрет" loading="lazy" width="520" height="520">
       <div class="v6-author-t"><h2 class="v6-h2">Кто это собирает</h2>
         <p>Меня зовут <a href="https://madzhitov.ru" target="_blank" rel="noopener">Руслан Маджитов</a>. Предприниматель и руководитель в ритейле и e-commerce, больше двадцати лет запускаю бизнесы, развиваю продажи и собираю команды, последние годы вместе с ИИ. Артефакты: то, что я сам делаю каждую неделю, разложенное по шагам так, чтобы получилось и у вас.</p>
         <h3>Почему бесплатно</h3>
@@ -338,7 +338,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   // Первый экран есть и в index.html (#v6-prehero): меняете homeHero() — поменяйте и там (тест в qa/stage2-flow).
   const BRUSH = '<svg class="v6g-brush" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M3 15 C 40 9, 120 6, 200 7 C 250 8, 285 9, 298 6 C 290 13, 250 16, 200 16 C 130 16, 50 18, 6 20 C 1 20, 0 17, 3 15 Z"/></svg>';
   function homeHero() {
-    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации и смс · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать и обучать</h1><p class="v6g-lead">ИИ, маркетинг, продажи. Готовые решения на 20 минут, Путь шаг за шагом, Тетрадь для себя и Группа, чтобы учить других.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><button type="button" class="v6g-what" data-g-what aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg>Что тут можно сделать · 30 секунд</button><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/peek.svg" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
+    return `<div class="v6c v6g-home" id="v6-home"><div id="v6-strip"></div><section class="v6g-hero"><div class="v6g-hero-t"><p class="v6g-eyebrow">Без регистрации и смс · без VPN · по-русски</p><h1 class="v6g-d">Место, где можно <span class="v6g-mark">спокойно${BRUSH}</span> изучать и обучать</h1><p class="v6g-lead">ИИ, маркетинг, продажи. Готовые решения на 20 минут, Путь шаг за шагом, Тетрадь для себя и Группа, чтобы учить других.</p><div class="v6-btns v6g-btns"><a class="v6g-go" href="#try" data-g-go="try">Попробовать сейчас <i aria-hidden="true">→</i></a><a class="v6b is-soft" href="#start" data-g-go="start">С чего мне начать · 3 минуты</a></div><button type="button" class="v6g-what" data-g-what aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 8l6 4-6 4z"/></svg>Что тут можно сделать · 30 секунд</button><div class="v6g-facts"><span><b id="v6-pre-n">104 решения</b> по шагам</span><span><b id="v6-pre-l">122 урока</b> на Пути</span><span><b>0 ₽</b> и без регистрации</span></div></div><div class="v6g-win" id="try"><button type="button" class="v6g-peek" data-app="alesha" data-from="home-peek" aria-label="Спросить Алёшу"><img src="v6/art/alesha/3d/peek.webp" alt="" width="120" height="120"></button><div id="v6g-try" class="v6g-try"></div></div></section><div id="v6-home-rest"></div></div>`;
   }
   // живое окно: шаг задания с промптом, места [в скобках] становятся полями
   // Живое окно (05.12, ревью Codex): вкладки «Ваш запрос» / «Что получится» (учебный пример до и после),
@@ -373,7 +373,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     const ex = X ? `<div class="v6g-pane" data-pane="ex" aria-hidden="true"><p class="v6g-exk">${e(X.kicker || 'Учебный пример: черновик из окна и письмо, которое из него собрал чат-ИИ')}</p>
         <div class="v6g-ba"><div class="v6g-before"><span class="v6g-bal">${e(X.beforeLabel || 'Ваш черновик')}</span><p>${e(X.before)}</p></div>
         <div class="v6g-after"><span class="v6g-bal">Что пришло из чата</span><p>${e(X.after).replace(e(X.mark), `<mark>${e(X.mark)}</mark>`).replace(/\n/g, '<br>')}</p></div></div>
-        <div class="v6g-note"><img src="v6/art/alesha/sticker.svg" alt="" width="44" height="44"><p><b>Алёша:</b> ${e(X.note)}</p></div></div>` : '';
+        <div class="v6g-note"><img src="v6/art/alesha/3d/sticker.webp" alt="" width="44" height="44"><p><b>Алёша:</b> ${e(X.note)}</p></div></div>` : '';
     box.innerHTML = `<div class="v6g-wtop"><h3 class="v6g-wh">${e(u.title)}</h3><span class="v6t">${mins}</span></div><p class="v6g-wmeta">${e(u.result)}</p>
       ${X ? `<div class="v6g-tabs" role="group" aria-label="Что показать"><button type="button" class="v6-pill" data-tab="mine" aria-pressed="true">Ваш запрос</button><button type="button" class="v6-pill" data-tab="ex" aria-pressed="false">Что получится</button></div>` : ''}
       <div class="v6g-panes"><div class="v6g-pane" data-pane="mine">${fields}
@@ -446,7 +446,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     ];
     if (!dlg) {
       dlg = document.createElement('dialog'); dlg.id = 'v6-what'; dlg.className = 'v6w'; dlg.setAttribute('aria-labelledby', 'v6w-h');
-      dlg.innerHTML = `<div class="v6w-top"><span class="v6-meta" id="v6w-n"></span><button type="button" class="v6w-x" data-w="x" aria-label="Закрыть">×</button></div>
+      dlg.innerHTML = `<div class="v6w-top"><div class="v6w-al"><button type="button" class="v6w-ring" data-w="al" aria-label="Алёша: включить приветствие"><video src="v6/art/alesha/3d/tour.mp4" poster="v6/art/alesha/3d/tour-poster.webp" playsinline preload="none" width="64" height="64"></video><img alt="" width="64" height="64" hidden></button><p class="v6w-say" id="v6w-say" aria-live="polite"></p></div><div class="v6w-r"><span class="v6-meta" id="v6w-n"></span><button type="button" class="v6w-x" data-w="x" aria-label="Закрыть">×</button></div></div>
         <div class="v6w-stage">${S.map((x, i) => `<section class="v6w-s" data-i="${i}" aria-hidden="true"><h2 class="v6w-h" ${i ? '' : 'id="v6w-h"'}>${e(x[0])}</h2><p class="v6w-t">${e(x[1])}</p><div class="v6w-pic">${x[2]}</div></section>`).join('')}</div>
         <div class="v6w-foot"><div class="v6w-dots" role="group" aria-label="Карточки">${S.map((_, i) => `<button type="button" data-w="${i}" aria-label="Карточка ${i + 1}"></button>`).join('')}</div>
         <div class="v6-btns"><button type="button" class="v6b is-soft is-sm" data-w="prev">Назад</button><button type="button" class="v6b is-accent is-sm" data-w="next">Дальше</button></div></div>`;
@@ -456,13 +456,26 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
         dlg.querySelectorAll('.v6w-s').forEach((x, j) => { const on = j === cur; x.classList.toggle('is-on', on); x.setAttribute('aria-hidden', String(!on)); });
         dlg.querySelectorAll('.v6w-dots button').forEach((b, j) => b.setAttribute('aria-current', String(j === cur)));
         dlg.querySelector('#v6w-n').textContent = `${cur + 1} из ${S.length}`;
+        alCard(cur);
         dlg.querySelector('[data-w="prev"]').disabled = cur === 0;
         const nx = dlg.querySelector('[data-w="next"]'); nx.textContent = cur === S.length - 1 ? 'Попробовать сейчас' : 'Дальше';
         track('home-what-step', { n: cur + 1 }); };
+      // Алёша кружком (18.12.2026): на первой карточке здоровается со звуком, дальше картинка и фраза в облачке
+      const AL = [['', 'Привет, я Алёша! Сейчас покажу, как тут всё устроено.'], ['sticker', 'Пишите свои факты: без них ответ будет общим.'], ['sticker', 'Подойдёт любой чат-ИИ, который у вас открывается.'], ['adjust', 'ИИ ошибается. Я всегда проверяю сам.'], ['peek-wave', 'Пробуйте, а если застрянете, спрашивайте меня.']];
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const vid = dlg.querySelector('.v6w-ring video'), pic = dlg.querySelector('.v6w-ring img');
+      const alCard = (i) => { const [f, t] = AL[i]; dlg.querySelector('#v6w-say').textContent = t;
+        if (!f) { pic.hidden = true; vid.hidden = false; return; }
+        vid.pause(); vid.hidden = true; pic.hidden = false; pic.src = `v6/art/alesha/3d/${still && f === 'peek-wave' ? 'sticker' : f}.webp`; };
+      const playAl = () => { pic.hidden = true; vid.hidden = false; vid.currentTime = 0; vid.muted = false;
+        vid.play().catch(() => { vid.muted = true; vid.play().catch(() => {}); }); track('home-what-alesha', { n: cur + 1 }); };
+      dlg.v6al = () => { if (!still) playAl(); };
+      dlg.addEventListener('close', () => vid.pause());
       dlg.v6show = show;
       const shut = () => { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); };
       dlg.addEventListener('click', (ev) => { if (ev.target === dlg) return shut(); const b = ev.target.closest('[data-w]'); if (!b) return; const w = b.dataset.w;
         if (w === 'x') shut();
+        else if (w === 'al') playAl();
         else if (w === 'prev') show(cur - 1);
         else if (w === 'next') { if (cur < S.length - 1) show(cur + 1); else { track('home-what-try', {}); shut(); const t = document.querySelector('#try [data-hole], #try'); const win = document.getElementById('try');
           if (win) scrollTo({ top: scrollY + win.getBoundingClientRect().top - 110, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); if (t && t.focus) setTimeout(() => t.focus({ preventScroll: true }), 400); } }
@@ -471,6 +484,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     }
     track('home-what-open', {}); dlg.v6show(0);
     if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    dlg.v6al();
   }
   // «С чего мне начать» (05.12, ревью Codex): по одному вопросу, сначала задача, потом где пригодится, потом опыт.
   // Подбор учитывает уровень решения; если подходящего нет, честно говорит, почему предлагает другое.
@@ -498,9 +512,9 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
       return { u: first, note: `Готового решения ${vt} ${where} пока нет. Начните с этого: на нём видно, как ИИ работает с вашей мыслью.` };
     };
     const card = () => {
-      if (cur < Q.length) return `<div class="v6g-res is-wait"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><p class="v6g-wmeta">Появится здесь после трёх ответов.</p></div>`;
+      if (cur < Q.length) return `<div class="v6g-res is-wait"><img class="v6g-stk" src="v6/art/alesha/3d/sticker.webp" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><p class="v6g-wmeta">Появится здесь после трёх ответов.</p></div>`;
       const { u, note } = pick(); const ex = exp.find((x) => x[0] === st.exp) || exp[0] || []; const l = lessonOf(ex[2] || '1');
-      return `<div class="v6g-res"><img class="v6g-stk" src="v6/art/alesha/sticker.svg" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><h3 class="v6g-rh" tabindex="-1">${e(u.title)}</h3><p class="v6g-wmeta">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')} · ${e(u.result)}</p>
+      return `<div class="v6g-res"><img class="v6g-stk" src="v6/art/alesha/3d/sticker.webp" alt="" width="64" height="64"><span class="v6g-k">Ваш старт</span><h3 class="v6g-rh" tabindex="-1">${e(u.title)}</h3><p class="v6g-wmeta">${u.minutes} ${plural(u.minutes, 'минута', 'минуты', 'минут')} · ${e(u.result)}</p>
         ${note ? `<p class="v6g-why">${e(note)}</p>` : ''}
         <ol><li>Сегодня: сделать это решение, первое «я\u00a0смог».</li>${l ? `<li>Потом: урок ${e(String(l.id))}, «${e(l.title)}».</li>` : ''}<li>Тетрадь запомнит, где вы остановились.</li></ol>
         <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openUnit('${e(u.id)}','home-start')">Начать <i aria-hidden="true">→</i></button>${l ? `<button type="button" class="v6-link" onclick="openLesson(${lessonArg(l.id)})">или сначала урок ${e(String(l.id))}</button>` : ''}</div></div>`;
@@ -558,7 +572,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
   function pathBlock() {
     const P = D.paths.main; const segs = [{ k: '★', t: P.commonStart.title, ids: P.commonStart.lessons, s: 'для всех' }].concat(P.levels.map((l) => ({ k: String(l.n), t: l.title, ids: l.lessons, s: '' })));
     const now = Math.max(0, segs.findIndex((g) => !g.ids.every((id) => done(id))));
-    return `<section class="v6-sec v6g-sec"><div class="v6g-path"><img class="v6g-sit" src="v6/art/alesha/sit.svg" alt="" width="120" height="160"><h2 class="v6g-h2">Путь: вас ведут шаг за шагом</h2><p class="v6g-sub">От первых запросов до своих инструментов. Видно, где вы сейчас и что дальше.</p>
+    return `<section class="v6-sec v6g-sec"><div class="v6g-path"><img class="v6g-sit" src="v6/art/alesha/3d/sit.webp" alt="" width="120" height="160"><h2 class="v6g-h2">Путь: вас ведут шаг за шагом</h2><p class="v6g-sub">От первых запросов до своих инструментов. Видно, где вы сейчас и что дальше.</p>
       <ol class="v6g-trail">${segs.map((g, i) => `<li class="${i === now ? 'is-now' : ''}${i < now ? ' is-done' : ''}"><span class="v6g-dot">${i < now ? '✓' : g.k}</span><b>${e(g.t)}</b><span>${g.ids.length} ${plural(g.ids.length, 'урок', 'урока', 'уроков')}${g.s ? ', ' + g.s : ''}</span>${i === now ? '<span class="v6g-here">Вы здесь</span>' : ''}</li>`).join('')}</ol>
       <div class="v6-btns"><button type="button" class="v6g-go" onclick="V6.openMainPath('home')">Открыть Путь <i aria-hidden="true">→</i></button></div></div></section>`;
   }
@@ -797,7 +811,7 @@ const ROLE_ART = new Set(['creator', 'marketing', 'owner', 'product', 'project',
     let now = id ? stops.findIndex((x) => x.ls.includes(id)) : 0;
     if (now < 0) now = 0;
     return `<section class="v6-psec"><div class="v6-pmap">
-      <button type="button" class="v6-pmap-sit" onclick="umTrack('alyosha-open', { from: 'path-map' }); aleshaToggle()" aria-label="Спросить Алёшу"><img src="v6/art/alesha/sit.svg" alt="" width="120" height="160"></button>
+      <button type="button" class="v6-pmap-sit" onclick="umTrack('alyosha-open', { from: 'path-map' }); aleshaToggle()" aria-label="Спросить Алёшу"><img src="v6/art/alesha/3d/sit.webp" alt="" width="120" height="160"></button>
       <h2 class="v6-psec-h">Главный путь: вас ведут шаг за шагом</h2>
       <p class="v6-pmap-sub">От первых запросов до своих инструментов. Видно, где вы сейчас и что дальше, а в конце уровня — вещь, собранная своими руками.</p>
       <ol class="v6-pmap-trail">${stops.map((x, i) => `<li class="v6-pmap-st${i === now ? ' is-now' : i < now ? ' is-done' : ''}"><a href="#path-main" onclick="V6.openMainPath('paths'); return false;"><span class="v6-pmap-dot" aria-hidden="true">${x.n}</span><b>${e(x.t)}</b><span>${e(x.s)}</span>${i === now ? '<span class="v6-pmap-here">Вы здесь</span>' : ''}</a></li>`).join('')}</ol>
