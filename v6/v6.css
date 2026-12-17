@@ -1700,10 +1700,10 @@ body.v6 main:has(> #site-footer) { padding-bottom:0 !important; }
 
 /* ===== Этап 3: чат Алёши в новом виде (04.12.2026, DESIGN.md 0.5) =====
    Справа внизу, r24, мягкая тень; Алёша-наклейка вместо буквы «А»; поле ввода прижато к низу. */
-html .alesha-logo, html .alesha-msg .alesha-logo.sm { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/sticker.svg) center/88% no-repeat !important; border:1px solid var(--line); border-radius:50% !important; }
+html .alesha-logo, html .alesha-msg .alesha-logo.sm { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/3d/sticker.webp) center/88% no-repeat !important; border:1px solid var(--line); border-radius:50% !important; }
 html .alesha-header .alesha-logo { width:40px !important; height:40px !important; flex:0 0 40px; }
 html .alesha-widget.is-lesson { background:var(--surface) !important; border:1px solid var(--line) !important; box-shadow:0 24px 60px -30px rgba(40,30,10,.45) !important; width:64px; height:64px; }
-html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background:url(art/alesha/sticker.svg) center/84% no-repeat; border-radius:50%; }
+html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background:url(art/alesha/3d/sticker.webp) center/84% no-repeat; border-radius:50%; }
 html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon::before { content:''; }
 html .alesha-widget.is-lesson:not(.is-open):hover .alesha-collapse-icon { transform:scale(1.06); transition:transform .2s ease; }
 html .alesha-widget.is-open { width:calc(100vw - 32px); max-width:420px; height:min(640px, calc(100dvh - 112px)); background:var(--surface) !important; border:1px solid var(--line) !important; border-radius:24px !important; box-shadow:0 24px 60px -30px rgba(40,30,10,.45), 0 2px 8px rgba(40,30,10,.06) !important; flex-direction:column; }
@@ -1728,21 +1728,21 @@ html .alesha-input button { width:44px; height:44px; flex:0 0 44px; border-radiu
   html .alesha-widget.is-open { right:8px !important; bottom:8px !important; width:calc(100vw - 16px); height:calc(100dvh - 88px); }
 }
 @media (prefers-reduced-motion:reduce) { html .alesha-widget.is-lesson:not(.is-open):hover .alesha-collapse-icon { transform:none; } }
-html[data-theme="dark"] .alesha-logo, html[data-theme="dark"] .alesha-msg .alesha-logo.sm { background-image:url(art/dark/alesha/sticker.svg) !important; }
-html[data-theme="dark"] .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-image:url(art/dark/alesha/sticker.svg); }
+html[data-theme="dark"] .alesha-logo, html[data-theme="dark"] .alesha-msg .alesha-logo.sm { background-image:url(art/alesha/3d/sticker.webp) !important; }
+html[data-theme="dark"] .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-image:url(art/alesha/3d/sticker.webp); }
 html .alesha-logo, html .alesha-msg .alesha-logo.sm { background-size:116% !important; background-position:center 40% !important; }
 html .alesha-widget.is-open .alesha-collapse-icon::before { color:var(--ink) !important; }
 html .alesha-widget.is-lesson:not(.is-open) .alesha-collapse-icon { background-size:112%; background-position:center 40%; }
 @media (max-width:600px) { html .alesha-widget.is-open { max-height:none !important; top:72px !important; } }
-html .v6-ava { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/sticker.svg) center 40%/116% no-repeat !important; border:1px solid var(--line); }
-html[data-theme="dark"] .v6-ava { background-image:url(art/dark/alesha/sticker.svg) !important; }
+html .v6-ava { font-size:0 !important; color:transparent !important; background:var(--surface) url(art/alesha/3d/sticker.webp) center 40%/116% no-repeat !important; border:1px solid var(--line); }
+html[data-theme="dark"] .v6-ava { background-image:url(art/alesha/3d/sticker.webp) !important; }
 
 /* ===== Этап 4, Обучение: карта главного Пути (04.12.2026, DESIGN.md 0.4) ===== */
 .v6-pmap { position:relative; background:var(--surface); border-radius:28px; padding:clamp(24px,4vw,44px); margin-top:96px; }
 .v6-pmap-sub { color:var(--text-2); font-size:17px; max-width:640px; margin:8px 0 0; text-wrap:pretty; }
 .v6-pmap-sit { position:absolute; right:clamp(8px,3vw,32px); top:-104px; width:120px; height:160px; padding:0; border:0; background:none; cursor:pointer; }
 .v6-pmap-sit img { display:block; width:120px; height:160px; }
-html[data-theme="dark"] .v6-pmap-sit img { content:url(art/dark/alesha/sit.svg); }
+html[data-theme="dark"] .v6-pmap-sit img { content:url(art/alesha/3d/sit.webp); }
 .v6-pmap-sit:focus-visible { outline:3px solid var(--ink); outline-offset:4px; border-radius:16px; }
 .v6-pmap-trail { list-style:none; margin:32px 0 0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; position:relative; }
 .v6-pmap-trail::before { content:""; position:absolute; left:8%; right:8%; top:23px; border-top:2.5px dashed var(--line); }
@@ -1816,12 +1816,12 @@ html[data-theme="dark"] .v6x-bar.is-neg b { color:#F08A75; }
 .v6x-calc { margin:0; font-size:14px; color:var(--text-2); }
 .v6x-al { display:flex; gap:12px; align-items:flex-start; margin:0; font-size:15px; color:var(--ink); }
 .v6x-al img { flex:0 0 40px; border-radius:50%; background:var(--surface); border:1px solid var(--line); }
-html[data-theme="dark"] .v6x-al img { content:url(art/dark/alesha/sticker.svg); }
+html[data-theme="dark"] .v6x-al img { content:url(art/alesha/3d/sticker.webp); }
 .v6x-note { margin-top:12px; }
 .v6-comm { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:24px; align-items:center; background:var(--accent-tint); border-radius:28px; padding:clamp(24px,4vw,44px); overflow:hidden; }
 .v6-comm-t p { font-size:17px; max-width:640px; color:var(--ink); }
 .v6-comm-art { width:180px; height:auto; align-self:end; margin:0 clamp(0px,3vw,40px) calc(-1 * clamp(24px,4vw,44px)) 0; } /* «показывает листок»: стоит за нижним краем плашки */
-html[data-theme="dark"] .v6-comm-art { content:url(art/dark/alesha/show.svg); }
+html[data-theme="dark"] .v6-comm-art { content:url(art/alesha/3d/show.webp); }
 @media (max-width:820px) {
   .v6x-pane { grid-template-columns:1fr; }
   .v6x-bar { grid-template-columns:90px minmax(0,1fr); } .v6x-bar b { grid-column:1/-1; }
