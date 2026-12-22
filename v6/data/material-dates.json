@@ -1470,6 +1470,24 @@
   "/slovar/mcp-server.html": {
    "modified": "2026-11-29"
   },
+  "/slovar/iac.html": {
+   "modified": "2026-12-22"
+  },
+  "/slovar/idempotency.html": {
+   "modified": "2026-12-22"
+  },
+  "/slovar/docker.html": {
+   "modified": "2026-12-22"
+  },
+  "/slovar/kubernetes.html": {
+   "modified": "2026-12-22"
+  },
+  "/slovar/terraform.html": {
+   "modified": "2026-12-22"
+  },
+  "/slovar/ansible.html": {
+   "modified": "2026-12-22"
+  },
   "/tools/neyroseti-bez-vpn/": {
    "modified": "2026-11-27",
    "checked": "2026-11-27"
@@ -1528,7 +1546,7 @@
   },
   "/pochitat/gaidy/code-to-product.html": {
    "modified": "2026-11-29",
-   "checked": "2026-11-29"
+   "checked": "2026-12-22"
   },
   "/pochitat/gaidy/prototype-to-product.html": {
    "modified": "2026-11-29",
